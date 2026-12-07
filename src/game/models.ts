@@ -35,6 +35,7 @@ export async function loadRegistry() {
 export interface GameModel {
   root: TransformNode
   mount?: TransformNode
+  readonly animation?: string
   play: (name: string, loop?: boolean) => void
   seconds: (name: string, defaultDuration: number) => number
   dispose: () => void
@@ -92,17 +93,20 @@ export async function loadGameModel(scene: Scene, asset?: RegistryAsset): Promis
     for (const group of modelContainer.animationGroups) group.stop()
 
     let current: AnimationGroup | undefined
+    let currentName: string | undefined
     const play = (name: string, loop = true) => {
       const next = clips.get(name)
       if (!next || next === current) return
       current?.stop()
       current = next
+      currentName = name
       next.start(loop)
     }
 
     return {
       root: modelRoot,
       mount,
+      get animation() { return current?.isPlaying ? currentName : undefined },
       play,
       seconds: (name, defaultDuration) => {
         const group = clips.get(name)

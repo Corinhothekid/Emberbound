@@ -53,6 +53,12 @@ async function launch(page, cadet) {
   return Date.now() - start
 }
 
+async function waitForAnimation(page, cadet, animation) {
+  if (isReady(`cadet-${cadet}`)) {
+    await page.locator(`[data-testid="game-status"][data-rider-animation="${animation}"]`).waitFor()
+  }
+}
+
 async function measure(page, profile, launchMs) {
   const render = await page.getByTestId('game-canvas').evaluate(async (canvas) => {
     const intervals = []
@@ -85,17 +91,25 @@ try {
   await desktop.locator('[data-cadet="female"]').click()
   assert.equal(await desktop.getByRole('radio', { name: 'Female cadet', exact: true }).isChecked(), true)
   const desktopLaunch = await launch(desktop, 'female')
+  await waitForAnimation(desktop, 'female', 'idle')
   const startZ = await state(desktop, 'z')
   await desktop.keyboard.down('w')
   await waitForValue(desktop, 'z', 'above', startZ + 0.2)
   await waitForValue(desktop, 'speed', 'above', 2)
+  await waitForAnimation(desktop, 'female', 'walk')
   await desktop.keyboard.down('Shift')
   await waitForValue(desktop, 'speed', 'above', 5)
+  await waitForAnimation(desktop, 'female', 'run')
   await desktop.keyboard.up('Shift')
   await desktop.keyboard.up('w')
   await desktop.keyboard.press('Space')
   await waitForValue(desktop, 'y', 'above', 0.1)
   await waitForValue(desktop, 'y', 'below', 0.01)
+  if (isReady('cadet-female')) {
+    await desktop.keyboard.press('q')
+    await waitForAnimation(desktop, 'female', 'combat')
+    await waitForAnimation(desktop, 'female', 'idle')
+  }
   const heading = await state(desktop, 'heading')
   await desktop.mouse.move(730, 380)
   await desktop.mouse.down()
@@ -132,6 +146,7 @@ try {
   await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
   await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 35 }] })
   await waitForValue(mobile, 'z', 'above', initialZ + 0.2)
+  await waitForAnimation(mobile, 'male', 'walk')
   await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await mobile.getByTestId('touch-jump').tap()
   await waitForValue(mobile, 'y', 'above', 0.08)

@@ -3,8 +3,8 @@
   "assets": [
     {
       "id": "cadet-male",
-      "status": "pending",
-      "file": "assets/models/cadet-male.glb",
+      "status": "ready",
+      "file": "assets/models/cadet-male-8c2a6e253512.glb",
       "scale": 1,
       "heightMeters": 1.8,
       "yawOffsetDegrees": 0,
@@ -13,12 +13,49 @@
         "walk": "Walk",
         "run": "Run",
         "combat": "Combat"
+      },
+      "bones": {
+        "pelvis": "pelvis",
+        "spine": "spine",
+        "neck": "neck",
+        "head": "head",
+        "upperArmL": "upperArmL",
+        "forearmL": "forearmL",
+        "handL": "handL",
+        "upperArmR": "upperArmR",
+        "forearmR": "forearmR",
+        "handR": "handR",
+        "thighL": "thighL",
+        "shinL": "shinL",
+        "footL": "footL",
+        "thighR": "thighR",
+        "shinR": "shinR",
+        "footR": "footR"
+      },
+      "sha256": "8c2a6e2535127ed32dced1a1f2a6e444fefd37dfb2a3648085e6f96c01a76a4d",
+      "provenance": {
+        "provider": "meshy",
+        "taskIds": [
+          "01a24e46-13ff-7295-bb26-578701cbbafd"
+        ],
+        "license": {
+          "name": "CC BY 4.0",
+          "termsUrl": "https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan",
+          "reviewedOn": "2026-12-07",
+          "publicationAllowed": true
+        }
+      },
+      "model": {
+        "triangles": 23300,
+        "images": 1,
+        "bytes": 1178192,
+        "clips": 4
       }
     },
     {
       "id": "cadet-female",
-      "status": "pending",
-      "file": "assets/models/cadet-female.glb",
+      "status": "ready",
+      "file": "assets/models/cadet-female-5f876211e3ad.glb",
       "scale": 1,
       "heightMeters": 1.8,
       "yawOffsetDegrees": 0,
@@ -27,14 +64,88 @@
         "walk": "Walk",
         "run": "Run",
         "combat": "Combat"
+      },
+      "bones": {
+        "pelvis": "pelvis",
+        "spine": "spine",
+        "neck": "neck",
+        "head": "head",
+        "upperArmL": "upperArmL",
+        "forearmL": "forearmL",
+        "handL": "handL",
+        "upperArmR": "upperArmR",
+        "forearmR": "forearmR",
+        "handR": "handR",
+        "thighL": "thighL",
+        "shinL": "shinL",
+        "footL": "footL",
+        "thighR": "thighR",
+        "shinR": "shinR",
+        "footR": "footR"
+      },
+      "sha256": "5f876211e3ad4979cd45bcd299f00c7949bee504863a1bdefa09a3d33a42a271",
+      "provenance": {
+        "provider": "meshy",
+        "taskIds": [
+          "01a24e48-1854-700e-8f5f-ad8ef75a4113"
+        ],
+        "license": {
+          "name": "CC BY 4.0",
+          "termsUrl": "https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan",
+          "reviewedOn": "2026-12-07",
+          "publicationAllowed": true
+        }
+      },
+      "model": {
+        "triangles": 23300,
+        "images": 1,
+        "bytes": 1180860,
+        "clips": 4
       }
     },
     {
       "id": "rider-uniform",
-      "status": "pending",
-      "file": "assets/models/rider-uniform.glb",
+      "status": "ready",
+      "file": "assets/models/rider-uniform-1aee4dc860a2.glb",
       "scale": 1,
-      "animations": {}
+      "animations": {},
+      "bones": {
+        "pelvis": "pelvis",
+        "spine": "spine",
+        "neck": "neck",
+        "head": "head",
+        "upperArmL": "upperArmL",
+        "forearmL": "forearmL",
+        "handL": "handL",
+        "upperArmR": "upperArmR",
+        "forearmR": "forearmR",
+        "handR": "handR",
+        "thighL": "thighL",
+        "shinL": "shinL",
+        "footL": "footL",
+        "thighR": "thighR",
+        "shinR": "shinR",
+        "footR": "footR"
+      },
+      "sha256": "1aee4dc860a28fdc701d151dc2e5c6629c94fb4a6ab426777e82e0ed07a1df0a",
+      "provenance": {
+        "provider": "meshy",
+        "taskIds": [
+          "01a24e49-2eab-7290-9c1f-2e759026398c"
+        ],
+        "license": {
+          "name": "CC BY 4.0",
+          "termsUrl": "https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan",
+          "reviewedOn": "2026-12-07",
+          "publicationAllowed": true
+        }
+      },
+      "model": {
+        "triangles": 13950,
+        "images": 1,
+        "bytes": 1127276,
+        "clips": 0
+      }
     },
     {
       "id": "training-sword",
@@ -65,10 +176,36 @@
     },
     {
       "id": "courtyard-kit",
-      "status": "pending",
-      "file": "assets/models/courtyard-kit.glb",
+      "status": "ready",
+      "file": "assets/models/courtyard-kit-46ba8bf7a12f.glb",
       "scale": 1,
-      "animations": {}
+      "animations": {},
+      "modules": {
+        "WallBay": "WallBay",
+        "WallCorner": "WallCorner",
+        "Gateway": "Gateway",
+        "Parapet": "Parapet",
+        "Cobblestone": "Cobblestone"
+      },
+      "sha256": "46ba8bf7a12f5311de8b52cf02e1965af91fba531866c5e8379f3d670df38bbe",
+      "provenance": {
+        "provider": "meshy",
+        "taskIds": [
+          "01a24e4a-1ab7-7289-8704-66f90022e58d"
+        ],
+        "license": {
+          "name": "CC BY 4.0",
+          "termsUrl": "https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan",
+          "reviewedOn": "2026-12-07",
+          "publicationAllowed": true
+        }
+      },
+      "model": {
+        "triangles": 30000,
+        "images": 2,
+        "bytes": 3574252,
+        "clips": 0
+      }
     },
     {
       "id": "black-dragon",

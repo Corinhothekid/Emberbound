@@ -16,10 +16,40 @@
       "provider": "meshy",
       "taskId": "01a24e46-13ff-7295-bb26-578701cbbafd",
       "stage": "mesh-generation-6-lite",
-      "status": "submitted",
+      "status": "succeeded",
       "estimatedCredits": 5,
-      "billedCredits": null,
-      "recordedAt": "2026-12-07T02:12:50.742Z"
+      "billedCredits": 5,
+      "recordedAt": "2026-12-07T02:19:15.540Z"
+    },
+    {
+      "asset": "cadet-female",
+      "provider": "meshy",
+      "taskId": "01a24e48-1854-700e-8f5f-ad8ef75a4113",
+      "stage": "mesh-generation-6-lite",
+      "status": "succeeded",
+      "estimatedCredits": 5,
+      "billedCredits": 5,
+      "recordedAt": "2026-12-07T02:19:15.720Z"
+    },
+    {
+      "asset": "rider-uniform",
+      "provider": "meshy",
+      "taskId": "01a24e49-2eab-7290-9c1f-2e759026398c",
+      "stage": "mesh-generation-6-lite",
+      "status": "succeeded",
+      "estimatedCredits": 5,
+      "billedCredits": 5,
+      "recordedAt": "2026-12-07T02:19:15.889Z"
+    },
+    {
+      "asset": "courtyard-kit",
+      "provider": "meshy",
+      "taskId": "01a24e4a-1ab7-7289-8704-66f90022e58d",
+      "stage": "mesh-generation-6-lite",
+      "status": "succeeded",
+      "estimatedCredits": 5,
+      "billedCredits": 5,
+      "recordedAt": "2026-12-07T02:19:16.055Z"
     }
   ]
 }

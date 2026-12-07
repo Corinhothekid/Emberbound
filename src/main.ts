@@ -72,6 +72,7 @@ function updateState(state: GameState) {
 
   gameStatus.dataset.mode = state.mode;
   gameStatus.dataset.camera = thirdPerson ? 'third-person' : 'first-person';
+  gameStatus.dataset.riderAnimation = state.riderAnimation ?? '';
   gameStatus.dataset.ready = String(state.started && !state.loading);
   gameStatus.dataset.loading = String(state.loading);
   gameStatus.dataset.x = state.position.x.toFixed(3);

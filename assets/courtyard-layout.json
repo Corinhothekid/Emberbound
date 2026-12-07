@@ -1,0 +1,7 @@
+{"modules":[
+  {"name":"WallBay","parts":[2],"width":4,"showcase":[-5.2,0,0]},
+  {"name":"WallCorner","parts":[1],"width":3.8,"showcase":[0,0,0]},
+  {"name":"Gateway","parts":[0],"width":4.5,"showcase":[5.4,0,0]},
+  {"name":"Parapet","parts":[3],"width":4,"showcase":[-4.5,-4.5,0]},
+  {"name":"Cobblestone","parts":[4],"width":2.8,"showcase":[1,-4.5,0]}
+]}

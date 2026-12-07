@@ -17,6 +17,7 @@ export interface GameState {
   paused: boolean
   cadet: Cadet
   riderAvailable: boolean
+  riderAnimation?: string
   dragonAvailable: boolean
   mode: GameMode
   speed: number
@@ -134,6 +135,7 @@ export function createGame(canvas: HTMLCanvasElement, callbacks: { onState?: (st
       paused,
       cadet,
       riderAvailable: Boolean(rider),
+      riderAnimation: rider?.animation,
       dragonAvailable: Boolean(dragonModel?.mount),
       mode,
       speed,

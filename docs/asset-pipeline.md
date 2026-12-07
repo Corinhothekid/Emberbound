@@ -49,7 +49,20 @@ npm run assets:validate -- --require-ready --decode-textures
 
 A successful import writes a checksummed GLB under `public/assets/models/` and marks its [registry entry](../public/assets/registry.json) ready. Commit the GLB, registry, generation ledger, and applicable asset attribution together. Babylon reads the local registry and GLBs. A failed validation leaves the previous registry entry active.
 
-The training sword finish is reproducible with `blender -b --python-exit-code 1 --python scripts/blender/finish-training-sword.py -- source.glb training-sword.glb`. This routine applies steel and leather materials, decimates the original mesh, and normalizes the length to 0.92 m. [Asset attribution](../assets/ATTRIBUTION.md)
+### Reproduce the Meshy Lite finishes
+
+The scripts use Blender 4.3. The two atlas scripts use Python with NumPy, Pillow, and SciPy. The example expects provider exports in `scratch/meshy-raw/`. Run the cadet steps for each body with the matching reference image and argument (`male` or `female`). Use the finished body GLB when fitting its uniform.
+
+```sh
+python scripts/blender/make-cadet-atlas.py assets/references/cadet-male.png scratch/cadet-male-atlas.jpg scratch/cadet-male-profile.json male
+blender -b --python-exit-code 1 --python scripts/blender/finish-cadet.py -- scratch/meshy-raw/cadet-male.glb scratch/cadet-male-finished.glb --atlas scratch/cadet-male-atlas.jpg --profile scratch/cadet-male-profile.json --try-heat
+python scripts/blender/make-uniform-atlas.py assets/references/rider-uniform.png scratch/leather-atlas.jpg
+blender -b --python-exit-code 1 --python scripts/blender/finish-rider-uniform.py -- scratch/meshy-raw/rider-uniform.glb scratch/leather-atlas.jpg scratch/rider-uniform-male.glb --body scratch/cadet-male-finished.glb
+blender -b --python-exit-code 1 --python scripts/blender/finish-training-sword.py -- scratch/meshy-raw/training-sword.glb scratch/training-sword-finished.glb
+blender -b --python-exit-code 1 --python scripts/blender/finish-courtyard-kit.py -- prepare scratch/meshy-raw/courtyard-kit.glb scratch/courtyard-kit-finished.glb assets/courtyard-layout.json
+```
+
+The courtyard layout maps the connected components of this specific generation. Run the courtyard script's `inspect` command after a new generation and update that map. The primary uniform GLB uses the male cadet's bind pose. The separate [female uniform variant](../assets/variants/rider-uniform-female.glb) uses the female rig and passed the same structural and embedded-image checks. Garment clearance in animated poses and in-game swapping still need acceptance. [Asset attribution](../assets/ATTRIBUTION.md)
 
 The validator checks binary layout, texture references and dimensions, skinned mesh attributes, mapped joints and limb hierarchy, mapped clips with finite increasing key times and moving joint channels, and the dragon mount attachment. It enforces per-asset file and triangle budgets from the generation plan. `--decode-textures` fully decodes each embedded image. The default validation command reports pending records, and `--require-ready` makes pending records fail. Use [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) for broader format conformance and inspect animation and materials in Babylon for visual acceptance.
 
