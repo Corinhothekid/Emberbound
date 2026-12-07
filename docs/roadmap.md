@@ -2,7 +2,7 @@
 
 ## Phase 1 · Basalt Court
 
-1. Complete Tripo account authorization and verify the existing balance, then generate and inspect the dragon. Record provider output rights and actual credits.
+1. Generate and inspect the dragon once the authorized Tripo API account has sufficient credits. Record provider output rights and actual credits.
 2. The two cadets, two fits of the uniform, training sword, and five courtyard modules are local. Test garment clearance during movement, add in-game wardrobe assembly, and place the sword and generated masonry in the training environment.
 3. Check the modular masonry pivots and tile joins during placement.
 4. Run the dragon rig check. If the provider skeleton lacks either wing chain, build the six-appendage rig in Blender. Add the rider socket, author a seated rider pose, and create any unavailable clips. Export all clips as named GLB animation tracks.
