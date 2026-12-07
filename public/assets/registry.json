@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "cadet-male",
+      "status": "pending",
+      "file": "assets/models/cadet-male.glb",
+      "scale": 1,
+      "heightMeters": 1.8,
+      "yawOffsetDegrees": 0,
+      "animations": { "idle": "Idle", "walk": "Walk", "run": "Run", "combat": "Combat" }
+    },
+    {
+      "id": "cadet-female",
+      "status": "pending",
+      "file": "assets/models/cadet-female.glb",
+      "scale": 1,
+      "heightMeters": 1.8,
+      "yawOffsetDegrees": 0,
+      "animations": { "idle": "Idle", "walk": "Walk", "run": "Run", "combat": "Combat" }
+    },
+    {
+      "id": "rider-uniform",
+      "status": "pending",
+      "file": "assets/models/rider-uniform.glb",
+      "scale": 1,
+      "animations": {}
+    },
+    {
+      "id": "training-sword",
+      "status": "pending",
+      "file": "assets/models/training-sword.glb",
+      "scale": 1,
+      "animations": {}
+    },
+    {
+      "id": "courtyard-kit",
+      "status": "pending",
+      "file": "assets/models/courtyard-kit.glb",
+      "scale": 1,
+      "animations": {}
+    },
+    {
+      "id": "black-dragon",
+      "status": "pending",
+      "file": "assets/models/black-dragon.glb",
+      "scale": 1,
+      "heightMeters": 4.3,
+      "yawOffsetDegrees": 0,
+      "animations": {
+        "idle": "Idle",
+        "walk": "Walk",
+        "spread": "WingSpread",
+        "takeoff": "Takeoff",
+        "flight": "Flight",
+        "glide": "Glide",
+        "land": "Landing"
+      },
+      "mountNode": "rider_mount"
+    }
+  ]
+}

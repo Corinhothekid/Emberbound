@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "sharedStyle": "Original Emberbound military academy, grounded dark fantasy, stylized realism, realistic proportions, weathered tactile surfaces, restrained coal, slate and muted brass palette. Readable silhouettes under overcast outdoor light. Physically based textures with no baked lighting.",
+  "humanoidBones": [
+    "pelvis", "spine", "neck", "head",
+    "upperArmL", "forearmL", "handL", "upperArmR", "forearmR", "handR",
+    "thighL", "shinL", "footL", "thighR", "shinR", "footR"
+  ],
+  "assets": {
+    "cadet-male": {
+      "provider": "meshy",
+      "prompt": "Full-body adult male trainee in a relaxed symmetrical T-pose, neutral expression, lean athletic proportions, short dark hair, simple thin dark base layer and fitted trousers. Unobscured hands with relaxed fingers and distinct feet. Plain shapes around hips and shoulders for modular black leather riding gear. No accessories, weapon, surface text, pedestal, or scenery.",
+      "skeleton": "humanoid",
+      "requiredClips": ["idle", "walk", "run", "combat"],
+      "maxTriangles": 25000,
+      "maxTextureEdge": 2048,
+      "maxMiB": 12
+    },
+    "cadet-female": {
+      "provider": "meshy",
+      "prompt": "Full-body adult female trainee in a relaxed symmetrical T-pose, neutral expression, athletic natural proportions and close-cropped dark hair, simple thin dark base layer and fitted trousers. Unobscured hands with relaxed fingers and distinct feet. Match the male trainee's garment cut, joint placement conventions and surface finish for modular black leather riding gear. No accessories, weapon, surface text, pedestal, or scenery.",
+      "skeleton": "humanoid",
+      "requiredClips": ["idle", "walk", "run", "combat"],
+      "maxTriangles": 25000,
+      "maxTextureEdge": 2048,
+      "maxMiB": 12
+    },
+    "rider-uniform": {
+      "provider": "meshy",
+      "prompt": "Black leather academy riding uniform aligned to an adult T-pose mannequin with the body hidden. Separate cropped double-breasted jacket, plain mud-dark trousers, riding gloves and shin-high boots, blackened brass fastenings and repaired seams. Close-fitting shoulders, smooth space for a belt and flexible joint regions. No cape, loose straps, exposed mannequin, logos or lettering.",
+      "skeleton": "humanoid",
+      "requiredClips": [],
+      "maxTriangles": 15000,
+      "maxTextureEdge": 2048,
+      "maxMiB": 8
+    },
+    "training-sword": {
+      "provider": "meshy",
+      "prompt": "One medieval practice sword, approximately 0.92 metres overall length, blunt rounded battered steel point, wide modest crossguard, wrapped dark leather grip and a simple steel pommel. Handle and blade visibly distinct. Single object straight along its length, isolated, without a hand, material effects, lettering, scabbard or display base.",
+      "requiredClips": [],
+      "maxTriangles": 3500,
+      "maxTextureEdge": 1024,
+      "maxMiB": 3
+    },
+    "courtyard-kit": {
+      "provider": "meshy",
+      "prompt": "Modular fortified academy courtyard kit, isolated individual medieval limestone building modules on a common scale. Four-metre wall bay, right-angle corner, open arched gateway, stepped parapet and reusable cobblestone strip. Separate pieces laid out with visible gaps, flat join planes and aligned masonry courses. Weathered grey stone, dark timber and subdued iron fixtures, playable human scale, no figures, frozen lighting, vegetation or painted letters.",
+      "requiredClips": [],
+      "requiredModules": ["WallBay", "WallCorner", "Gateway", "Parapet", "Cobblestone"],
+      "maxTriangles": 50000,
+      "maxTextureEdge": 2048,
+      "maxMiB": 22
+    },
+    "black-dragon": {
+      "provider": "tripo",
+      "prompt": "Large full-body black dragon for an original dark fantasy military academy. Natural reptilian anatomy with exactly four weight-bearing legs and two anatomically separate bat-like wings attached behind the shoulders. Alert amber eyes, detailed overlapping soot-black scales and muted grey scars. Long muscular neck, deep torso with a rideable shoulder line and tapering tail. Neutral quadruped stance with a little separation between limbs and half-folded wings held clear of the body for rigging. Show the entire body, both eyes where visible and all limbs. No rider, saddle, horns in place of limbs, extra limbs, fire, debris, base or text.",
+      "skeleton": "dragon",
+      "requiredBones": [
+        "pelvis", "spine", "neck", "head", "tailBase", "tailTip",
+        "foreUpperL", "foreLowerL", "foreFootL", "foreUpperR", "foreLowerR", "foreFootR",
+        "hindUpperL", "hindLowerL", "hindFootL", "hindUpperR", "hindLowerR", "hindFootR",
+        "wingShoulderL", "wingElbowL", "wingTipL", "wingShoulderR", "wingElbowR", "wingTipR"
+      ],
+      "requiredClips": ["idle", "walk", "spread", "takeoff", "flight", "glide", "land"],
+      "maxTriangles": 55000,
+      "maxTextureEdge": 2048,
+      "maxMiB": 24
+    }
+  }
+}

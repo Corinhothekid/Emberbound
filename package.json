@@ -1,0 +1,32 @@
+{
+  "name": "emberbound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --experimental-strip-types tests/motion.test.mjs && npm run assets:validate",
+    "test:browser": "node tests/browser.mjs",
+    "assets:plan": "node scripts/assets.mjs plan",
+    "assets:inspect": "node scripts/assets.mjs inspect",
+    "assets:import": "node scripts/assets.mjs import",
+    "assets:validate": "node scripts/assets.mjs validate",
+    "assets:cost": "node scripts/assets.mjs cost",
+    "assets:record": "node scripts/assets.mjs record"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^8.0.0",
+    "@babylonjs/loaders": "^8.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.51.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}
