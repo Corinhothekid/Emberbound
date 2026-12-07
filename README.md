@@ -13,7 +13,7 @@ npm run dev
 
 Open [localhost on port 3000](http://localhost:3000), choose a cadet, and enter the courtyard. For testing from a phone on the same network, open the development server using the computer’s LAN address and port 3000. Rotate the phone to landscape.
 
-The current checkout has no generated character, dragon, uniform, sword, or modular courtyard GLBs. The courtyard uses in-engine environment geometry. Cadet selection is available, and the camera switches to first person while the selected cadet mesh is unavailable. The briefing illustration is 2D concept art.
+The local asset catalog includes a Meshy-generated training sword. Generated cadet, dragon, uniform, and courtyard models are pending. The courtyard uses in-engine environment geometry. Cadet selection is available, and the camera switches to first person while the selected cadet mesh is unavailable. The briefing illustration is 2D concept art.
 
 ## Controls
 
@@ -52,7 +52,7 @@ Run `npm run assets:validate -- --require-ready` to require a complete asset cat
 | --- | --- |
 | Implemented | Basalt Court, cadet selection, walking, sprinting, jumping, camera controls, touch UI, and local asset intake |
 | Implemented, verification pending with production assets | Third-person cadet rendering, clip playback, dragon interaction, rider attachment, takeoff, flight, gliding, landing and dismount |
-| Paused | Paid Meshy and Tripo generation. Vendor GLBs plus visual and animation acceptance are outstanding |
+| Paused | Tripo dragon generation is waiting on account verification. See the generation ledger for ongoing Meshy jobs |
 | Incomplete | Modular uniform fit and customization, sword and generated courtyard integration, complete dragon animation set, physical-device performance |
 
 See the [verification report](docs/verification.md) for the test scope and measured performance, and the [roadmap](docs/roadmap.md) for the remaining milestones.

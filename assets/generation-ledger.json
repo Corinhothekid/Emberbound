@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "tasks": []
+  "tasks": [
+    {
+      "asset": "training-sword",
+      "provider": "meshy",
+      "taskId": "01a24e3e-aaf3-7444-8d9b-e112c37de677",
+      "stage": "mesh-generation-6-lite",
+      "status": "succeeded",
+      "estimatedCredits": 5,
+      "billedCredits": 5,
+      "recordedAt": "2026-12-07T02:12:50.575Z"
+    },
+    {
+      "asset": "cadet-male",
+      "provider": "meshy",
+      "taskId": "01a24e46-13ff-7295-bb26-578701cbbafd",
+      "stage": "mesh-generation-6-lite",
+      "status": "submitted",
+      "estimatedCredits": 5,
+      "billedCredits": null,
+      "recordedAt": "2026-12-07T02:12:50.742Z"
+    }
+  ]
 }

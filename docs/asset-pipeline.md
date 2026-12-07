@@ -1,16 +1,19 @@
 # Asset pipeline
 
-The local registry lists two cadets, a modular leather riding uniform, a practice sword, a courtyard kit, and a dragon. All six GLBs are pending while generation is paused. Provider access and credit estimates are recorded in the [verification report](verification.md).
+The local registry lists two cadets, a modular leather riding uniform, a practice sword, a courtyard kit, and a dragon. Imports become ready after validation. Check the registry for the current status and the generation ledger for work in progress. Provider access and credit estimates are recorded in the [verification report](verification.md).
 
 ## Plan and record work
 
 ```sh
 npm run assets:plan
 npm run assets:plan -- black-dragon
+npm run assets:plan -- --lite
 npm run assets:cost
 ```
 
 The plan prints the shared art direction, provider prompts, command arguments, and an itemized estimate. It runs locally and spends zero credits. Use the cadet and uniform prompts to prepare matching reference art for the Meshy image-to-3D route. Meshy N1 supplies a base-color map. Set roughness and metalness in Blender and author extra maps where needed. The dragon plan includes a Tripo dry-run command. For Tripo CLI calls, set `TRIPO_CLIENT_APP=codex` and `TRIPO_DISTRIBUTION_CHANNEL=codex_plugin` in the calling environment.
+
+Use `--lite` for the untextured Meshy 6 Lite route when the account can export only those meshes. The five prepared reference PNGs are under [assets/references](../assets/references). Finish the downloaded geometry in Blender with local materials and any required skin and clips. [Meshy download limits](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan)
 
 After provider jobs run, save each task receipt with these fields and record it with `npm run assets:record -- task.json`. One record represents one provider call. Record a cumulative chain charge at the terminal step only if individual step charges are unavailable. Use the same provider task ID to update a submitted record. Use `null` for an estimate or bill the provider has yet to report.
 
@@ -45,6 +48,8 @@ npm run assets:validate -- --require-ready --decode-textures
 ```
 
 A successful import writes a checksummed GLB under `public/assets/models/` and marks its [registry entry](../public/assets/registry.json) ready. Commit the GLB, registry, generation ledger, and applicable asset attribution together. Babylon reads the local registry and GLBs. A failed validation leaves the previous registry entry active.
+
+The training sword finish is reproducible with `blender -b --python-exit-code 1 --python scripts/blender/finish-training-sword.py -- source.glb training-sword.glb`. This routine applies steel and leather materials, decimates the original mesh, and normalizes the length to 0.92 m. [Asset attribution](../assets/ATTRIBUTION.md)
 
 The validator checks binary layout, texture references and dimensions, skinned mesh attributes, mapped joints and limb hierarchy, mapped clips with finite increasing key times and moving joint channels, and the dragon mount attachment. It enforces per-asset file and triangle budgets from the generation plan. `--decode-textures` fully decodes each embedded image. The default validation command reports pending records, and `--require-ready` makes pending records fail. Use [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) for broader format conformance and inspect animation and materials in Babylon for visual acceptance.
 

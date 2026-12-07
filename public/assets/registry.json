@@ -8,7 +8,12 @@
       "scale": 1,
       "heightMeters": 1.8,
       "yawOffsetDegrees": 0,
-      "animations": { "idle": "Idle", "walk": "Walk", "run": "Run", "combat": "Combat" }
+      "animations": {
+        "idle": "Idle",
+        "walk": "Walk",
+        "run": "Run",
+        "combat": "Combat"
+      }
     },
     {
       "id": "cadet-female",
@@ -17,7 +22,12 @@
       "scale": 1,
       "heightMeters": 1.8,
       "yawOffsetDegrees": 0,
-      "animations": { "idle": "Idle", "walk": "Walk", "run": "Run", "combat": "Combat" }
+      "animations": {
+        "idle": "Idle",
+        "walk": "Walk",
+        "run": "Run",
+        "combat": "Combat"
+      }
     },
     {
       "id": "rider-uniform",
@@ -28,10 +38,30 @@
     },
     {
       "id": "training-sword",
-      "status": "pending",
-      "file": "assets/models/training-sword.glb",
+      "status": "ready",
+      "file": "assets/models/training-sword-638c2133ca51.glb",
       "scale": 1,
-      "animations": {}
+      "animations": {},
+      "heightMeters": 0.92,
+      "sha256": "638c2133ca51618a200f946bb7ad1cb5f2319bc89db80664ae6f351dd327ca77",
+      "provenance": {
+        "provider": "meshy",
+        "taskIds": [
+          "01a24e3e-aaf3-7444-8d9b-e112c37de677"
+        ],
+        "license": {
+          "name": "CC BY 4.0",
+          "termsUrl": "https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan",
+          "reviewedOn": "2026-12-07",
+          "publicationAllowed": true
+        }
+      },
+      "model": {
+        "triangles": 3300,
+        "images": 2,
+        "bytes": 208072,
+        "clips": 0
+      }
     },
     {
       "id": "courtyard-kit",

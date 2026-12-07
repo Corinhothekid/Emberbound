@@ -88,9 +88,23 @@ function validProvenance(provenance, entry, ledger, spec) {
   'Asset provenance needs successful provider task IDs from the generation ledger.');
 }
 
-function providerPlan(id) {
+function providerPlan(id, lite = false) {
   const spec = specFor(id);
   const prompt = `${spec.prompt} ${plan.sharedStyle}`;
+  if (spec.provider === 'meshy' && lite) {
+    return {
+      id, provider: spec.provider, prompt,
+      model: 'meshy-6-lite',
+      referenceFile: `assets/references/${id}.png`,
+      hostedInput: { ai_model: 'meshy-6-lite', should_texture: false },
+      stages: [
+        { name: 'untextured geometry', estimatedCredits: 5 },
+        { name: 'local geometry cleanup, textures, and any required skinning and animation', estimatedCredits: 0 },
+      ],
+      estimateSource: 'Connected Meshy balance quote',
+      assumptions: 'Prepare reference art first. Confirm the untextured GLB download and remaining monthly allowance before submitting the batch.',
+    };
+  }
   if (spec.provider === 'meshy') {
     const humanoid = spec.skeleton === 'humanoid' && id !== 'rider-uniform';
     const model = humanoid || id === 'rider-uniform' ? 'meshy-t2.5' : 'meshy-t2';
@@ -256,9 +270,13 @@ async function reportCost() {
 const [command, ...args] = process.argv.slice(2);
 try {
   switch (command) {
-    case 'plan':
-      print(args.length ? providerPlan(args[0]) : Object.keys(plan.assets).map(providerPlan));
+    case 'plan': {
+      const ids = args.filter((arg) => arg !== '--lite');
+      check(ids.length <= 1, 'Usage: assets:plan -- [asset-id] [--lite]');
+      const lite = args.includes('--lite');
+      print(ids.length ? providerPlan(ids[0], lite) : Object.keys(plan.assets).map((id) => providerPlan(id, lite)));
       break;
+    }
     case 'inspect': {
       check(args[0], 'Usage: assets:inspect -- <source.glb>');
       const bytes = await readFile(args[0]);
