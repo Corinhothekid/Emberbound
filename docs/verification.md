@@ -7,7 +7,7 @@
 | Meshy | Hosted balance and animation catalog | Verified. Five Meshy 6 Lite jobs completed and all five untextured GLBs were saved locally. The account fell from 100 to 75 credits |
 | Tripo | CLI version and network-free plan validation | Official CLI 0.7.2 installed. Dry run passed for v3.1 text-to-model with detailed textures and a 24,000-face target, followed by a free rig check |
 | Tripo | Authenticated provider access | Unverified. The initial doctor check found no key, and both browser device authorization attempts expired before approval |
-| GitHub | Authenticated repository creation | The authenticated owner resolved to `Corinhothekid`. Repository creation returned HTTP 403 from both GraphQL and REST |
+| GitHub | Source publication | The owner created the public repository. The source push succeeded, and the remote default branch and `main` resolved to the tested commit `b8a2e72`. [Emberbound](https://github.com/Corinhothekid/Emberbound) |
 
 The approved generation route used 25 existing credits for five untextured Meshy 6 Lite jobs. There was no purchase or top-up. The account's download allowance covers untextured Lite meshes. The earlier 99-credit T2.5/T2 plan would produce textured models that this account cannot export. Local Blender finishing uses no provider credits. Track each generation in the [ledger](../assets/generation-ledger.json). [Meshy download limits](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan)
 

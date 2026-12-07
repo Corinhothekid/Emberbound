@@ -52,7 +52,7 @@ Run `npm run assets:validate -- --require-ready` to require a complete asset cat
 | --- | --- |
 | Implemented | Basalt Court, cadet selection and third-person rendering, walking, sprinting, jumping, camera controls, touch UI, and local asset intake |
 | Implemented, waiting for the dragon GLB | Dragon interaction, rider attachment, takeoff, flight, gliding, landing and dismount |
-| Blocked | Tripo dragon generation needs account authorization. GitHub repository creation was denied |
+| Blocked | Tripo dragon generation needs account authorization |
 | Incomplete | In-game wardrobe and garment fit acceptance, sword and generated courtyard integration, complete dragon animation set, physical-device performance |
 
-See the [verification report](docs/verification.md) for the test scope and measured performance, and the [roadmap](docs/roadmap.md) for the remaining milestones.
+The Phase 1 source is published on [GitHub](https://github.com/Corinhothekid/Emberbound). See the [verification report](docs/verification.md) for the test scope and measured performance, and the [roadmap](docs/roadmap.md) for the remaining milestones.
