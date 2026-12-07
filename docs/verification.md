@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Meshy | Hosted balance and animation catalog | Verified. The response reported 100 credits and 10 remaining downloads. The catalog returned biped idle and sword actions |
 | Tripo | CLI version and network-free plan validation | Official CLI 0.7.2 installed. Dry run passed for v3.1 text-to-model with detailed textures and a 24,000-face target, followed by a free rig check |
-| Tripo | Authenticated provider access | Authorization pending. The initial doctor check found no key |
+| Tripo | Authenticated provider access | Unverified. The initial doctor check found no key, and the browser device authorization expired before approval |
 | GitHub | Authenticated repository creation | The authenticated owner resolved to `Corinhothekid`. Repository creation returned HTTP 403 from both GraphQL and REST |
 
 Paid asset generation is paused. This work submitted no generation jobs and spent zero provider credits.
