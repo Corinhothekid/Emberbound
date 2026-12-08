@@ -6,7 +6,7 @@ Approved 18-year-old adult first-year dragon rider, lean athletic proportions, s
 ## Provider receipts
 - Meshy textured image-to-3D generation: `01a25387-1afc-723d-922c-dfb23b91c441` (succeeded; T2.5, 25,000 target triangles, N1 2K texture; 15 credits).
 - Meshy rig check: `01a25389-03b3-7737-a5b1-1f1aeaeb7a88` (succeeded; biped, riggable and animatable; 1 credit).
-- Meshy rigging: `01a25389-2886-72a1-968a-ea9217cc7792` (submitted; Mixamo-compatible skeleton, finger bones, 1.8 m; 5 credits). Check its latest status before export. Do not submit duplicate provider jobs.
+- Meshy rigging: `01a25389-2886-72a1-968a-ea9217cc7792` (succeeded; Mixamo-compatible skeleton, finger bones, 1.8 m; 5 credits). Meshy reported SUCCEEDED at 100%. Do not submit duplicate provider jobs.
 
 ## Integration checklist
 - [ ] Retrieve the completed rigged GLB and included animation clips from Meshy. The previous verification report records a free-plan restriction on textured model export; verify the current entitlement before spending more credits. If blocked, preserve this task and ask the owner before any paid upgrade.
@@ -19,4 +19,4 @@ Approved 18-year-old adult first-year dragon rider, lean athletic proportions, s
 - [ ] Commit the approved GLB, registry, generation ledger, attribution and verification results together. Retain the existing playable male cadet until the replacement passes checks. Dragon riding pose remains a separate acceptance task.
 
 ## Status
-V2 generation and rig compatibility are confirmed. Rigging was submitted; no V2 binary has been imported or tested in the game at the time of this handoff. This document is not evidence of a completed in-game model.
+V2 generation, rig compatibility and humanoid rigging are confirmed successful. GLB export was attempted and Meshy rejected it with `Please upgrade plan to download models`. No V2 binary has been imported or tested in the game. Do not purchase an upgrade without owner approval. The current playable cadet remains unchanged. This document is not evidence of a completed in-game model.
