@@ -17,13 +17,17 @@ First Formation is an offline academy chapter. This Codea edition lives in [Embe
      Emberbound.codea/
        Main.lua
        Info.plist
-       … other tabs and official cadet artwork …
+       OfficialCadets/
+       OfficialTerrain/
+       … other Lua tabs …
    ```
 
 4. Open Emberbound in Codea, hold the device in landscape, and press Run. Open **Diagnostics** from the title screen to see the indexed file counts and any missing role or file.
 5. If the manifest indexes successfully but names differ, add each exact manifest ID or Runtime-relative path to `AssetBindings.lua` and restart the project. The diagnostics identify the semantic roles. Keep the asset files and manifest paths intact. See [Missing assets](MISSING_ASSETS.md) for the current verification status.
 
 Use a current Codea version that supports `asset.documents`, Lua 5.3 or later, and local project execution. Save snapshots use Codea local data on that device.
+
+If the world pack is unavailable, choose **Supplied terrain → Enable** on the title screen. The chapter can use the five included ground tiles while you test the quest and saves. Use **Locations** to reach doors and NPCs that lack sprites. Combat labels show cover and line-of-sight blockers when supplied terrain is enabled. The full world pack supplies the remaining scene artwork and manifest metadata.
 
 ## Play the chapter
 

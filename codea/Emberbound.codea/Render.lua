@@ -371,6 +371,33 @@ function Render:drawExits(map)
     end
 end
 
+function Render:drawTerrainLabels(map, fromX, toX, fromY, toY)
+    noTint()
+    noStroke()
+    fontSize(10)
+    for y = fromY, toY do
+        for x = fromX, toX do
+            local tile = EB.World.cell(map,x,y)
+            if tile then
+                local label
+                if tile.sight then label = "Blocks sight"
+                elseif tile.cover > 0 then label = "Cover"
+                elseif tile.blocked then label = "Blocked" end
+                if label then
+                    local sx,sy = self:worldToScreen(x,y,tile.z)
+                    local width = textSize(label)
+                    if intersects(sx-width/2,sy-8,width,16) then
+                        fill(20,22,29,225)
+                        rect(sx-width/2-3,sy-7,width+6,14)
+                        fill(239,226,199)
+                        text(label,sx,sy)
+                    end
+                end
+            end
+        end
+    end
+end
+
 function Render:pickExit(screenX, screenY)
     for index = #self.exitHits, 1, -1 do
         local hit = self.exitHits[index]
@@ -464,6 +491,7 @@ function Render:draw(map, actors, options)
             self:drawObject(item, light, focus)
         end
     end
+    if options.terrainLabels then self:drawTerrainLabels(map,fromX,toX,fromY,toY) end
     if options.exits then self:drawExits(map) end
     for _, hit in ipairs(self.actorHits) do self:drawActorLabel(hit, options) end
     noTint()

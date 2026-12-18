@@ -2,6 +2,8 @@
 
 The v02 world archive, its `AssetManifest.json`, and the Codea Documents installation were unavailable in the development workspace. The on-device audit can check the reported 359 Runtime assets and 48 material textures once Codea reads the installed manifest. Individual environment files are **unverified**. Use **Diagnostics** on the title screen if the game cannot index the manifest. Missing artwork is omitted from the scene.
 
+The latest upload contains 28 readable 1024×1024 RGB materials with matching pixels at opposite edges. The game includes five derived 512×256 tiles. **Supplied terrain → Enable** on the title screen makes these available to supplement the installed pack or run the chapter with ground artwork. The other 23 materials do not map to this chapter's existing ground roles. Their membership in the reported set of 48 material textures remains unverified. See [source material mapping](Emberbound.codea/OfficialTerrain/ATTRIBUTION.md).
+
 The Codea project includes male and female cadet sprites rendered from the official Emberbound repository's models. The Runtime manifest takes priority where it supplies matching cadet art. The included sprites cover the generic cadet and unnamed sparring role, plus the two player body options. Full visual variants and individual layers remain unverified.
 
 ## Check the installed pack
@@ -10,7 +12,7 @@ Keep `AssetManifest.json` beside `Runtime` in the existing `EmberboundWorldAsset
 
 The academy expects the following Runtime roles. Names below describe game usage. The installed file names and manifest IDs determine the bindings.
 
-- **Ground** includes `terrain.grass`, `terrain.stone_path`, `terrain.training_yard`, `terrain.interior_floor`, and `terrain.roost`, with terrain transitions where the manifest describes them.
+- **Ground** includes `terrain.grass`, `terrain.stone_path`, `terrain.training_yard`, `terrain.interior_floor`, and `terrain.roost`. The supplied terrain option covers these five base roles. The Runtime ground art and terrain transitions remain unverified.
 - **Buildings** use the `building.` prefix with `grand_hall`, `dormitories`, `classrooms`, `library`, `infirmary`, `armory`, `merchant`, `arena`, `mess_hall`, `wing_headquarters`, and `dragon_roosts`.
 - **Props** use the `prop.` prefix with `banner`, `barrel`, `bed`, `bench`, `bookshelf`, `crate`, `desk`, `forge`, `market_stall`, `railing`, `rock`, `table`, `torch`, `training_dummy`, and `tree`.
 - **Named characters** use `character.general_cademir`, `character.fynn`, `character.seraphina`, `character.rowan`, `character.kade`, `character.liora`, `character.mira`, `character.tamsin`, and `character.merchant`. This list has no bundled replacements.

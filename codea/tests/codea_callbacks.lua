@@ -161,3 +161,38 @@ button("Continue")
 assert(game.campaign.cadet.name=="Iris" and game.map.id=="arena")
 assert(game.campaign.quest=="accepted" and not game.battle)
 print("Codea callbacks: diagnostics, creation, keyboard, zoom, NPC, travel, combat entry, controls and continue passed")
+
+-- The included materials are explicitly selected and can resume the same save.
+local terrainFrames, coverLabels = 0, 0
+function sprite(image)
+    if image.path and image.path:find("^OfficialTerrain/") then terrainFrames=terrainFrames+1 end
+end
+function text(value)
+    if value=="Cover" or value=="Blocks sight" then coverLabels=coverLabels+1 end
+end
+EB.Assets.new=function(options)
+    options.readManifest=function() return nil end
+    options.readProjectTexture=function(_,path)
+        if path:find("^OfficialTerrain/") then return {width=512,height=256,path=path} end
+        return {width=384,height=384,path=path}
+    end
+    return original(options)
+end
+dofile("Emberbound.codea/Main.lua")
+game=EB.Game
+setup()
+assert(not game.ready and not game.assets:resolve("terrain.stone_path",true))
+button("Enable")
+assert(game.ready and game.usingTerrain and not game.manifestReady)
+assert(#game.assets.verified.bundledTerrainRoles==5 and #game.assets.verified.missingRoles>0)
+button("Disable")
+assert(not game.ready and not game.usingTerrain)
+button("Enable")
+button("Continue")
+frame()
+assert(game.campaign.cadet.name=="Iris" and game.map.id=="arena" and terrainFrames>0)
+navigate("Arena Marshal",function() return game.panel=="dialogue" end)
+button("Begin")
+waitFor(function() return game.battle and game.battle:active().team=="player" end)
+assert(coverLabels>0)
+print("Codea callbacks: supplied terrain opt-in, disabled mode, saved campaign and arena overlays passed")

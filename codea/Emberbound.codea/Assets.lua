@@ -299,11 +299,12 @@ local function collect(record, key, folder, group, accept, depth, allowStrings)
 end
 
 local aliases = {
-    ["terrain.grass"] = {"grass", "grassy ground", "meadow", "academy grass"},
-    ["terrain.stone_path"] = {"stone path", "stone paving", "paving stone", "cobblestone", "flagstone path"},
+    ["terrain.grass"] = {"grass", "grassy ground", "meadow", "academy grass", "forest moss"},
+    ["terrain.stone_path"] = {"stone path", "stone paving", "paving stone", "cobblestone", "flagstone path",
+        "academy basalt pavers"},
     ["terrain.training_yard"] = {"training yard", "packed dirt", "dirt", "sand", "training sand"},
-    ["terrain.interior_floor"] = {"interior floor", "stone floor", "flagstone floor", "wood floor"},
-    ["terrain.roost"] = {"roost floor", "rock ground", "cliff ground", "mountain ground"},
+    ["terrain.interior_floor"] = {"interior floor", "stone floor", "flagstone floor", "wood floor", "stone flagstones"},
+    ["terrain.roost"] = {"roost floor", "rock ground", "cliff ground", "mountain ground", "cracked basalt"},
     ["building.grand_hall"] = {"grand hall", "academy grand hall", "great hall", "assembly hall"},
     ["building.dormitories"] = {"dormitories", "dormitory", "academy dormitory", "cadet dormitory"},
     ["building.classrooms"] = {"classrooms", "classroom", "lecture hall", "academy classroom"},
@@ -407,6 +408,27 @@ local function projectCadet(role)
     return metadata
 end
 
+local terrainPaths = {
+    ["terrain.grass"] = "OfficialTerrain/forest_moss.png",
+    ["terrain.stone_path"] = "OfficialTerrain/academy_basalt_pavers.png",
+    ["terrain.training_yard"] = "OfficialTerrain/training_sand.png",
+    ["terrain.interior_floor"] = "OfficialTerrain/stone_flagstones.png",
+    ["terrain.roost"] = "OfficialTerrain/cracked_basalt.png",
+}
+
+local function projectTerrain(assets, role)
+    local path = terrainPaths[role]
+    if not path then return nil end
+    local cached = assets.terrainAlternates[role]
+    if cached then return cached end
+    local metadata = makeMetadata({
+        id = role, width = 512, height = 256, anchorX = 0.5, anchorY = 0.5,
+    }, path, nil, "terrain")
+    metadata.project, metadata.bundledTerrain = true, true
+    assets.terrainAlternates[role] = metadata
+    return metadata
+end
+
 function Assets.new(options)
     options = options or {}
     local bindings = {}
@@ -416,9 +438,11 @@ function Assets.new(options)
         readManifest = options.readManifest or readManifest, decode = options.decode or decode,
         readTexture = options.readTexture or readTexture, fileExists = options.fileExists or fileExists,
         readProjectTexture = options.readProjectTexture or readProjectTexture,
+        bundledTerrain = options.bundledTerrain == true,
         budget = options.budget or 32 * 1024 * 1024, maxTextures = options.maxTextures or 48,
         records = {}, materials = {}, identifiers = {}, paths = {}, resolved = {},
         diagnostics = {}, resolutionErrors = {}, transitionCache = {},
+        terrainAlternates = {},
         cache = {}, failed = {}, count = 0, bytes = 0, clock = 0,
     }, Assets)
 end
@@ -427,6 +451,7 @@ function Assets:load()
     self.records, self.materials, self.identifiers, self.paths, self.resolved = {}, {}, {}, {}, {}
     self.diagnostics, self.failed, self.cache = {}, {}, {}
     self.resolutionErrors, self.transitionCache = {}, {}
+    self.terrainAlternates = {}
     self.count, self.bytes, self.clock = 0, 0, 0
     self.manifest, self.verified = nil, nil
 
@@ -472,6 +497,7 @@ end
 
 function Assets:bind(role, target)
     self.bindings[role], self.resolved[role], self.diagnostics["role:" .. role] = target, nil, nil
+    self.diagnostics["fallback:" .. role] = nil
     self.resolutionErrors[role], self.transitionCache = nil, {}
 end
 
@@ -511,7 +537,10 @@ function Assets:resolve(role, silent)
         end
     end
 
-    if not metadata and not missing and not binding then metadata = projectCadet(role) end
+    if not metadata and not missing and not binding then
+        metadata = projectCadet(role)
+        if not metadata and self.bundledTerrain then metadata = projectTerrain(self, role) end
+    end
 
     if metadata then
         if role:find("^terrain%.") then setGround(metadata) end
@@ -625,12 +654,13 @@ function Assets:makeRoom(cost)
     return true
 end
 
-function Assets:texture(role, silent)
-    local metadata = self:resolve(role, silent)
-    if not metadata then return nil end
+local function textureFor(self, metadata, silent)
     local key = metadata.path
+    local diagnostic = "texture:" .. key
     if self.failed[key] then
-        if not silent then self.diagnostics["texture:" .. key] = "Cannot load " .. key .. "." end
+        if not silent and not self.diagnostics[diagnostic] then
+            self.diagnostics[diagnostic] = "Cannot load " .. key .. "."
+        end
         return nil, metadata
     end
     self.clock = self.clock + 1
@@ -645,7 +675,7 @@ function Assets:texture(role, silent)
     local ok, image = pcall(loader, root, key)
     if not ok or not image then
         self.failed[key] = true
-        if not silent then self.diagnostics["texture:" .. key] = "Cannot load " .. key .. "." end
+        if not silent then self.diagnostics[diagnostic] = "Cannot load " .. key .. "." end
         return nil, metadata
     end
 
@@ -676,13 +706,36 @@ function Assets:texture(role, silent)
     return image, metadata
 end
 
+function Assets:texture(role, silent)
+    local metadata = self:resolve(role, silent)
+    if not metadata then return nil end
+    local image, loaded = textureFor(self, metadata, silent)
+    if image or not self.bundledTerrain or not metadata.ground or metadata.project then
+        return image, loaded
+    end
+    local alternate = projectTerrain(self, role)
+    if not alternate then return nil, loaded end
+    local alternateImage, alternateMetadata = textureFor(self, alternate, silent)
+    if alternateImage then
+        if not silent then
+            local diagnostic = "fallback:" .. role
+            if not self.diagnostics[diagnostic] then
+                self.diagnostics[diagnostic] = "Bundled material tile supplies " .. role
+                    .. " because " .. metadata.path .. " could not be loaded."
+            end
+        end
+        return alternateImage, alternateMetadata
+    end
+    return nil, loaded
+end
+
 function Assets:cacheStats()
     return { count = self.count, bytes = self.bytes, budget = self.budget, limit = self.maxTextures }
 end
 
 function Assets:audit(roles)
     local result = { runtime = #self.records, materials = #self.materials,
-        present = 0, missing = {}, missingRoles = {}, unverified = 0 }
+        present = 0, missing = {}, missingRoles = {}, bundledTerrainRoles = {}, unverified = 0 }
     local function verify(records)
         for _, metadata in ipairs(records) do
             local ok, exists = pcall(self.fileExists, self.root, metadata.path)
@@ -698,7 +751,12 @@ function Assets:audit(roles)
     verify(self.records)
     verify(self.materials)
     for _, role in ipairs(roles or {}) do
-        if not self:resolve(role) then result.missingRoles[#result.missingRoles + 1] = role end
+        local metadata = self:resolve(role)
+        if not metadata then
+            result.missingRoles[#result.missingRoles + 1] = role
+        elseif metadata.bundledTerrain then
+            result.bundledTerrainRoles[#result.bundledTerrainRoles + 1] = role
+        end
     end
     table.sort(result.missing)
     self.verified = result
@@ -707,6 +765,9 @@ end
 
 function Assets:report()
     local messages = {}
+    if self.bundledTerrain then
+        messages[#messages + 1] = "Attached terrain option enabled."
+    end
     if self.manifest then
         messages[#messages + 1] = string.format("Manifest indexes %d Runtime images and %d material images.",
             #self.records, #self.materials)
@@ -719,6 +780,9 @@ function Assets:report()
         messages[#messages + 1] = string.format("File check found %d present, %d missing, and %d unverified.",
             result.present, #result.missing, result.unverified)
         for _, path in ipairs(result.missing) do messages[#messages + 1] = "Missing file " .. path .. "." end
+        for _, role in ipairs(result.bundledTerrainRoles) do
+            messages[#messages + 1] = "Bundled material tile supplies " .. role .. "."
+        end
     end
     local alerts = {}
     for _, message in pairs(self.diagnostics) do alerts[#alerts + 1] = message end

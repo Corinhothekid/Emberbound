@@ -132,8 +132,94 @@ assert(assets:load() and assets:cacheStats().count == 0)
 
 local unavailable = EB.Assets.new({readManifest = function() return nil end})
 assert(not unavailable:load())
+assert(not unavailable:resolve("terrain.grass"))
 assert(table.concat(unavailable:report(), " "):find("Cannot read", 1, true))
 local invalid = EB.Assets.new({readManifest = function() return "{}" end, decode = function() return {} end})
 assert(not invalid:load())
 assert(table.concat(invalid:report(), " "):find("no recognized Runtime image paths", 1, true))
+
+local terrainReads = 0
+local bundled = EB.Assets.new({
+    bundledTerrain = true, projectRoot = "Project",
+    readManifest = function() return nil end,
+    readProjectTexture = function(root, path)
+        assert(root == "Project" and path == "OfficialTerrain/academy_basalt_pavers.png")
+        terrainReads = terrainReads + 1
+        return {width = 512, height = 256}
+    end,
+})
+assert(not bundled:load())
+local terrainAudit = bundled:audit({"terrain.grass", "terrain.stone_path", "terrain.training_yard",
+    "terrain.interior_floor", "terrain.roost", "building.grand_hall"})
+assert(terrainAudit.runtime == 0 and #terrainAudit.bundledTerrainRoles == 5)
+assert(terrainAudit.missingRoles[1] == "building.grand_hall")
+assert(terrainReads == 0)
+local terrainTexture, pavers = bundled:texture("terrain.stone_path")
+assert(terrainTexture and pavers.ground and pavers.project and pavers.bundledTerrain)
+assert(pavers.width == 512 and pavers.height == 256 and pavers.worldWidth == 128 and pavers.worldHeight == 64)
+assert(pavers.anchorX == 0.5 and pavers.anchorY == 0.5)
+assert(bundled:texture("terrain.stone_path") == terrainTexture)
+assert(terrainReads == 1 and bundled:cacheStats().bytes == 512 * 256 * 4)
+local bundledReport = table.concat(bundled:report(), " ")
+assert(bundledReport:find("Cannot read", 1, true))
+assert(bundledReport:find("Bundled material tile supplies terrain.training_yard", 1, true))
+assert(bundledReport:find("No indexed Runtime asset for building.grand_hall", 1, true))
+
+local partial = EB.Assets.new({
+    bundledTerrain = true,
+    bindings = {["terrain.roost"] = "stone_v02", ["terrain.interior_floor"] = "absent"},
+    readManifest = function() return "{}" end,
+    decode = function()
+        local runtime = {table.unpack(manifest.runtimeAssets)}
+        runtime[#runtime + 1] = {id = "academy_basalt_pavers", path = "Runtime/GroundTiles/Pavers.png"}
+        return {runtimeAssets = runtime}
+    end,
+})
+assert(partial:load())
+assert(not partial:resolve("terrain.grass").project)
+assert(partial:resolve("terrain.stone_path").id == "stone_v02")
+assert(partial:resolve("terrain.roost").id == "stone_v02")
+assert(partial:resolve("terrain.training_yard").bundledTerrain)
+assert(not partial:resolve("terrain.interior_floor"))
+assert(table.concat(partial:report(), " "):find("Binding for terrain.interior_floor", 1, true))
+
+local namedTerrain = EB.Assets.new({
+    bundledTerrain = true,
+    readManifest = function() return "{}" end,
+    decode = function()
+        return {runtime = {{id = "academy_basalt_pavers", path = "Runtime/GroundTiles/Pavers.png"}}}
+    end,
+})
+assert(namedTerrain:load())
+assert(namedTerrain:resolve("terrain.stone_path").id == "academy_basalt_pavers")
+
+local runtimeMisses, alternateReads = 0, 0
+local unreadable = EB.Assets.new({
+    bundledTerrain = true, root = "World", projectRoot = "Project",
+    bindings = {["terrain.stone_path"] = "stone_v02"},
+    readManifest = function() return "{}" end,
+    decode = function() return manifest end,
+    readTexture = function(root, path)
+        assert(root == "World" and path == "Runtime/GroundTiles/StonePath.png")
+        runtimeMisses = runtimeMisses + 1
+        return nil
+    end,
+    readProjectTexture = function(root, path)
+        assert(root == "Project" and path == "OfficialTerrain/academy_basalt_pavers.png")
+        alternateReads = alternateReads + 1
+        return {width = 512, height = 256}
+    end,
+})
+assert(unreadable:load())
+local intended = assert(unreadable:resolve("terrain.stone_path"))
+assert(intended.id == "stone_v02" and not intended.project)
+local substitute, substituteMetadata = unreadable:texture("terrain.stone_path")
+assert(substitute and substituteMetadata.bundledTerrain)
+assert(unreadable:resolve("terrain.stone_path") == intended)
+assert(not unreadable:texture("stone_v02"))
+assert(unreadable:texture("terrain.stone_path") == substitute)
+assert(runtimeMisses == 1 and alternateReads == 1)
+local unreadableReport = table.concat(unreadable:report(), " ")
+assert(unreadableReport:find("Cannot load Runtime/GroundTiles/StonePath.png", 1, true))
+assert(unreadableReport:find("Bundled material tile supplies terrain.stone_path because", 1, true))
 print("assets tests passed")

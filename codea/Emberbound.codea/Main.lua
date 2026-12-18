@@ -305,6 +305,24 @@ local function drawCreation()
         rows,function() if hideKeyboard then hideKeyboard() end; Game.typing=false; panel("title") end)
 end
 
+local function loadWorld(bundledTerrain)
+    Game.assets = EB.Assets.new({bundledTerrain=bundledTerrain})
+    Game.manifestReady = Game.assets:load() and true or false
+    Game.maps,Game.mapError,Game.usingTerrain = nil,nil,bundledTerrain
+    Game.ready = false
+    if Game.manifestReady or bundledTerrain then
+        local ok,maps = pcall(EB.World.build,Game.assets)
+        if ok then
+            Game.maps=maps
+            Game.assets:audit(EB.World.assetRoles(maps))
+            Game.ready=true
+        else
+            Game.mapError=tostring(maps)
+        end
+    end
+    Game.render = EB.Render.new(Game.assets)
+end
+
 local function drawAssets()
     local rows={}
     if Game.mapError then rows[#rows+1]=entry("Academy layout could not load.",Game.mapError) end
@@ -334,9 +352,16 @@ local function drawTitle()
             and (Game.saved and function() panel("new_game") end or newCadet) or nil}}),
         entry("Saved cadet",Game.saved and Game.saved.cadet.name or Game.saveMessage or "No save is available.",{{"Continue",
             Game.ready and Game.saved and function() beginCampaign(Game.saved) end or nil}}),
-        entry("Official world artwork",Game.ready and "Manifest indexed." or "Open diagnostics to check the world pack.",
+        entry("Official world artwork",Game.manifestReady and "Manifest indexed." or "Open diagnostics to check the world pack.",
             {{"Diagnostics",function() panel("assets") end}})
     }
+    if not Game.usingTerrain then
+        rows[#rows+1]=entry("Supplied terrain", "Use included ground tiles where Runtime ground art is unavailable.",
+            {{"Enable",function() loadWorld(true) end}})
+    else
+        rows[#rows+1]=entry("Supplied terrain enabled", "Remaining artwork gaps are listed in Diagnostics.",
+            {{"Disable",function() loadWorld(false) end}})
+    end
     modal("Emberbound",Game.saved and Game.saveMessage or "First Formation",rows)
 end
 
@@ -426,7 +451,11 @@ local function drawMapControls()
     local ui=EB.UI
     local m=ui.margin
     ui.panel(m,HEIGHT-53,math.min(430,WIDTH-2*m),43)
-    ui.text(Game.map.name,m+10,HEIGHT-42,math.min(410,WIDTH-2*m-20),ui.size+3)
+    ui.text(Game.map.name,m+10,HEIGHT-(Game.usingTerrain and 32 or 42),
+        math.min(410,WIDTH-2*m-20),ui.size+3)
+    if Game.usingTerrain then
+        ui.text("Supplied terrain enabled",m+10,HEIGHT-48,nil,ui.size-2,true)
+    end
     local labels={{"Locations","locations"},{"Journal","journal"},{"Squad","squad"},
         {"Inventory","cadet"},{"Assets","assets"},{"Save",nil}}
     local w=(WIDTH-2*m-5*(#labels-1))/#labels
@@ -444,18 +473,7 @@ local screens={title=drawTitle,new_game=confirmNew,creation=drawCreation,assets=
 function setup()
     if supportedOrientations and LANDSCAPE_ANY then supportedOrientations(LANDSCAPE_ANY) end
     if displayMode and FULLSCREEN then displayMode(FULLSCREEN) end
-    Game.assets = EB.Assets.new()
-    Game.ready = Game.assets:load() and true or false
-    if Game.ready then
-        local ok,maps = pcall(EB.World.build,Game.assets)
-        if ok then
-            Game.maps=maps
-            Game.assets:audit(EB.World.assetRoles(maps))
-        else
-            Game.ready,Game.mapError=false,tostring(maps)
-        end
-    end
-    Game.render = EB.Render.new(Game.assets)
+    loadWorld(false)
     Game.saved,Game.saveMessage = EB.Campaign.load()
     Game.touches = {}
     panel("title")
@@ -481,7 +499,8 @@ function draw()
                 end
             end
             Game.render:draw(Game.map,battleActors(),{
-                labels=true,healthBars=true,activeId=actor and actor.id,highlights=highlights,combat=true})
+                labels=true,healthBars=true,activeId=actor and actor.id,highlights=highlights,
+                terrainLabels=Game.usingTerrain})
         else
             if not Game.panel then stepWalk(dt) end
             local hero=Game.hero
