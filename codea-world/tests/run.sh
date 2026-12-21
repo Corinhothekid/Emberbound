@@ -16,8 +16,9 @@ if [ -z "$lua_bin" ]; then
 fi
 fixture="$(mktemp)"
 trap 'rm -f "$fixture"' EXIT
-python3 tests/official_fixture.py "$fixture"
+python3 tests/official_fixture.py "$fixture" "$@"
 for test in assets world_model render; do
     "$lua_bin" "tests/$test.lua"
 done
+"$lua_bin" tests/startup.lua "$fixture"
 "$lua_bin" tests/viewer.lua "$fixture"

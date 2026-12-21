@@ -4,7 +4,7 @@ This standalone Codea project opens at Emberbound Academy. It contains a scrolla
 
 ## Run in Codea
 
-1. Unzip the release and import or copy the complete `AvarenneWorld.codea` folder into Codea. Keep its Lua tabs, `Info.plist`, and `OfficialData` folder together. Use landscape orientation.
+1. Extract the ZIP in Files. Copy the complete `AvarenneWorld.codea` package to **On My iPad → Codea** or **On My iPhone → Codea**, then open the package. The viewer opens as a separate project. Keep its Lua tabs, `Info.plist`, and `OfficialData` together.
 2. Leave the installed asset folders and filenames intact. The viewer checks these Runtime locations in order.
 
    | Location | Runtime folder |
@@ -14,7 +14,11 @@ This standalone Codea project opens at Emberbound Academy. It contains a scrolla
    | Viewer project root | `asset.Runtime` |
 
    If the files are embedded in a different Codea project, copy that project's unchanged `EmberboundWorldAssets` folder into Codea Documents or the viewer project. The viewer reads an installed manifest from the selected pack when available and includes the supplied v2 manifest for installations containing the Runtime folders alone.
-3. Run the viewer. **Assets** lists the selected source, manifest counts, file audit, unbound scene roles, and texture decode errors encountered during scrolling. A role override in `AssetBindings.lua` can use an exact manifest ID or Runtime-relative path. For a realm-specific override, prefix the key with its realm ID and `/`, for example `caldrath_peaks/building.grand_hall`.
+3. Rotate the device to landscape and run the viewer. **Assets** lists the selected source, manifest counts, file audit, unbound scene roles, and texture decode errors encountered during scrolling. A role override in `AssetBindings.lua` can use an exact manifest ID or Runtime-relative path. For a realm-specific override, prefix the key with its realm ID and `/`, for example `caldrath_peaks/building.grand_hall`.
+
+If the viewer reports missing tabs, reopen the full project package from Files. `Main.lua` depends on the viewer's `Assets`, renderer, atlas, and realm tabs. The installed world sprite folder can stay in Codea Documents.
+
+Choose the Legacy runtime if Codea prompts for a runtime. The renderer uses that runtime's drawing APIs.
 
 ## Inspect the world
 

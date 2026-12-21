@@ -3,6 +3,75 @@ AW = AW or {}
 local viewer = {}
 AW.Viewer = viewer
 
+local tabs = {
+    {"AssetBindings","AssetBindings"},
+    {"Assets","Assets","new"},
+    {"WorldModel","WorldModel","new"},
+    {"WorldRender","Render","new"},
+    {"Atlas","Atlas","build"},
+    {"PaletteBindings","PaletteBindings"},
+    {"RealmPalettes","RealmPalettes","apply"},
+    {"Crownreach","Layouts","crownreach"},
+    {"Caldrath","Layouts","caldrath_peaks"},
+    {"Frostveil","Layouts","frostveil"},
+    {"Thornwood","Layouts","thornwood"},
+    {"Stormreach","Layouts","stormreach_coast"},
+    {"Sunfields","Layouts","sunfields"},
+    {"Ashen","Layouts","ashen_marches"},
+}
+
+local function tabReady(spec)
+    local module=AW[spec[2]]
+    if type(module)~="table" then return false end
+    local member=spec[3]
+    if not member then return true end
+    return type(module[member])==(spec[2]=="Layouts" and "table" or "function")
+end
+
+local function projectTabSource(name)
+    local filename=name..".lua"
+    if asset and type(readText)=="function" then
+        local ok,source=pcall(function() return readText(asset[filename]) end)
+        if ok and type(source)=="string" and source~="" then return source end
+    end
+    if asset and io and type(io.open)=="function" then
+        local ok,source=pcall(function()
+            local path=asset.path
+            if type(path)~="string" or path=="" then return end
+            local file=io.open(path.."/"..filename,"rb")
+            if not file then return end
+            local contents=file:read("*a")
+            file:close()
+            return contents
+        end)
+        if ok and type(source)=="string" and source~="" then return source end
+    end
+    if type(readProjectTab)=="function" then
+        local ok,source=pcall(readProjectTab,name)
+        if ok and type(source)=="string" and source~="" then return source end
+    end
+end
+
+local function checkProjectTabs()
+    local missing,detail={}
+    for _,spec in ipairs(tabs) do
+        if not tabReady(spec) then
+            local name=spec[1]
+            local source=projectTabSource(name)
+            if source and type(load)=="function" then
+                local tab,issue=load(source:gsub("^\239\187\191",""),"@"..name..".lua","t",_ENV)
+                if tab then
+                    local ok,value=pcall(tab)
+                    if not ok then issue=value end
+                end
+                if issue then detail=detail or tostring(issue) end
+            end
+            if not tabReady(spec) and name~="AssetBindings" then missing[#missing+1]=name end
+        end
+    end
+    if #missing>0 then return "Missing viewer tabs: "..table.concat(missing,", ")..".",detail end
+end
+
 local function uiMetrics()
     local inset = WIDTH / HEIGHT > 1.86 and 44 or 15
     local size = HEIGHT < 450 and 14 or 17
@@ -239,10 +308,11 @@ local function allRoles(layouts,geography)
 end
 
 function setup()
-    if supportedOrientations and LANDSCAPE_ANY then supportedOrientations(LANDSCAPE_ANY) end
-    if displayMode and FULLSCREEN then displayMode(FULLSCREEN) end
+    viewer.map=nil
     viewer.fingers,viewer.hit={},{}
     viewer.layers={regions=true,grid=false,collision=false}
+    viewer.startupIssue,viewer.startupDetail=checkProjectTabs()
+    if viewer.startupIssue then return end
     viewer.assets=AW.Assets.new({budget=72*1024*1024,maxTextures=72})
     viewer.artReady=viewer.assets:load() and true or false
     local source,readIssue=viewer.assets:readGeography()
@@ -266,8 +336,25 @@ function setup()
     academy()
 end
 
+local function drawStartupIssue()
+    local inset,size=uiMetrics()
+    local x,top=inset+15,HEIGHT-25
+    local width=WIDTH-x*2
+    pushStyle()
+    rectMode(CORNER)
+    textMode(CORNER)
+    font("AvenirNext-Medium")
+    caption("Avarenne World Viewer",x,top-32,width,size+8)
+    local instruction="Import and run the complete AvarenneWorld.codea project with all its Lua tabs."
+    caption(instruction,x,top-98,width,size)
+    caption(viewer.startupIssue,x,top-167,width,size-1,true)
+    if viewer.startupDetail then caption(viewer.startupDetail,x,top-229,width,size-2,true) end
+    popStyle()
+end
+
 function draw()
     background(16,20,24)
+    if viewer.startupIssue then drawStartupIssue(); return end
     if not viewer.map then return end
     viewer.render:update(math.min(DeltaTime or 0,0.1))
     viewer.render:draw(viewer.map,viewer.layers)

@@ -1,5 +1,11 @@
 # Avarenne World Viewer changelog
 
+## 0.1.1
+
+- Removed obsolete Codea orientation and display-mode calls.
+- Added startup checks and a recovery path for missing tabs whose source files are still in the viewer project.
+- Packaged the download as a single Codea project and verified its tab list.
+
 ## 0.1.0 — Phase One
 
 - Added a standalone landscape Codea viewer alongside First Formation.

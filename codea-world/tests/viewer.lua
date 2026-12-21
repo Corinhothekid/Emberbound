@@ -1,8 +1,6 @@
 local official = assert(loadfile(assert(arg[1],"Pass the official JSON fixture.")))()
 local base = "AvarenneWorld.codea/"
-for _,tab in ipairs({"Main","AssetBindings","Assets","WorldModel","WorldRender","Atlas",
-    "PaletteBindings","RealmPalettes","Crownreach","Caldrath","Frostveil","Thornwood",
-    "Stormreach","Sunfields","Ashen"}) do
+for _,tab in ipairs(official.__tabs) do
     dofile(base..tab..".lua")
 end
 
@@ -58,6 +56,7 @@ end
 
 setup()
 local viewer=AW.Viewer
+assert(viewer.startupIssue == nil)
 assert(viewer.map.id=="caldrath_peaks")
 assert(viewer.artReady and viewer.assets.verified.runtime==359 and viewer.assets.verified.materials==48)
 assert(viewer.model:canonicalMap(),viewer.geographyIssue)
