@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Buffer Order</key>
+	<array>
+		<string>Main</string>
+		<string>AssetBindings</string>
+		<string>Assets</string>
+		<string>WorldModel</string>
+		<string>WorldRender</string>
+		<string>Atlas</string>
+		<string>PaletteBindings</string>
+		<string>RealmPalettes</string>
+		<string>Crownreach</string>
+		<string>Caldrath</string>
+		<string>Frostveil</string>
+		<string>Thornwood</string>
+		<string>Stormreach</string>
+		<string>Sunfields</string>
+		<string>Ashen</string>
+	</array>
+</dict>
+</plist>
