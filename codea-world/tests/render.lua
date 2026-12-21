@@ -10,10 +10,12 @@ pushStyle, popStyle, spriteMode, rectMode, textMode, font, fontSize = noop, noop
 stroke, strokeWidth, noStroke, noTint, fill, rect, text, smooth = noop, noop, noop, noop, noop, noop, noop, noop
 function textSize(label) return #label * 6, 12 end
 local draws, reads, lines = {}, {}, 0
+local labels = {}
 local rgba
 function tint(r, g, b, a) rgba = {r, g, b, a} end
 function sprite(name, x, y, w, h) draws[#draws + 1] = {name=name, x=x, y=y, w=w, h=h, tint=rgba} end
 function line() lines = lines + 1 end
+function text(label) labels[#labels + 1] = label end
 
 local function close(actual, expected)
     assert(math.abs(actual - expected) < 0.001, tostring(actual) .. " != " .. tostring(expected))
@@ -157,4 +159,76 @@ view:focus(3, 3, 1, true)
 local viewportX, viewportY = view:worldToScreen(3, 3, 1)
 close(viewportX, 172)
 close(viewportY, 150)
-print("World renderer tests passed (chunks, scale, anchors, elevation art, wall faces, overlays, lighting, depth, shadows and camera)")
+
+view:setViewport()
+view:setZoom(1)
+view:focus(3, 3, 0, true)
+map.zoneLabels = {{zoneId="frostgate_plateau",name="Frostgate Plateau",x=4,y=6}}
+map.encounters = {
+    {id="near_pass",name="Frostgate Pass",minLevel=2,maxLevel=5,bounds={x=2,y=2,w=3,h=3}},
+    {id="far_pass",name="Far Pass",minLevel=6,maxLevel=6,bounds={x=75,y=66,w=4,h=4}}
+}
+lines, labels = 0, {}
+view:draw(map, {encounters=true,levels=true,zoneNames=true})
+assert(lines == 4, "Only visible encounter outline edges draw")
+assert(labels[1] == "Frostgate Plateau" and labels[2] == "Frostgate Pass  ·  Lv 2–5" and #labels == 2,
+       "Independent zone names and encounter level labels")
+local zoneX, zoneY = view:worldToScreen(4, 6, 0)
+assert(view:pickLabel(zoneX, zoneY + 15).zoneId == "frostgate_plateau", "Zone label can select its map")
+lines, labels = 0, {}
+view:draw(map, {levels=true})
+assert(lines == 0 and #labels == 1, "Level overlay can display independently of boundaries and zone names")
+
+local realm = {id="large",width=576,height=256,minElevation=0,maxElevation=12,
+    zoneLabels={{zoneId="center",name="Central Survey",x=288,y=128}},
+    sites={{id="pine_wharf",name="Pine Wharf",kind="port",x=434,y=105}}}
+local calls = 0
+local oldVisible, oldTile = model.visible, model.tile
+function model:visible(...) calls = calls + 1; return oldVisible(self, ...) end
+function model:tile(...) calls = calls + 1; return oldTile(self, ...) end
+view:fit(realm, 52)
+labels = {}
+view:draw(realm, {zoneNames=true,regions=true})
+assert(view.stats.overview and view.stats.chunks == 0 and calls == 0 and labels[1] == "Central Survey",
+       "Far overview preserves navigation without loading or clipping terrain chunks")
+local portX, portY = view:worldToScreen(434, 105, 0)
+assert(view:pickLabel(portX, portY + 14).site.id == "pine_wharf", "Major overview sites remain selectable")
+view:setZoom(1)
+view:draw(realm)
+assert(not view.stats.overview and calls == 1, "Terrain streaming returns after zooming in")
+
+for _, tab in ipairs({"Crownreach", "Caldrath", "Frostveil", "Thornwood", "Stormreach", "Sunfields", "Ashen",
+                      "NorthernRealms", "SouthernRealms"}) do
+    dofile(base .. tab .. ".lua")
+end
+local world = AW.WorldModel.new(AW.Layouts)
+local scenery = {}
+function scenery:resolve(role)
+    return role:match("^building%.") and assets.metadata["building.tower"] or assets.metadata["terrain.grass"]
+end
+function scenery:texture(role) return role, self:resolve(role) end
+local composite = AW.Render.new(scenery, world)
+composite:setZoom(0.7)
+local directedPasses = 0
+for _, rootZone in ipairs(world:regions()) do
+    local map = world:realmMap(rootZone.id)
+    for _, zone in ipairs(world:zones(rootZone.id)) do
+        for _, pass in ipairs(zone.links) do
+            local tx, ty = world:zonePosition(map.id, pass.to, pass.targetX, pass.targetY)
+            local destination = world:tile(map.id, tx, ty)
+            composite:focus(tx, ty, destination.z, true)
+            composite:draw(map)
+            local visible = {}
+            for _, item in ipairs(composite.queue) do
+                if item.data.zoneId then visible[item.data.zoneId] = true end
+            end
+            assert(visible[zone.id] and visible[pass.to], "Both zones render across " .. zone.id .. " → " .. pass.to)
+            local picked = composite:pick(map, WIDTH / 2, HEIGHT / 2)
+            assert(picked and world:zoneAt(map.id, picked.x, picked.y).id == pass.to,
+                   "The visible destination determines the active zone")
+            directedPasses = directedPasses + 1
+        end
+    end
+end
+assert(directedPasses == 28, "Render both directions of every local pass in the seven realms")
+print("World renderer tests passed (chunks, scale, elevation, overlays, lighting, depth, shadows, camera, overview and seams)")

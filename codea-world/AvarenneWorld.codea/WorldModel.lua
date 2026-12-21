@@ -171,7 +171,8 @@ local function compileObjects(index, objects, assets)
         ids[object.id] = true
         includeElevation(record, object.z)
         local instance = clone(object)
-        instance.regionId = object.regionId or record.id
+        instance.regionId = object.regionId or record.realmId or record.id
+        instance.zoneId = record.realmId and record.id or nil
         instance.footprint, instance.collisionFlags = objectFootprint(record, object, assets)
         addObject(index, instance)
     end
@@ -185,8 +186,38 @@ local function compileSites(record, sites)
             "Sites require unique ids and names in " .. record.id)
         ids[site.id] = true
         local point = clone(site)
-        point.regionId = point.regionId or record.id
+        point.regionId = point.regionId or record.realmId or record.id
+        if record.realmId then point.zoneId,point.zoneSite = record.id,point.id end
         record.sites[#record.sites + 1] = point
+    end
+end
+
+local function compileEncounters(record, encounters)
+    local ids = {}
+    for _, raw in ipairs(encounters or {}) do
+        assert(type(raw) == "table" and nonempty(raw.id) and nonempty(raw.name)
+            and not ids[raw.id], "Encounters require unique ids and names in " .. record.id)
+        local bounds = raw.bounds
+        local label = "Encounter " .. raw.id
+        validatePoint(record,bounds,label)
+        assert(integer(bounds.w,1,record.width-bounds.x+1) and integer(bounds.h,1,record.height-bounds.y+1),
+            label .. " exceeds " .. record.id)
+        assert(integer(raw.minLevel,1,1000) and integer(raw.maxLevel,raw.minLevel,1000),
+            label .. " needs an ordered level range")
+
+        local encounter = clone(raw)
+        encounter.regionId, encounter.zoneId = record.realmId, record.id
+        encounter.zoneEncounter = encounter.id
+        encounter.bounds, encounter.suggestedSpawns = clone(bounds), {}
+        for _, point in ipairs(raw.suggestedSpawns or {}) do
+            validatePoint(record,point,label .. " spawn")
+            assert(point.x >= bounds.x and point.x < bounds.x+bounds.w
+                and point.y >= bounds.y and point.y < bounds.y+bounds.h,
+                label .. " spawn lies outside the encounter")
+            encounter.suggestedSpawns[#encounter.suggestedSpawns+1] = clone(point)
+        end
+        ids[raw.id] = true
+        record.encounters[#record.encounters+1] = encounter
     end
 end
 
@@ -199,14 +230,17 @@ local function compileLayout(raw, assets)
     validatePoint(raw, raw.spawn, "Survey spawn")
 
     local record = clone(raw)
+    record.realmId = raw.realmId or raw.id
+    assert(nonempty(record.realmId), "Invalid realm id for " .. raw.id)
     record.minElevation, record.maxElevation = 0, 0
     record.layers, record.tiles, record.objects, record.default = nil, nil, nil, nil
-    record.sites, record.spawn = {}, clone(raw.spawn)
+    record.sites, record.encounters, record.spawn = {}, {}, clone(raw.spawn)
     local index = {record=record, default=clone(raw.default), objects={}, collisions={}}
     includeElevation(record, raw.default.z)
     index.layers, index.tiles = surfaceIndex(record, raw.layers, raw.tiles)
     compileObjects(index, raw.objects, assets)
     compileSites(record, raw.sites)
+    compileEncounters(record, raw.encounters)
     return index
 end
 
@@ -238,7 +272,8 @@ local function sourceSurface(index, x, y, requestedField)
         end
         return index.default and index.default[requestedField]
     end
-    local result = {x=x, y=y, z=0, regionId=record.id}
+    local result = {x=x, y=y, z=0, regionId=record.realmId or record.id}
+    if record.realmId then result.zoneId = record.id end
     mergeSurface(result, index.default)
     if layers then
         for _, layer in ipairs(layers) do
@@ -294,7 +329,13 @@ local function placementFits(mask, map)
     assert(area ~= 0, "Placement mask has no area")
 end
 
-local function compileGeography(data, indexes, assets)
+local function shift(point, entry)
+    local value = clone(point)
+    value.x, value.y = point.x+entry.x-1, point.y+entry.y-1
+    return value
+end
+
+local function compileGeography(data, indexes, assets, realm)
     assert(type(data) == "table" and data.version == 1, "Geography schema version 1 is required")
     assert(integer(data.width, 1, MAX_WORLD_DIMENSION) and integer(data.height, 1, MAX_WORLD_DIMENSION),
         "Invalid Avarenne map dimensions")
@@ -304,12 +345,14 @@ local function compileGeography(data, indexes, assets)
         "Geography needs supplied terrain or canonical placements")
 
     local record = {
-        id=CANONICAL_ID, name="Avarenne", width=data.width, height=data.height,
+        id=realm and ("realm:" .. realm.id) or CANONICAL_ID,
+        name=realm and realm.name or "Avarenne", width=data.width, height=data.height,
         minElevation=0, maxElevation=0, sites={}, labels={}, boundaries={},
         source=data.source, overviewZoom=data.overviewZoom,
-        roads=data.roads, rivers=data.rivers, note=data.note, points=data.points
+        roads=data.roads, rivers=data.rivers, note=data.note, points=data.points,
+        realmId=realm and realm.id, light=realm and realm.light, encounters={}, zoneLabels={}
     }
-    local index = {record=record, placements={}, objects={}, collisions={}}
+    local index = {record=record, placements={}, placementById={}, objects={}, collisions={}}
     if data.default then
         assert(type(data.default) == "table", "Invalid canonical default terrain")
         validateGround(data.default.ground, true)
@@ -331,24 +374,25 @@ local function compileGeography(data, indexes, assets)
     for _, raw in ipairs(placements) do
         validatePoint(record, raw, "Canonical placement")
         local localIndex = indexes[raw.region]
-        assert(localIndex and not used[raw.region], "Canonical placement must name an existing survey once")
+        assert(localIndex and not localIndex.placements and not used[raw.region],
+            "Placement must name an existing local survey once")
         used[raw.region] = true
         local group = localIndex.record
         local entry = {index=localIndex, x=raw.x, y=raw.y,
             right=raw.x + group.width - 1, bottom=raw.y + group.height - 1, mask=raw.mask}
-        assert(inside(record, entry.right, entry.bottom), "Placement exceeds Avarenne bounds for " .. group.id)
+        assert(inside(record, entry.right, entry.bottom), "Placement exceeds " .. record.name .. " bounds for " .. group.id)
         if raw.mask then placementFits(raw.mask, group) end
         for _, other in ipairs(placed) do
-            assert(not overlaps(entry, other), "Canonical survey tiles must not overlap")
+            assert(not overlaps(entry, other), "Survey tiles must not overlap in " .. record.name)
         end
         placed[#placed + 1] = entry
+        index.placementById[group.id] = entry
         includeElevation(record, group.minElevation)
         includeElevation(record, group.maxElevation)
         appendInBounds(index.placements, entry, entry.x, entry.y, entry.right, entry.bottom)
 
         local function translate(source)
-            local value = clone(source)
-            value.x, value.y = source.x + entry.x - 1, source.y + entry.y - 1
+            local value = shift(source,entry)
             value.sourceId = source.id
             value.id = group.id .. ":" .. source.id
             if source.siteId then value.siteId = group.id .. ":" .. source.siteId end
@@ -356,8 +400,27 @@ local function compileGeography(data, indexes, assets)
         end
         for _, site in ipairs(group.sites) do
             if inMask(entry.mask, site.x, site.y) then
-                record.sites[#record.sites + 1] = translate(site)
+                local value = translate(site)
+                if realm then value.zoneId,value.zoneSite = group.id,site.id end
+                record.sites[#record.sites + 1] = value
             end
+        end
+        if realm then
+            for _, encounter in ipairs(group.encounters) do
+                local value = clone(encounter)
+                value.id = group.id .. ":" .. encounter.id
+                value.bounds = shift(encounter.bounds,entry)
+                value.suggestedSpawns = {}
+                for _, spawn in ipairs(encounter.suggestedSpawns) do
+                    value.suggestedSpawns[#value.suggestedSpawns+1] = shift(spawn,entry)
+                end
+                record.encounters[#record.encounters+1] = value
+            end
+            local name = group.zoneName or group.name
+            record.zoneLabels[#record.zoneLabels+1] = {
+                id=group.id, zoneId=group.id, realmId=realm.id, name=name, zoneName=name, kind=group.zoneKind,
+                x=entry.x+math.floor((group.width-1)/2), y=entry.y+math.floor((group.height-1)/2)
+            }
         end
         for _, objects in pairs(localIndex.objects) do
             for _, object in ipairs(objects) do
@@ -417,24 +480,106 @@ local function applyCollision(index, tile)
     return tile
 end
 
-local function getSurface(index, x, y, requestedField)
-    if index.placements then
-        local entries = index.placements[chunkKey(chunkIndex(x), chunkIndex(y))]
-        if entries then
-            for _, entry in ipairs(entries) do
-                local localX, localY = x - entry.x + 1, y - entry.y + 1
-                if inside(entry.index.record, localX, localY) and inMask(entry.mask, localX, localY) then
-                    local value = sourceSurface(entry.index, localX, localY, requestedField)
-                    if requestedField then return value end
-                    if value then value.x, value.y = x, y end
-                    return applyCollision(index,value)
-                end
-            end
+local function placementAt(index, x, y)
+    if not index.placements then return end
+    local entries = index.placements[chunkKey(chunkIndex(x),chunkIndex(y))]
+    if not entries then return end
+    for _, entry in ipairs(entries) do
+        local localX, localY = x-entry.x+1, y-entry.y+1
+        if inside(entry.index.record,localX,localY) and inMask(entry.mask,localX,localY) then
+            return entry,localX,localY
         end
     end
-    local value = sourceSurface(index, x, y, requestedField)
+end
+
+local function getSurface(index, x, y, requestedField)
+    local entry, localX, localY = placementAt(index,x,y)
+    local value
+    if entry then value = sourceSurface(entry.index,localX,localY,requestedField)
+    else value = sourceSurface(index,x,y,requestedField) end
     if requestedField then return value end
+    if value then value.x,value.y = x,y end
     return applyCollision(index,value)
+end
+
+local function validateRealmLinks(realm, zones, origins)
+    local byId = {}
+    for _, zone in ipairs(zones) do byId[zone.id] = zone end
+    for _, zone in ipairs(zones) do
+        local used = {}
+        for _, link in ipairs(zone.links or {}) do
+            local label = "Zone link from " .. zone.id
+            validatePoint(zone,link,label)
+            local target = byId[link.to]
+            assert(target and target ~= zone,label .. " must name another zone in " .. realm.name)
+            assert(inside(target,link.targetX,link.targetY),label .. " lands outside " .. target.id)
+            local sourceOrigin,targetOrigin = origins[zone.id],origins[target.id]
+            local dx = sourceOrigin.x+link.x-targetOrigin.x-link.targetX
+            local dy = sourceOrigin.y+link.y-targetOrigin.y-link.targetY
+            assert(math.abs(dx)+math.abs(dy)==1, label .. " must align with an adjacent tile of " .. target.id)
+            local edgeOK = (dx==-1 and link.x==zone.width and link.targetX==1)
+                or (dx==1 and link.x==1 and link.targetX==target.width)
+                or (dy==-1 and link.y==zone.height and link.targetY==1)
+                or (dy==1 and link.y==1 and link.targetY==target.height)
+            assert(edgeOK,label .. " must connect two facing edges")
+            local key = link.x .. "," .. link.y .. "," .. target.id
+            assert(not used[key],label .. " is duplicated")
+            used[key] = true
+
+            local reciprocal
+            for _, back in ipairs(target.links or {}) do
+                if back.to==zone.id and back.x==link.targetX and back.y==link.targetY
+                    and back.targetX==link.x and back.targetY==link.y then reciprocal=true; break end
+            end
+            assert(reciprocal,label .. " has no reciprocal link from " .. target.id)
+        end
+    end
+
+    local connected, queue = {[realm.id]=true}, {realm}
+    local cursor = 1
+    while queue[cursor] do
+        for _, link in ipairs(queue[cursor].links or {}) do
+            if not connected[link.to] then
+                connected[link.to]=true
+                queue[#queue+1]=byId[link.to]
+            end
+        end
+        cursor=cursor+1
+    end
+    for _, zone in ipairs(zones) do
+        assert(connected[zone.id],zone.id .. " is disconnected from " .. realm.id)
+    end
+end
+
+local function compileRealm(realm, zones, indexes, assets)
+    local origins, maxX, maxY = {}, 0, 0
+    for _, zone in ipairs(zones) do
+        local origin = zone.origin
+        assert(type(origin)=="table" and integer(origin.x,1,MAX_WORLD_DIMENSION-zone.width+1)
+            and integer(origin.y,1,MAX_WORLD_DIMENSION-zone.height+1),
+            "Missing or invalid world origin for " .. zone.id)
+        origins[zone.id]=origin
+        maxX=math.max(maxX,origin.x+zone.width-1)
+        maxY=math.max(maxY,origin.y+zone.height-1)
+    end
+    table.sort(zones,function(a,b)
+        if a==realm then return b~=realm end
+        if b==realm then return false end
+        local originA,originB = origins[a.id],origins[b.id]
+        if originA.x~=originB.x then return originA.x<originB.x end
+        if originA.y~=originB.y then return originA.y<originB.y end
+        return a.id<b.id
+    end)
+    validateRealmLinks(realm,zones,origins)
+    local placements = {}
+    for _, zone in ipairs(zones) do
+        local origin = origins[zone.id]
+        placements[#placements+1]={region=zone.id,x=origin.x,y=origin.y}
+    end
+    return compileGeography({
+        version=1,width=maxX,height=maxY,placements=placements,
+        note=realm.note,overviewZoom=realm.overviewZoom
+    },indexes,assets,realm)
 end
 
 local function limit(value, default, ceiling)
@@ -450,7 +595,7 @@ function WorldModel.new(layouts, options)
         levelHeight=LEVEL_HEIGHT,
         maxChunks=limit(options.maxChunks, 64, 128),
         maxVisibleChunks=limit(options.maxVisibleChunks, 64, 128),
-        cacheCount=0, cacheClock=0, cache={}, indexes={}, ordered={},
+        cacheCount=0, cacheClock=0, cache={}, indexes={}, ordered={}, zoneGroups={}, realmMaps={},
         assets=options.assets, transitionCache={}, groundBlocked={}
     }, WorldModel)
 
@@ -459,18 +604,35 @@ function WorldModel.new(layouts, options)
         local id = index.record.id
         assert(id ~= CANONICAL_ID and not self.indexes[id], "Survey ids must be unique")
         self.indexes[id] = index
+        local realmId = index.record.realmId
+        local zones = self.zoneGroups[realmId]
+        if not zones then zones={}; self.zoneGroups[realmId]=zones end
+        zones[#zones+1] = index.record
     end
     local known = {}
     for _, id in ipairs(REALM_ORDER) do
         known[id] = true
-        if self.indexes[id] then self.ordered[#self.ordered + 1] = self.indexes[id].record end
+        local index = self.indexes[id]
+        if index and index.record.realmId==id then self.ordered[#self.ordered+1]=index.record end
     end
     local extra = {}
-    for id in pairs(self.indexes) do
-        if not known[id] then extra[#extra + 1] = id end
+    for id, index in pairs(self.indexes) do
+        if not known[id] and index.record.realmId==id then extra[#extra+1]=id end
     end
     table.sort(extra)
     for _, id in ipairs(extra) do self.ordered[#self.ordered + 1] = self.indexes[id].record end
+    for realmId,zones in pairs(self.zoneGroups) do
+        local index = self.indexes[realmId]
+        assert(index and index.record.realmId==realmId,"Missing root layout for " .. realmId)
+        if #zones>1 then
+            local composed = compileRealm(index.record,zones,self.indexes,self.assets)
+            assert(not self.indexes[composed.record.id],"Duplicate composite map id")
+            self.indexes[composed.record.id]=composed
+            self.realmMaps[realmId]=composed.record
+        else
+            self.realmMaps[realmId]=index.record
+        end
+    end
 
     if options.geography ~= nil then
         local ok, geography = pcall(compileGeography, options.geography, self.indexes, self.assets)
@@ -492,9 +654,61 @@ function WorldModel:region(id)
     return index and index.record
 end
 
+function WorldModel:zones(realmId)
+    return self.zoneGroups[realmId] or {}
+end
+
+function WorldModel:realmMap(realmId)
+    return self.realmMaps[realmId]
+end
+
+function WorldModel:zoneAt(mapId, x, y)
+    local index = self.indexes[mapId]
+    if not index or type(x)~="number" or type(y)~="number" then return end
+    local tileX,tileY = math.floor(x+0.5),math.floor(y+0.5)
+    local record = index.record
+    if not inside(record,tileX,tileY) then return end
+    if index.placements then
+        local entry,localX,localY = placementAt(index,tileX,tileY)
+        if entry then return entry.index.record,localX,localY end
+    elseif record.realmId then
+        return record,tileX,tileY
+    end
+end
+
+function WorldModel:zonePosition(mapId, zoneId, x, y)
+    local index = self.indexes[mapId]
+    if not index then return end
+    if mapId==zoneId and inside(index.record,x,y) then return x,y end
+    local entry = index.placementById and index.placementById[zoneId]
+    if entry and inside(entry.index.record,x,y) and inMask(entry.mask,x,y) then
+        return entry.x+x-1,entry.y+y-1
+    end
+end
+
 function WorldModel:sites(id)
     local record = self:region(id)
     return record and record.sites or {}
+end
+
+function WorldModel:encounters(id)
+    local record = self:region(id)
+    return record and record.encounters or {}
+end
+
+function WorldModel:encounterAt(id, x, y)
+    local map = self:region(id)
+    if not map or not inside(map,x,y) then return end
+    for _, encounter in ipairs(map.encounters or {}) do
+        if layerCovers(encounter.bounds,x,y) then return encounter end
+    end
+end
+
+function WorldModel:linkAt(id, x, y, targetId)
+    local record = self:region(id)
+    for _, link in ipairs(record and record.links or {}) do
+        if link.x==x and link.y==y and (not targetId or link.to==targetId) then return link end
+    end
 end
 
 function WorldModel:canonicalMap()

@@ -57,7 +57,7 @@ end
 setup()
 local viewer=AW.Viewer
 assert(viewer.startupIssue == nil)
-assert(viewer.map.id=="caldrath_peaks")
+assert(viewer.zone.id=="caldrath_peaks" and viewer.map.id=="realm:caldrath_peaks")
 assert(viewer.artReady and viewer.assets.verified.runtime==359 and viewer.assets.verified.materials==48)
 assert(viewer.model:canonicalMap(),viewer.geographyIssue)
 assert(#viewer.model:regions()==7)
@@ -99,6 +99,42 @@ for _,realm in ipairs(viewer.model:regions()) do
     end
 end
 
+local totalZones,totalEncounters=0,0
+local model=viewer.model
+for _,realm in ipairs(model:regions()) do
+    local map=model:realmMap(realm.id)
+    local zones=model:zones(realm.id)
+    local kinds={}
+    assert(#zones>=3 and #map.zoneLabels==#zones)
+    for _,zone in ipairs(zones) do
+        local size=({campus=96,city=128,outdoor=192,wilderness=256})[zone.zoneKind]
+        assert(size and zone.width>=size and zone.height>=size,zone.id.." violates its minimum size")
+        assert(model:tile(zone.id,zone.spawn.x,zone.spawn.y).blocked~=true,zone.id.." spawn is blocked")
+        if zone.zoneKind=="campus" then assert(#model:encounters(zone.id)==0,"The Academy must stay free of encounter areas") end
+        totalZones=totalZones+1
+        for _,link in ipairs(zone.links) do
+            local x,y=model:zonePosition(map.id,zone.id,link.x,link.y)
+            local bx,by=model:zonePosition(map.id,link.to,link.targetX,link.targetY)
+            local first,second=model:tile(map.id,x,y),model:tile(map.id,bx,by)
+            assert(math.abs(x-bx)+math.abs(y-by)==1 and first.z==second.z
+                and not first.blocked and not second.blocked,zone.id.." has an obstructed seam")
+        end
+        for _,area in ipairs(model:encounters(zone.id)) do
+            totalEncounters=totalEncounters+1
+            kinds[area.kind]=true
+            assert(area.bounds.w>=12 and area.bounds.h>=12 and #area.suggestedSpawns>0,
+                zone.id.." "..area.id.." needs more encounter space or spawn points")
+            for _,spawn in ipairs(area.suggestedSpawns) do
+                local tile=model:tile(zone.id,spawn.x,spawn.y)
+                assert(tile and not tile.blocked,zone.id.." "..area.id.." spawn blocked at "..spawn.x..","..spawn.y)
+            end
+        end
+    end
+    for _,kind in ipairs({"low","high","rare","elite","group","wandering","dungeon","boss"}) do
+        assert(kinds[kind],realm.id.." missing encounter type "..kind)
+    end
+end
+
 draw()
 assert(next(loaded),"Viewer never rendered a Runtime sprite")
 local zoom=viewer.render.zoom
@@ -114,6 +150,9 @@ touch(1,400,235,MOVING)
 touch(1,400,235,ENDED)
 assert(viewer.render.cameraX<x)
 click("Layers")
+click("Encounter boundaries")
+click("Suggested encounter levels")
+assert(viewer.layers.encounters and viewer.layers.levels)
 click("Isometric grid")
 assert(viewer.layers.grid)
 click("Collision footprints")
@@ -124,16 +163,35 @@ click("Avarenne overview")
 assert(viewer.map.id=="avarenne")
 click("Sites")
 click("Seabreak")
-assert(viewer.map.id=="stormreach_coast")
+assert(viewer.zone.id=="stormreach_coast")
 click("Academy")
-assert(viewer.map.id=="caldrath_peaks")
+assert(viewer.zone.id=="caldrath_peaks")
+local academyMap=viewer.map
+local gate=viewer.zone.links[1]
+local gx,gy=model:zonePosition(academyMap.id,viewer.zone.id,gate.x,gate.y)
+viewer.render:setZoom(0.6)
+viewer.render:focus(gx,gy,model:tile(academyMap.id,gx,gy).z,true)
+draw()
+touch(1,360,224,BEGAN)
+touch(1,314,247,MOVING)
+touch(1,314,247,ENDED)
+draw()
+assert(viewer.map==academyMap and viewer.zone.id==gate.to,"Pan across the academy seam changed scenes or missed the zone")
+click("Zones")
+click("Realm overview")
+draw()
+assert(viewer.render.stats.overview and viewer.render.stats.chunks==0)
 click("Realms")
 click("Sunfields")
-assert(viewer.map.id=="sunfields")
+assert(viewer.zone.id=="sunfields")
+click("Zones")
+click("Watermeadows  192×192")
+assert(viewer.zone.id=="sunfields_watermeadows")
 click("Reset")
-local tx,ty=viewer.render:worldToScreen(viewer.map.spawn.x,viewer.map.spawn.y,
-    viewer.model:tile(viewer.map.id,viewer.map.spawn.x,viewer.map.spawn.y).z)
+local zx,zy=model:zonePosition(viewer.map.id,viewer.zone.id,viewer.zone.spawn.x,viewer.zone.spawn.y)
+local tx,ty=viewer.render:worldToScreen(zx,zy,model:tile(viewer.map.id,zx,zy).z)
 assert(tx==WIDTH/2 and ty==HEIGHT/2)
 assert(viewer.model.cacheCount<=64)
 assert(not setupGame and not EB)
-print("Viewer passes with the supplied map, palettes and manifest plus mocked Codea drawing.")
+print(("Viewer passes with %d zones, %d encounter areas, official artwork metadata and mocked Codea drawing.")
+    :format(totalZones,totalEncounters))

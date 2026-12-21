@@ -5,13 +5,18 @@ for _, file in ipairs({"Crownreach", "Caldrath", "Frostveil", "Thornwood", "Stor
 end
 
 local Model = AW.WorldModel
-local world = Model.new(AW.Layouts)
+local realmRoots = {}
+for id, layout in pairs(AW.Layouts) do
+    if not layout.realmId or layout.realmId==layout.id then realmRoots[id]=layout end
+end
+local world = Model.new(realmRoots)
 local expected = {"crownreach","caldrath_peaks","frostveil","thornwood","stormreach_coast","sunfields","ashen_marches"}
 assert(#world:regions() == 7 and world.chunkSize == 16 and world.levelHeight == 16)
 assert(not world:canonicalMap() and not world:geographyIssue())
 assert(world.cacheCount == 0)
 for order, region in ipairs(world:regions()) do
     assert(region.id == expected[order])
+    assert(world:realmMap(region.id)==region and #world:zones(region.id)==1)
     local spawn = assert(world:tile(region.id, region.spawn.x, region.spawn.y))
     assert(spawn.regionId == region.id and spawn.ground and #world:sites(region.id) > 0)
     assert(region.maxElevation >= spawn.z and region.minElevation <= spawn.z)
@@ -172,4 +177,81 @@ assert(water.blocked and water.regionId == "crownreach")
 assert(macro:tile(atlas.id,18,5).blocked == false)
 local macroChunk=macro:chunk(atlas.id,0,0)
 assert(macroChunk.objects[1].id == "gate" and macroChunk.objects[1].surfaceZ == 2)
-print("World model passed (seven surveys, bounded chunks, atlas, placements, footprints, corners and elevation)")
+local connected = {
+    crownreach={
+        id="crownreach",name="Capital",width=16,height=12,origin={x=1,y=4},zoneKind="city",
+        default={ground="terrain.grass",z=2},spawn={x=8,y=5,zoom=0.6},light={252,246,233},
+        sites={{id="market",name="Market",x=7,y=6}},
+        links={{to="crownreach_outdoors",x=16,y=5,targetX=1,targetY=8}}
+    },
+    crownreach_outdoors={
+        id="crownreach_outdoors",name="The Outlands",realmId="crownreach",width=32,height=18,
+        origin={x=17,y=1},zoneKind="outdoor",default={ground="terrain.water",z=1},spawn={x=2,y=8},
+        links={
+            {to="crownreach",x=1,y=8,targetX=16,targetY=5},
+            {to="crownreach_wilds",x=32,y=9,targetX=1,targetY=9}
+        },
+        sites={{id="ford",name="The Ford",x=4,y=8}},
+        encounters={{
+            id="road_patrol",name="Road patrol",kind="patrol",difficulty="moderate",minLevel=2,maxLevel=4,
+            bounds={x=7,y=2,w=4,h=5}, suggestedSpawns={{x=8,y=3},{x=10,y=2}}
+        }}
+    },
+    crownreach_wilds={
+        id="crownreach_wilds",name="The Wilds",realmId="crownreach",width=48,height=18,
+        origin={x=49,y=1},zoneKind="wilderness",default={ground="terrain.stone",z=1},spawn={x=2,y=9},
+        links={{to="crownreach_outdoors",x=1,y=9,targetX=32,targetY=9}}
+    }
+}
+local stream = Model.new(connected,{assets=cornerAssets,maxChunks=2,maxVisibleChunks=3})
+local root, strip = stream:region("crownreach"), stream:realmMap("crownreach")
+assert(#stream:regions()==1 and stream:regions()[1]==root and root.width==16)
+assert(strip==stream:region("realm:crownreach") and strip.width==96 and strip.height==18)
+assert(strip.realmId=="crownreach" and strip.spawn.x==8 and strip.spawn.y==8 and strip.light==root.light)
+assert(stream.cacheCount==0)
+local zones=stream:zones("crownreach")
+assert(#zones==3 and zones[1]==root and zones[2].id=="crownreach_outdoors" and zones[3].id=="crownreach_wilds")
+assert(#strip.zoneLabels==3 and strip.zoneLabels[2].name=="The Outlands")
+assert(stream:linkAt(root.id,16,5).targetY==8)
+assert(stream:linkAt(zones[2].id,1,8,root.id).targetX==16)
+assert(stream:linkAt(zones[2].id,1,8,zones[3].id)==nil)
+
+local sourceZone,sourceX,sourceY=stream:zoneAt(strip.id,16,8)
+assert(sourceZone==root and sourceX==16 and sourceY==5)
+local eastZone,eastX,eastY=stream:zoneAt(strip.id,16.51,8)
+assert(eastZone==zones[2] and eastX==1 and eastY==8)
+assert(stream:zoneAt(strip.id,16,1)==nil and stream:zoneAt("missing",16,8)==nil)
+assert(stream:tile(strip.id,16,1)==nil)
+local worldX,worldY=stream:zonePosition(strip.id,zones[2].id,4,8)
+assert(worldX==20 and worldY==8)
+assert(stream:zonePosition(strip.id,zones[2].id,35,8)==nil)
+assert(stream:zonePosition(root.id,root.id,7,6)==7)
+assert(#strip.sites==2 and strip.sites[2].id=="crownreach_outdoors:ford")
+assert(strip.sites[2].zoneSite=="ford" and strip.sites[2].zoneId==zones[2].id)
+assert(stream:sites(zones[2].id)[1].zoneSite=="ford")
+assert(strip.sites[2].x==20 and strip.sites[2].y==8)
+
+local view=stream:visible(strip.id,14,8,19,10)
+assert(#view==2 and stream.cacheCount==2)
+local westTile,eastTile=stream:tile(strip.id,16,8),stream:tile(strip.id,17,8)
+assert(westTile.zoneId==root.id and eastTile.zoneId==zones[2].id)
+assert(eastTile.regionId==root.id and eastTile.z==1)
+assert(westTile.eastRise==16 and westTile.transition=="grass_water_6")
+assert(stream:tile(strip.id,50,8).zoneId==zones[3].id and stream.cacheCount==2)
+assert(#stream:visible(strip.id,1,1,strip.width,strip.height)<=3)
+assert(stream.cacheCount<=2)
+
+local localEncounter=stream:encounters(zones[2].id)[1]
+local area=stream:encounterAt(strip.id,24,3)
+assert(localEncounter.bounds.x==7 and area.bounds.x==23 and area.suggestedSpawns[1].x==24)
+assert(area.zoneId==zones[2].id and area.zoneEncounter=="road_patrol" and area.maxLevel==4)
+assert(stream:encounterAt(strip.id,30,3)==nil and stream:encounterAt(root.id,8,3)==nil)
+
+connected.crownreach_wilds.links={}
+local valid,issue=pcall(Model.new,connected)
+assert(not valid and issue:find("reciprocal"),tostring(issue))
+connected.crownreach_wilds.links={{to="crownreach_outdoors",x=1,y=9,targetX=32,targetY=9}}
+connected.crownreach_outdoors.links[2].targetY=10
+valid,issue=pcall(Model.new,connected)
+assert(not valid and issue:find("align"),tostring(issue))
+print("World model passed (surveys, atlas, streaming, reciprocal realm zones, encounters, transitions and elevation)")

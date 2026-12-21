@@ -42,12 +42,12 @@ end
 local standard = runtime({},false)
 assert(not standard.supportedOrientations and not standard.displayMode)
 standard.setup()
-assert(not standard.AW.Viewer.startupIssue and standard.AW.Viewer.map.id=="caldrath_peaks")
+assert(not standard.AW.Viewer.startupIssue and standard.AW.Viewer.zone.id=="caldrath_peaks")
 standard.draw()
 
 local legacy = runtime({},true)
 legacy.setup()
-assert(not legacy.AW.Viewer.startupIssue and legacy.AW.Viewer.map.id=="caldrath_peaks")
+assert(not legacy.AW.Viewer.startupIssue and legacy.AW.Viewer.zone.id=="caldrath_peaks")
 legacy.draw()
 
 for _,tab in ipairs({"Assets","WorldModel","WorldRender","Sunfields"}) do
@@ -76,14 +76,14 @@ assert(incomplete.AW.Assets==nil)
 incomplete.setup()
 assert(restored[1]=="Assets")
 assert(incomplete.AW.Assets and not incomplete.AW.Viewer.startupIssue)
-assert(incomplete.AW.Viewer.map.id=="caldrath_peaks")
+assert(incomplete.AW.Viewer.zone.id=="caldrath_peaks")
 incomplete.draw()
 
 local onDisk = runtime({Assets=true},false)
 onDisk.asset = {path=base:gsub("/$","")}
 onDisk.setup()
 assert(onDisk.AW.Assets and not onDisk.AW.Viewer.startupIssue)
-assert(onDisk.AW.Viewer.map.id=="caldrath_peaks")
+assert(onDisk.AW.Viewer.zone.id=="caldrath_peaks")
 
 local adjacent = runtime({Assets=true},false)
 adjacent.asset["Assets.lua"] = {source="\239\187\191"..readTab("Assets")}

@@ -24,15 +24,16 @@ function RealmPalettes.apply(layouts,data,assets)
 
     local result={}
     for key,layout in pairs(layouts) do
-        local shared=(AW.PaletteBindings or {})[layout.id] or {}
-        local omissions=(AW.PaletteMissing or {})[layout.id] or {}
-        local official=data.palettes[layout.name]
+        local realm=layouts[layout.realmId] or layout
+        local shared=(AW.PaletteBindings or {})[realm.id] or {}
+        local omissions=(AW.PaletteMissing or {})[realm.id] or {}
+        local official=data.palettes[realm.name]
         local preferred=type(official)=="table" and preference(official) or {}
         local overridden=AW.AssetBindings or {}
         local function bind(role)
             if type(role)~="string" then return role end
             local scoped=layout.id.."/"..role
-            local selected=overridden[scoped] or overridden[role]
+            local selected=overridden[scoped] or overridden[realm.id.."/"..role] or overridden[role]
             if selected then
                 assets:bind(scoped,selected)
                 return scoped

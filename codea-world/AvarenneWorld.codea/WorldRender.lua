@@ -5,7 +5,7 @@ Render.__index = Render
 AW.Render = Render
 
 local HALF_WIDTH, HALF_HEIGHT = 64, 32
-local MIN_ZOOM, MAX_ZOOM = 0.026, 2.5
+local MIN_ZOOM, MAX_ZOOM = 0.004, 2.5
 local TILE, OBJECT = 1, 2
 local DEFAULT_LIGHT = {250, 246, 237, dx = 0.75, dy = -0.42, shadow = 58}
 local realmLights = {
@@ -25,6 +25,8 @@ local GRID = {206, 219, 212, 102}
 local BLOCKED = {241, 126, 116, 230}
 local COVER = {238, 195, 119, 215}
 local SIGHT = {186, 159, 233, 230}
+local ENCOUNTER = {238, 155, 130, 221}
+local OVERVIEW_SITES = {capital = true, city = true, port = true, settlement = true, village = true}
 
 local function clamp(value, lower, upper)
     return math.min(upper, math.max(lower, value))
@@ -79,7 +81,7 @@ function Render.new(assets, model)
         queue = {},
         spare = {},
         labelHits = {},
-        stats = {chunks = 0, tiles = 0, objects = 0, shadows = 0},
+        stats = {chunks = 0, tiles = 0, objects = 0, shadows = 0, overview = false},
         lightCache = {}
     }, Render)
 end
@@ -196,6 +198,14 @@ function Render:visibleBounds(map)
     end
     return math.max(1, math.floor(minX)), math.max(1, math.floor(minY)),
            math.min(map.width, math.ceil(maxX)), math.min(map.height, math.ceil(maxY))
+end
+
+function Render:requiresOverview(minX, minY, maxX, maxY)
+    local size, limit = self.model.chunkSize, self.model.maxVisibleChunks
+    if not size or not limit or minX > maxX or minY > maxY then return false end
+    local columns = math.floor((maxX - 1) / size) - math.floor((minX - 1) / size) + 1
+    local rows = math.floor((maxY - 1) / size) - math.floor((minY - 1) / size) + 1
+    return columns * rows > limit
 end
 
 function Render:pick(map, sx, sy)
@@ -461,6 +471,13 @@ function Render:drawTileOverlay(item, options)
     end
 end
 
+function Render:overlayLine(x1, y1, x2, y2)
+    if self:intersects(math.min(x1, x2) - 1, math.min(y1, y2) - 1,
+                       math.abs(x1 - x2) + 2, math.abs(y1 - y2) + 2) then
+        line(x1, y1, x2, y2)
+    end
+end
+
 function Render:drawBoundaries(map)
     stroke(246, 199, 117, 180)
     strokeWidth(1.4)
@@ -470,7 +487,7 @@ function Render:drawBoundaries(map)
             local previous, point = points[index - 1], points[index]
             local x1, y1 = self:worldToScreen(previous.x, previous.y, previous.z or 0)
             local x2, y2 = self:worldToScreen(point.x, point.y, point.z or 0)
-            line(x1, y1, x2, y2)
+            self:overlayLine(x1, y1, x2, y2)
         end
     end
 end
@@ -497,9 +514,50 @@ end
 function Render:labelPosition(map, point, marginY)
     local x, y = self:worldToScreen(point.x, point.y, point.z or 0)
     if not self:intersects(x - 120, y - 24 - marginY, 240, 48 + marginY * 2) then return end
-    if point.z ~= nil then return x, y end
+    if point.z ~= nil or self.stats.overview then return x, y end
     local tile = self.model:tile(map.id, point.x, point.y)
     return self:worldToScreen(point.x, point.y, (tile and tile.z) or 0)
+end
+
+function Render:drawZoneNames(map)
+    noTint()
+    noStroke()
+    local marginY = math.max(math.abs(map.minElevation or 0), math.abs(map.maxElevation or 0))
+        * (self.model.levelHeight or 16) * self.zoom
+    for _, zone in ipairs(map.zoneLabels or {}) do
+        local x, y = self:labelPosition(map, zone, marginY)
+        if x then self:label(zone.name, {zoneId = zone.zoneId or zone.id}, x, y, true) end
+    end
+end
+
+function Render:drawEncounterBounds(map)
+    stroke(ENCOUNTER[1], ENCOUNTER[2], ENCOUNTER[3], ENCOUNTER[4])
+    strokeWidth(1.6)
+    for _, encounter in ipairs(map.encounters or {}) do
+        local bounds = encounter.bounds
+        local left, top, z = bounds.x - 0.5, bounds.y - 0.5, encounter.z or 0
+        local right, bottom = left + bounds.w, top + bounds.h
+        local x1, y1 = self:worldToScreen(left, top, z)
+        local x2, y2 = self:worldToScreen(right, top, z)
+        local x3, y3 = self:worldToScreen(right, bottom, z)
+        local x4, y4 = self:worldToScreen(left, bottom, z)
+        self:overlayLine(x1, y1, x2, y2)
+        self:overlayLine(x2, y2, x3, y3)
+        self:overlayLine(x3, y3, x4, y4)
+        self:overlayLine(x4, y4, x1, y1)
+    end
+end
+
+function Render:drawEncounterLevels(map)
+    noTint()
+    noStroke()
+    for _, encounter in ipairs(map.encounters or {}) do
+        local bounds = encounter.bounds
+        local x, y = self:worldToScreen(bounds.x + (bounds.w - 1) / 2, bounds.y + (bounds.h - 1) / 2, encounter.z or 0)
+        local level = tostring(encounter.minLevel)
+        if encounter.minLevel ~= encounter.maxLevel then level = level .. "–" .. encounter.maxLevel end
+        self:label(encounter.name .. "  ·  Lv " .. level, {encounter = encounter}, x, y, false)
+    end
 end
 
 function Render:drawLabels(map)
@@ -518,7 +576,10 @@ function Render:drawLabels(map)
         end
     end
     for _, site in ipairs(map.sites or {}) do
-        if self.zoom >= 0.35 or site.kind == "capital" then
+        local kind = type(site.kind) == "string" and site.kind:lower() or nil
+        local id = site.zoneSite or site.sourceId or site.id
+        local landmark = OVERVIEW_SITES[kind] or id == "academy" or id == "emberbound_academy"
+        if self.zoom >= 0.35 or kind == "capital" or (self.stats.overview and landmark) then
             local x, y = self:labelPosition(map, site, marginY)
             if x then
                 self:label(site.name, {site = site, regionId = site.regionId or map.id}, x, y, false)
@@ -556,8 +617,11 @@ function Render:draw(map, options)
     for index = #self.labelHits, 1, -1 do self.labelHits[index] = nil end
     self.stats.tiles, self.stats.objects, self.stats.shadows = 0, 0, 0
     local minX, minY, maxX, maxY = self:visibleBounds(map)
+    self.stats.overview = self:requiresOverview(minX, minY, maxX, maxY)
     local chunks = {}
-    if minX <= maxX and minY <= maxY then chunks = self.model:visible(map.id, minX, minY, maxX, maxY) or {} end
+    if not self.stats.overview and minX <= maxX and minY <= maxY then
+        chunks = self.model:visible(map.id, minX, minY, maxX, maxY) or {}
+    end
     self.stats.chunks = #chunks
     for _, chunk in ipairs(chunks) do
         for rowIndex = 1, chunk.height do
@@ -582,10 +646,11 @@ function Render:draw(map, options)
         self:drawItem(item, map, options)
         if item.kind == TILE then self:drawTileOverlay(item, options) end
     end
-    if options.regions then
-        self:drawBoundaries(map)
-        self:drawLabels(map)
-    end
+    if options.regions then self:drawBoundaries(map) end
+    if options.encounters then self:drawEncounterBounds(map) end
+    if options.zoneNames then self:drawZoneNames(map) end
+    if options.regions then self:drawLabels(map) end
+    if options.levels then self:drawEncounterLevels(map) end
     noTint()
     popStyle()
 end

@@ -18,6 +18,8 @@ local tabs = {
     {"Stormreach","Layouts","stormreach_coast"},
     {"Sunfields","Layouts","sunfields"},
     {"Ashen","Layouts","ashen_marches"},
+    {"NorthernRealms","Layouts","crownreach_outdoors"},
+    {"SouthernRealms","Layouts","sunfields_watermeadows"},
 }
 
 local function tabReady(spec)
@@ -129,35 +131,38 @@ local function elevation(map,x,y)
     return tile and tile.z or 0
 end
 
+local function focusZone(zone,point,zoom)
+    local x,y=viewer.model:zonePosition(viewer.map.id,zone.id,point.x,point.y)
+    if not x then return end
+    viewer.render:setZoom(zoom)
+    viewer.render:focus(x,y,point.z or elevation(viewer.map,x,y),true)
+end
+
 local function reset()
-    local map=viewer.map
-    local spawn=map.spawn
-    if map.id=="avarenne" then
-        viewer.render:fit(map,70)
-    else
-        viewer.render:setZoom(spawn.zoom or 0.65)
-        local x,y=spawn.x,spawn.y
-        viewer.render:focus(x,y,elevation(map,x,y),true)
-    end
+    local zone=viewer.zone
+    if zone then focusZone(zone,zone.spawn,zone.spawn.zoom or 0.65)
+    else viewer.render:fit(viewer.map,70) end
 end
 
 local function visit(id,site)
-    if site and site.localRegion then
-        id=site.localRegion
-        local localSiteId=site.localSite
+    if site and (site.localRegion or site.zoneId) then
+        id=site.localRegion or site.zoneId
+        local localSiteId=site.localSite or site.zoneSite or site.id
         site=nil
         for _,candidate in ipairs(viewer.model:sites(id)) do
             if candidate.id==localSiteId then site=candidate; break end
         end
     end
-    local map=viewer.model:region(id)
-    if not map then return end
-    viewer.map=map
-    if site then
-        viewer.render:setZoom(site.zoom or 0.82)
-        viewer.render:focus(site.x,site.y,site.z or elevation(map,site.x,site.y),true)
+    local record=viewer.model:region(id)
+    if not record then return end
+    if id=="avarenne" then
+        viewer.map,viewer.zone=record,nil
+        viewer.render:fit(record,70)
     else
-        reset()
+        viewer.map=viewer.model:realmMap(record.realmId or record.id)
+        viewer.zone=record
+        if site then focusZone(record,site,site.zoom or 0.82)
+        else reset() end
     end
     show(nil)
 end
@@ -217,7 +222,8 @@ local function drawRealms()
         rows[#rows+1]=action("Canonical atlas unavailable. Select a realm to inspect its local map.")
     end
     for _,realm in ipairs(viewer.model:regions()) do
-        rows[#rows+1]=action(realm.name,function() visit(realm.id) end,viewer.map.id==realm.id)
+        rows[#rows+1]=action(realm.name,function() visit(realm.id) end,
+            viewer.zone and (viewer.zone.realmId or viewer.zone.id)==realm.id)
     end
     drawSheet("Realms",rows)
 end
@@ -230,9 +236,29 @@ local function drawSites()
     drawSheet("Sites",rows)
 end
 
+local function drawZones()
+    local rows={}
+    local zone=viewer.zone
+    if zone then
+        rows[1]=action("Realm overview",function()
+            viewer.render:fit(viewer.map,55)
+            show(nil)
+        end)
+        for _,entry in ipairs(viewer.model:zones(zone.realmId or zone.id)) do
+            local label=(entry.zoneName or entry.name).."  "..entry.width.."×"..entry.height
+            rows[#rows+1]=action(label,function() visit(entry.id) end,zone.id==entry.id)
+        end
+    else
+        rows[1]=action("Choose a realm",function() show("realms") end)
+    end
+    drawSheet("Zones",rows)
+end
+
 local function drawLayers()
     local rows={}
-    for _,layer in ipairs({{"regions","Region and site names"},{"grid","Isometric grid"},{"collision","Collision footprints"}}) do
+    for _,layer in ipairs({{"regions","Region and site names"},{"zoneNames","Zone names"},
+        {"encounters","Encounter boundaries"},{"levels","Suggested encounter levels"},
+        {"grid","Isometric grid"},{"collision","Collision footprints"}}) do
         local key,label=layer[1],layer[2]
         rows[#rows+1]=action(label,function() viewer.layers[key]=not viewer.layers[key] end,viewer.layers[key])
     end
@@ -248,7 +274,7 @@ local function drawAssets()
     drawSheet("Assets",rows)
 end
 
-local sheets={realms=drawRealms,sites=drawSites,layers=drawLayers,assets=drawAssets}
+local sheets={realms=drawRealms,sites=drawSites,zones=drawZones,layers=drawLayers,assets=drawAssets}
 
 local function drawControls()
     local inset,size=uiMetrics()
@@ -257,23 +283,26 @@ local function drawControls()
     rectMode(CORNER)
     textMode(CORNER)
     font("AvenirNext-Medium")
-    local label=viewer.map.name
+    local label=viewer.zone and (viewer.zone.zoneName or viewer.zone.name) or viewer.map.name
     fontSize(size+4)
     local labelWidth=textSize(label)
     panel(inset,HEIGHT-55,labelWidth+27,42)
     caption(label,inset+13,HEIGHT-42,nil,size+4)
-    if not viewer.artReady then
+    if viewer.render.stats.overview then
+        caption("Zoom in for terrain",inset,HEIGHT-75,WIDTH-2*inset,size-1,true)
+    elseif not viewer.artReady then
         caption("World artwork unavailable",inset,HEIGHT-75,WIDTH-2*inset,size-1,true)
     end
     local controls={
         action("Realms",function() show("realms") end,viewer.sheet=="realms"),
+        action("Zones",function() show("zones") end,viewer.sheet=="zones"),
         action("Sites",function() show("sites") end,viewer.sheet=="sites"),
         action("Academy",academy),
         action("Reset",reset),
         action("Layers",function() show("layers") end,viewer.sheet=="layers"),
         action("Assets",function() show("assets") end,viewer.sheet=="assets")
     }
-    local width=math.min(124,(WIDTH-inset*2-30)/#controls)
+    local width=math.min(124,(WIDTH-inset*2-(#controls-1)*6)/#controls)
     for index,item in ipairs(controls) do
         button(item.label,inset+(index-1)*(width+6),12,width,44,item.run,item.active)
     end
@@ -308,9 +337,9 @@ local function allRoles(layouts,geography)
 end
 
 function setup()
-    viewer.map=nil
+    viewer.map,viewer.zone=nil,nil
     viewer.fingers,viewer.hit={},{}
-    viewer.layers={regions=true,grid=false,collision=false}
+    viewer.layers={regions=true,zoneNames=true,encounters=false,levels=false,grid=false,collision=false}
     viewer.startupIssue,viewer.startupDetail=checkProjectTabs()
     if viewer.startupIssue then return end
     viewer.assets=AW.Assets.new({budget=72*1024*1024,maxTextures=72})
@@ -358,6 +387,10 @@ function draw()
     if not viewer.map then return end
     viewer.render:update(math.min(DeltaTime or 0,0.1))
     viewer.render:draw(viewer.map,viewer.layers)
+    if viewer.zone and not viewer.render.stats.overview then
+        local tile=viewer.render:pick(viewer.map,WIDTH/2,HEIGHT/2)
+        if tile then viewer.zone=viewer.model:zoneAt(viewer.map.id,tile.x,tile.y) or viewer.zone end
+    end
     drawControls()
 end
 
@@ -406,9 +439,10 @@ function touched(touch)
         local item=hitAt(x,y)
         if item and item.action then
             item.action()
-        elseif not item and not viewer.sheet and viewer.layers.regions then
+        elseif not item and not viewer.sheet then
             local label=viewer.render:pickLabel(x,y)
             if label and label.site then visit(viewer.map.id,label.site)
+            elseif label and label.zoneId then visit(label.zoneId)
             elseif label and viewer.map.id=="avarenne" and viewer.model:region(label.id) then visit(label.id) end
         end
     end

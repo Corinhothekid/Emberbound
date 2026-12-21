@@ -16,4 +16,6 @@ The following layout roles have no confirmed match in the supplied Runtime manif
 
 The royal and civic grounds use their available paving and street artwork. Academy gates reuse the official town gatehouse. Academy administration uses the civic hall. The arena uses the training pavilion beside its training terrace. The mess hall and six wing headquarters reuse the dormitory and classroom artwork. Dedicated academy gate, administration, arena, mess and wing frontage sprites would distinguish those facilities. The waterfall positions are in the layout. Their watercourse and exposed cliff faces use available artwork. The Ashen channel is built as a dry basalt ravine. A future active channel would need official lava art.
 
+The expanded Caldrath Foothills and Wilderness share the existing waterfall art gap. Cave and dungeon entrances use existing cliff faces, ruin arches, or building exteriors as landmarks. Their locations and approaches are inspectable, with interiors reserved for future work.
+
 The official world map marks boundaries as undecided and routes as approximate. The atlas preserves the route traces and locator positions. Final coastline matching would require the referenced base map or more detailed geography.

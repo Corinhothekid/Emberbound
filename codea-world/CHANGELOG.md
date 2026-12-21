@@ -1,5 +1,12 @@
 # Avarenne World Viewer changelog
 
+## 0.2.0 — Connected realm expansion
+
+- Expanded into 21 zones with a 96×96 Academy, six 128×128 realm hubs, seven 192×192 outdoor zones, and seven 256×256 wilderness zones.
+- Joined detailed maps with 14 reciprocal connections rendered on continuous realm surfaces. The supplied atlas and settlement jumps remain available.
+- Added 70 inactive encounter areas with typed encounters, bounds, levels, difficulty, and suggested spawn points.
+- Added the **Zones** menu, encounter overlays, and a wide-zoom overview. Normal views continue to stream terrain with the existing renderer and cache limits.
+
 ## 0.1.1
 
 - Removed obsolete Codea orientation and display-mode calls.
