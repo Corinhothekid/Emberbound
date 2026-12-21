@@ -107,7 +107,7 @@ for _,realm in ipairs(model:regions()) do
     local kinds={}
     assert(#zones>=3 and #map.zoneLabels==#zones)
     for _,zone in ipairs(zones) do
-        local size=({campus=96,city=128,outdoor=192,wilderness=256})[zone.zoneKind]
+        local size=({campus=128,city=128,outdoor=192,wilderness=256})[zone.zoneKind]
         assert(size and zone.width>=size and zone.height>=size,zone.id.." violates its minimum size")
         assert(model:tile(zone.id,zone.spawn.x,zone.spawn.y).blocked~=true,zone.id.." spawn is blocked")
         if zone.zoneKind=="campus" then assert(#model:encounters(zone.id)==0,"The Academy must stay free of encounter areas") end
@@ -135,8 +135,31 @@ for _,realm in ipairs(model:regions()) do
     end
 end
 
+dofile("tests/caldrath.lua")(model,viewer.assets)
+
 draw()
 assert(next(loaded),"Viewer never rendered a Runtime sprite")
+assert(not viewer.render.stats.overview,"The courtyard should open at terrain inspection zoom")
+local function checkCourtyardFocus()
+    local map=viewer.map
+    local courtyard=assert(map.grandCourtyard)
+    for _,site in ipairs(map.sites) do
+        if site.id==courtyard.siteId then
+            local x,y=viewer.render:worldToScreen(site.x,site.y,courtyard.z)
+            assert(x==WIDTH/2 and y==HEIGHT/2,"Academy did not focus on the Grand Courtyard")
+            return
+        end
+    end
+    error("Composite map lost the Grand Courtyard jump")
+end
+checkCourtyardFocus()
+WIDTH,HEIGHT=1366,1024
+click("Academy")
+draw()
+checkCourtyardFocus()
+assert(not viewer.render.stats.overview,"The courtyard should open at terrain inspection zoom on iPad")
+WIDTH,HEIGHT=844,390
+click("Academy")
 local zoom=viewer.render.zoom
 touch(1,350,235,BEGAN)
 touch(2,470,235,BEGAN)
@@ -157,6 +180,8 @@ click("Isometric grid")
 assert(viewer.layers.grid)
 click("Collision footprints")
 assert(viewer.layers.collision)
+click("Dragon landing footprints")
+assert(viewer.layers.landingFootprints)
 click("Close")
 click("Realms")
 click("Avarenne overview")
@@ -166,6 +191,10 @@ click("Seabreak")
 assert(viewer.zone.id=="stormreach_coast")
 click("Academy")
 assert(viewer.zone.id=="caldrath_peaks")
+checkCourtyardFocus()
+click("Sites")
+click("Grand Courtyard")
+checkCourtyardFocus()
 local academyMap=viewer.map
 local gate=viewer.zone.links[1]
 local gx,gy=model:zonePosition(academyMap.id,viewer.zone.id,gate.x,gate.y)

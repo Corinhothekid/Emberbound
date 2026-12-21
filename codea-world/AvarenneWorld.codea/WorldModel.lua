@@ -192,6 +192,51 @@ local function compileSites(record, sites)
     end
 end
 
+local function validateBounds(record, bounds, label)
+    validatePoint(record,bounds,label)
+    assert(integer(bounds.w,1,record.width-bounds.x+1) and integer(bounds.h,1,record.height-bounds.y+1),
+        label .. " exceeds " .. record.id)
+end
+
+local function compileGrandCourtyard(record, raw)
+    if not raw then return end
+    local court = clone(raw)
+    validateBounds(record,court.bounds,"Grand Courtyard")
+    assert(integer(court.z,-32,32),"Grand Courtyard needs a level")
+    local courtyardSite
+    for _,site in ipairs(record.sites) do
+        if site.id==court.siteId then courtyardSite=site; break end
+    end
+    assert(courtyardSite,"Grand Courtyard needs a map site")
+    local bounds=court.bounds
+    assert(courtyardSite.x>=bounds.x and courtyardSite.y>=bounds.y
+        and courtyardSite.x<bounds.x+bounds.w and courtyardSite.y<bounds.y+bounds.h,
+        "Grand Courtyard site lies outside its floor")
+    court.bounds,court.landingAreas=clone(bounds),{}
+    local ids={}
+    for _,landing in ipairs(raw.landingAreas or {}) do
+        assert(nonempty(landing.id) and nonempty(landing.name) and not ids[landing.id],
+            "Landing footprints require unique ids and names")
+        local area=landing.bounds
+        validateBounds(record,area,"Landing footprint "..landing.id)
+        assert(area.x>=bounds.x and area.y>=bounds.y
+            and area.x+area.w<=bounds.x+bounds.w and area.y+area.h<=bounds.y+bounds.h,
+            "Landing footprint lies outside the Grand Courtyard")
+        for _,other in ipairs(court.landingAreas) do
+            local previous=other.bounds
+            assert(area.x+area.w<=previous.x or previous.x+previous.w<=area.x
+                or area.y+area.h<=previous.y or previous.y+previous.h<=area.y,
+                "Grand Courtyard landing footprints overlap")
+        end
+        local value=clone(landing)
+        value.bounds=clone(area)
+        court.landingAreas[#court.landingAreas+1]=value
+        ids[landing.id]=true
+    end
+    court.zoneId=record.id
+    record.grandCourtyard=court
+end
+
 local function compileEncounters(record, encounters)
     local ids = {}
     for _, raw in ipairs(encounters or {}) do
@@ -199,9 +244,7 @@ local function compileEncounters(record, encounters)
             and not ids[raw.id], "Encounters require unique ids and names in " .. record.id)
         local bounds = raw.bounds
         local label = "Encounter " .. raw.id
-        validatePoint(record,bounds,label)
-        assert(integer(bounds.w,1,record.width-bounds.x+1) and integer(bounds.h,1,record.height-bounds.y+1),
-            label .. " exceeds " .. record.id)
+        validateBounds(record,bounds,label)
         assert(integer(raw.minLevel,1,1000) and integer(raw.maxLevel,raw.minLevel,1000),
             label .. " needs an ordered level range")
 
@@ -240,6 +283,7 @@ local function compileLayout(raw, assets)
     index.layers, index.tiles = surfaceIndex(record, raw.layers, raw.tiles)
     compileObjects(index, raw.objects, assets)
     compileSites(record, raw.sites)
+    compileGrandCourtyard(record, raw.grandCourtyard)
     compileEncounters(record, raw.encounters)
     return index
 end
@@ -415,6 +459,18 @@ local function compileGeography(data, indexes, assets, realm)
                     value.suggestedSpawns[#value.suggestedSpawns+1] = shift(spawn,entry)
                 end
                 record.encounters[#record.encounters+1] = value
+            end
+            if group.grandCourtyard then
+                local court = clone(group.grandCourtyard)
+                court.siteId = group.id .. ":" .. court.siteId
+                court.bounds = shift(court.bounds,entry)
+                court.landingAreas = {}
+                for _, landing in ipairs(group.grandCourtyard.landingAreas) do
+                    local area = clone(landing)
+                    area.bounds = shift(landing.bounds,entry)
+                    court.landingAreas[#court.landingAreas+1] = area
+                end
+                record.grandCourtyard = court
             end
             local name = group.zoneName or group.name
             record.zoneLabels[#record.zoneLabels+1] = {

@@ -478,6 +478,19 @@ function Render:overlayLine(x1, y1, x2, y2)
     end
 end
 
+function Render:drawGridBounds(bounds, z)
+    local left, top = bounds.x - 0.5, bounds.y - 0.5
+    local right, bottom = left + bounds.w, top + bounds.h
+    local x1, y1 = self:worldToScreen(left, top, z)
+    local x2, y2 = self:worldToScreen(right, top, z)
+    local x3, y3 = self:worldToScreen(right, bottom, z)
+    local x4, y4 = self:worldToScreen(left, bottom, z)
+    self:overlayLine(x1, y1, x2, y2)
+    self:overlayLine(x2, y2, x3, y3)
+    self:overlayLine(x3, y3, x4, y4)
+    self:overlayLine(x4, y4, x1, y1)
+end
+
 function Render:drawBoundaries(map)
     stroke(246, 199, 117, 180)
     strokeWidth(1.4)
@@ -534,17 +547,30 @@ function Render:drawEncounterBounds(map)
     stroke(ENCOUNTER[1], ENCOUNTER[2], ENCOUNTER[3], ENCOUNTER[4])
     strokeWidth(1.6)
     for _, encounter in ipairs(map.encounters or {}) do
-        local bounds = encounter.bounds
-        local left, top, z = bounds.x - 0.5, bounds.y - 0.5, encounter.z or 0
-        local right, bottom = left + bounds.w, top + bounds.h
-        local x1, y1 = self:worldToScreen(left, top, z)
-        local x2, y2 = self:worldToScreen(right, top, z)
-        local x3, y3 = self:worldToScreen(right, bottom, z)
-        local x4, y4 = self:worldToScreen(left, bottom, z)
-        self:overlayLine(x1, y1, x2, y2)
-        self:overlayLine(x2, y2, x3, y3)
-        self:overlayLine(x3, y3, x4, y4)
-        self:overlayLine(x4, y4, x1, y1)
+        self:drawGridBounds(encounter.bounds, encounter.z or 0)
+    end
+end
+
+function Render:drawLandingFootprints(courtyard)
+    local z = courtyard.z or 0
+    stroke(227, 201, 148, 157)
+    strokeWidth(0.95)
+    self:drawGridBounds(courtyard.bounds, z)
+
+    local areas = courtyard.landingAreas or {}
+    stroke(127, 214, 207, 214)
+    strokeWidth(1.35)
+    for _, area in ipairs(areas) do self:drawGridBounds(area.bounds, z) end
+
+    if self.zoom < 0.28 then return end
+    noTint()
+    noStroke()
+    for _, area in ipairs(areas) do
+        local bounds = area.bounds
+        if area.name then
+            local x, y = self:worldToScreen(bounds.x + (bounds.w - 1) / 2, bounds.y + (bounds.h - 1) / 2, z)
+            self:label(area.name, nil, x, y, false)
+        end
     end
 end
 
@@ -648,6 +674,7 @@ function Render:draw(map, options)
     end
     if options.regions then self:drawBoundaries(map) end
     if options.encounters then self:drawEncounterBounds(map) end
+    if options.landingFootprints and map.grandCourtyard then self:drawLandingFootprints(map.grandCourtyard) end
     if options.zoneNames then self:drawZoneNames(map) end
     if options.regions then self:drawLabels(map) end
     if options.levels then self:drawEncounterLevels(map) end

@@ -1,6 +1,6 @@
 # Avarenne World Viewer
 
-This standalone Codea project opens at Emberbound Academy. It contains a scrollable Avarenne atlas and 21 detailed zones grouped into seven realms. The atlas follows the supplied realm and settlement locators and routes. Within each realm, connected zones share one continuous camera and streamed map.
+This standalone Codea project opens at Emberbound Academy’s Grand Courtyard. It contains a scrollable Avarenne atlas and 21 detailed zones grouped into seven realms. The atlas follows the supplied realm and settlement locators and routes. Within each realm, connected zones share one continuous camera and streamed map.
 
 ## Run in Codea
 
@@ -26,8 +26,8 @@ Choose the Legacy runtime if Codea prompts for a runtime. The renderer uses that
 - Open **Realms** and select **Avarenne overview** for the connected atlas, or choose a realm directly.
 - Open **Zones** for size labels, direct jumps, and a realm-wide overview. At the widest zoom, the viewer shows navigation labels and boundaries. Zoom in to stream the detailed terrain.
 - Use **Sites** or a visible site label for a settlement, district, or landmark. Selecting an atlas site opens the corresponding realm detail.
-- **Academy** returns directly to Emberbound Academy. Its site list includes the wings, grounds, defenses, and Caldrath passes.
-- **Layers** toggles zone names, region and site names, encounter boundaries, suggested encounter levels, the grid, and collision footprints.
+- **Academy** returns directly to the Grand Courtyard. The Caldrath site list includes the command citadel, wing towers, observation balconies, grounds, defenses, and passes.
+- **Layers** toggles dragon landing footprints, zone names, region and site names, encounter boundaries, suggested encounter levels, the grid, and collision footprints.
 
 ## World construction
 
@@ -41,9 +41,11 @@ Choose the Legacy runtime if Codea prompts for a runtime. The renderer uses that
 | Sunfields | Brightford and Farmlands | Watermeadows | Giltgrass Downs |
 | Ashen Marches | Blackreach Bastion and the Pass | Cinderway | Basalt Hollow |
 
-The Academy campus is 96×96 tiles. The six other hubs are 128×128. These are logical tile dimensions. The main approaches continue across 14 reciprocal zone connections.
+The Academy campus and six other hubs are 128×128 logical tiles. The main approaches continue across 14 reciprocal zone connections.
 
-The academy has four approaches and gate positions, the Grand Hall, six numbered wing headquarters, dormitories, classrooms, library, infirmary, armory, mess hall, shops, training yard, arena, roosts, flight and Selection Day terraces, gardens, walls, and watchtower positions. The asset report records shared architecture and the sprites still needed for distinct landmarks.
+The academy’s centerpiece is a level 48×48 open-air Grand Courtyard paved in dark basalt and stone flagstone. Six wing towers, raised observation balconies, broad stairs, and the command citadel frame the court. Four clear 16×16 footprints are reserved for future dragon landings, with open space around them for takeoff, parades, ceremonies, and future battles. **Layers → Dragon landing footprints** shows the reservation outlines without occupying any tiles.
+
+The campus also retains four approaches and gate positions, the Grand Hall, dormitories, classrooms, library, infirmary, armory, mess hall, shops, training yard, arena, roosts, flight and Selection Day terraces, gardens, and defenses. The asset report records the official pieces reused in the courtyard architecture.
 
 Caldrath's outer zones add pine forests, grass clearings, ridge trails, rivers, bridge crossings, waterfall locations, abandoned camps, ruins, cave entrances, a remote village, an outpost, and low-level encounter meadows beyond the Academy. The campus itself has no monster encounter areas. Each realm has data for low-level, high-level, rare, elite, group, wandering, dungeon, and boss areas. The 70 areas include a boundary, suggested spawn locations, level range, and difficulty. They are inspection metadata for later development.
 

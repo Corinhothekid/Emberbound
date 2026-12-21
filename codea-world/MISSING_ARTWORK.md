@@ -18,4 +18,6 @@ The royal and civic grounds use their available paving and street artwork. Acade
 
 The expanded Caldrath Foothills and Wilderness share the existing waterfall art gap. Cave and dungeon entrances use existing cliff faces, ruin arches, or building exteriors as landmarks. Their locations and approaches are inspectable, with interiors reserved for future work.
 
+The Grand Courtyard uses the official basalt pavers, stone flagstones, watchtowers, stair pieces, and parapets. The command citadel uses the Grand Hall artwork as part of its composition. The observation balconies are built from raised paving and stone parapets. Dedicated citadel and balcony sprites and individual wing tower variants are absent from the manifest.
+
 The official world map marks boundaries as undecided and routes as approximate. The atlas preserves the route traces and locator positions. Final coastline matching would require the referenced base map or more detailed geography.

@@ -136,6 +136,14 @@ local function focusZone(zone,point,zoom)
     if not x then return end
     viewer.render:setZoom(zoom)
     viewer.render:focus(x,y,point.z or elevation(viewer.map,x,y),true)
+    local court=zone.grandCourtyard
+    if court and point.id==court.siteId then
+        -- Keep the opening terrain visible on larger displays with the same chunk budget.
+        local render=viewer.render
+        while render.zoom<2.5 and render:requiresOverview(render:visibleBounds(viewer.map)) do
+            render:setZoom(render.zoom*1.14)
+        end
+    end
 end
 
 local function reset()
@@ -170,8 +178,9 @@ end
 local function academy()
     local map=viewer.model:region("caldrath_peaks")
     if not map then return end
+    local destination=map.grandCourtyard and map.grandCourtyard.siteId or "emberbound_academy"
     for _,site in ipairs(viewer.model:sites(map.id)) do
-        if site.id=="academy" or site.id=="emberbound_academy" then
+        if site.id==destination then
             visit(map.id,site)
             return
         end
@@ -230,8 +239,11 @@ end
 
 local function drawSites()
     local rows={}
+    local court=viewer.map.grandCourtyard
     for _,site in ipairs(viewer.model:sites(viewer.map.id)) do
-        rows[#rows+1]=action(site.name,function() visit(viewer.map.id,site) end)
+        local row=action(site.name,function() visit(viewer.map.id,site) end)
+        if court and site.id==court.siteId then table.insert(rows,1,row)
+        else rows[#rows+1]=row end
     end
     drawSheet("Sites",rows)
 end
@@ -258,7 +270,8 @@ local function drawLayers()
     local rows={}
     for _,layer in ipairs({{"regions","Region and site names"},{"zoneNames","Zone names"},
         {"encounters","Encounter boundaries"},{"levels","Suggested encounter levels"},
-        {"grid","Isometric grid"},{"collision","Collision footprints"}}) do
+        {"grid","Isometric grid"},{"collision","Collision footprints"},
+        {"landingFootprints","Dragon landing footprints"}}) do
         local key,label=layer[1],layer[2]
         rows[#rows+1]=action(label,function() viewer.layers[key]=not viewer.layers[key] end,viewer.layers[key])
     end
@@ -339,7 +352,8 @@ end
 function setup()
     viewer.map,viewer.zone=nil,nil
     viewer.fingers,viewer.hit={},{}
-    viewer.layers={regions=true,zoneNames=true,encounters=false,levels=false,grid=false,collision=false}
+    viewer.layers={regions=true,zoneNames=true,encounters=false,levels=false,grid=false,collision=false,
+        landingFootprints=false}
     viewer.startupIssue,viewer.startupDetail=checkProjectTabs()
     if viewer.startupIssue then return end
     viewer.assets=AW.Assets.new({budget=72*1024*1024,maxTextures=72})

@@ -11,10 +11,13 @@ stroke, strokeWidth, noStroke, noTint, fill, rect, text, smooth = noop, noop, no
 function textSize(label) return #label * 6, 12 end
 local draws, reads, lines = {}, {}, 0
 local labels = {}
-local rgba
+local rgba, firstLine
 function tint(r, g, b, a) rgba = {r, g, b, a} end
 function sprite(name, x, y, w, h) draws[#draws + 1] = {name=name, x=x, y=y, w=w, h=h, tint=rgba} end
-function line() lines = lines + 1 end
+function line(...)
+    lines = lines + 1
+    if lines == 1 then firstLine = {...} end
+end
 function text(label) labels[#labels + 1] = label end
 
 local function close(actual, expected)
@@ -178,6 +181,26 @@ assert(view:pickLabel(zoneX, zoneY + 15).zoneId == "frostgate_plateau", "Zone la
 lines, labels = 0, {}
 view:draw(map, {levels=true})
 assert(lines == 0 and #labels == 1, "Level overlay can display independently of boundaries and zone names")
+
+lines, labels = 0, {}
+view:focus(4, 4, 2, true)
+view:draw(map, {landingFootprints=true})
+assert(lines == 0 and #labels == 0, "Landing overlay skips maps without a courtyard")
+map.grandCourtyard = {z=2,bounds={x=2,y=2,w=6,h=6},
+    landingAreas={{id="east",name="East landing",bounds={x=3,y=3,w=2,h=2}}}}
+view:draw(map)
+assert(lines == 0 and #labels == 0, "Landing footprints are opt-in")
+local tilesWithoutFootprints = view.stats.tiles
+view:draw(map, {landingFootprints=true})
+assert(lines == 8 and labels[1] == "East landing", "The courtyard and landing area each draw four outlined edges")
+assert(view.stats.tiles == tilesWithoutFootprints, "The landing overlay only draws navigation geometry")
+local cornerX, cornerY = view:worldToScreen(1.5, 1.5, 2)
+close(firstLine[1], cornerX)
+close(firstLine[2], cornerY)
+view:focus(75, 65, 2, true)
+lines, labels = 0, {}
+view:draw(map, {landingFootprints=true})
+assert(lines == 0 and #labels == 0, "Offscreen landing footprints and their labels are culled")
 
 local realm = {id="large",width=576,height=256,minElevation=0,maxElevation=12,
     zoneLabels={{zoneId="center",name="Central Survey",x=288,y=128}},
