@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "distinct PNG references decoded": 423,
+    "diamond active pixels": 65536,
+    "8\u00d78 tile overlaps": 0,
+    "8\u00d78 tile enclosed holes": 0,
+    "ground tiles": 36,
+    "transition tiles": 168,
+    "transition families": 12,
+    "materials": 48,
+    "wall faces": 40,
+    "elevation tiles": 24,
+    "buildings": 27,
+    "props": 64,
+    "runtime PNGs": 359,
+    "native individual building source size range": [
+      881,
+      1488
+    ],
+    "native material crop size range": [
+      517,
+      698
+    ],
+    "native prop crop size range": [
+      257,
+      696
+    ],
+    "buildings native source detail width ratio median vs v1": 3.37,
+    "props native source detail width ratio median vs v1": 2.18
+  },
+  "errors": [],
+  "artWarnings": [
+    "prop/street02 quadrant 0: art touches source boundary; visual review",
+    "prop/street02 quadrant 2: art touches source boundary; visual review",
+    "prop/street02 quadrant 3: art touches source boundary; visual review",
+    "prop/interior03 quadrant 0: art touches source boundary; visual review",
+    "prop/interior03 quadrant 2: art touches source boundary; visual review"
+  ],
+  "scope": "Offline file+geometry+visual assembly validation only; no iOS engine/device, unit collision, pathing or GPU performance test.",
+  "artWarningReview": "Inspected the five source-boundary notices in the street and interior prop contact sheets. No obvious clipped silhouettes were visible; two interior warnings were only faint alpha fringe. Street-source alpha includes 11 high-opacity edge pixels, so those tiny source-edge contacts are preserved as a known limitation. All exported sprites have a full clear transparent perimeter."
+}
