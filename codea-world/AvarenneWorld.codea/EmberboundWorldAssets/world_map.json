@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "id": "avarenne",
+  "name": "Avarenne",
+  "status": "political-canon-locked-geography-detail-draft",
+  "image": {
+    "path": "avarenne_base.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "20f6ff1aa61cb5857d36ce3157fabf60dbaec1e9d973460e201fca15f6258edd"
+  },
+  "coordinateSystem": {
+    "origin": "top-left",
+    "units": "normalized image coordinates in [0,1]",
+    "distanceScale": "not established"
+  },
+  "startingLocationId": "emberbound_academy",
+  "politicalSystem": {
+    "name": "Crown of Avarenne",
+    "structure": "seven autonomous constituent realms under one common monarch",
+    "sovereignTitle": "King of Avarenne",
+    "sovereignName": null,
+    "royalSeatLocationId": "valecrown",
+    "royalSeatStatus": "proposed",
+    "constitutionalDetailStatus": "high-level division locked; exact voting, taxes, legal limits, military commitments and succession undecided",
+    "realmGovernmentIds": [
+      "frostveil",
+      "caldrath",
+      "thornwood",
+      "crownreach",
+      "stormreach",
+      "sunfields",
+      "ashen_marches"
+    ],
+    "status": "locked political foundation",
+    "council": {
+      "id": "council_of_seven_realms",
+      "name": "Council of the Seven Realms",
+      "status": "locked",
+      "representation": "Representatives of all seven realm governments",
+      "purpose": [
+        "Negotiate with the King and Crown",
+        "Discuss realm-wide legislation",
+        "Coordinate resources and military commitments",
+        "Mediate interrealm disputes"
+      ],
+      "votingRules": "undecided",
+      "meetingSeat": "undecided"
+    },
+    "crownPowers": [
+      "Foreign relations",
+      "United defense and interrealm security",
+      "Royal taxation and shared infrastructure",
+      "Arbitration between realms",
+      "Realm-wide charter enactment"
+    ],
+    "realmPowers": [
+      "Local government and courts",
+      "Local legislation and taxation",
+      "Local economic policy and civic institutions",
+      "Local defense and policing"
+    ],
+    "headOfState": "One King of Avarenne",
+    "governmentRelationship": "Each constituent realm governs its internal affairs under the common Crown, and participates in the Council of the Seven Realms.",
+    "gameplayDirection": {
+      "status": "approved design direction, not yet implemented",
+      "systems": [
+        "Realm reputation separate from Crown favor",
+        "Noble houses and political influence",
+        "Political marriages and alliances",
+        "Regional disputes over taxes, territory and resources",
+        "Cadets with political and realm affiliations",
+        "Diplomatic missions and decisions",
+        "Royal succession storylines"
+      ]
+    },
+    "academyPowerCenter": {
+      "status": "locked core premise; charter and legal specifics under review",
+      "commanderId": "cademir_valestryn",
+      "commanderName": "Cademir Valestryn",
+      "establishedRole": "Commanding Officer of Emberbound Academy",
+      "title": "General",
+      "age": 48,
+      "locationId": "emberbound_academy",
+      "publicPerception": "Widely regarded as equal to, and by many more powerful or authoritative than, the King of Avarenne.",
+      "legalDistinction": "The King remains the common sovereign; the General commands the Academy. This is popular influence, not a second throne.",
+      "academyWingsPoliticalStatus": "Six academy wings are not constituent realms.",
+      "detailsStatus": "Operational rider command, appointment/deployment authority, Council participation and charter are proposals to be approved."
+    },
+    "leadershipDraft": {
+      "file": "political_leadership_draft.json",
+      "status": "proposed for review; not locked",
+      "dossier": "LEADERSHIP_DOSSIER_DRAFT.md"
+    }
+  },
+  "regions": [
+    {
+      "id": "frostveil",
+      "name": "Frostveil",
+      "labelX": 0.284091,
+      "labelY": 0.127524,
+      "environment": "Frozen northern highlands",
+      "suggestedUnlock": "Year 2+",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Council of Clans",
+        "executiveTitle": "First Speaker",
+        "localInstitutions": [
+          "Clan moot",
+          "Frontier wardens"
+        ],
+        "interests": [
+          "Local autonomy",
+          "Highland trade",
+          "Protection of remote settlements"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "caldrath",
+      "name": "Caldrath Peaks",
+      "labelX": 0.538278,
+      "labelY": 0.14559,
+      "environment": "Mountain plateaus and academy territory",
+      "suggestedUnlock": "Year 1",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Mountain Council",
+        "executiveTitle": "High Steward",
+        "localInstitutions": [
+          "Mountain district council",
+          "Local wardens"
+        ],
+        "interests": [
+          "Free passage through mountain routes",
+          "Defense and security",
+          "Academy charter and supply"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "thornwood",
+      "name": "Thornwood",
+      "labelX": 0.134569,
+      "labelY": 0.304995,
+      "environment": "Ancient forest and ruins",
+      "suggestedUnlock": "Year 1",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Woodland Assembly",
+        "executiveTitle": "First Councillor",
+        "localInstitutions": [
+          "Community assembly",
+          "Forest wardens"
+        ],
+        "interests": [
+          "Forest stewardship",
+          "Local autonomy",
+          "Protection of historic ruins"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "crownreach",
+      "name": "Crownreach",
+      "labelX": 0.687799,
+      "labelY": 0.333688,
+      "environment": "Central river valley and capital",
+      "suggestedUnlock": "Year 1",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Royal-appointed governor and civil council",
+        "executiveTitle": "Lord Governor",
+        "localInstitutions": [
+          "Civil council",
+          "Municipal courts"
+        ],
+        "interests": [
+          "Royal court influence",
+          "Stable trade",
+          "National administration"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "stormreach",
+      "name": "Stormreach Coast",
+      "labelX": 0.876196,
+      "labelY": 0.329437,
+      "environment": "Cliff-bound maritime territory",
+      "suggestedUnlock": "Year 2+",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Merchant Council",
+        "executiveTitle": "First Harbormaster",
+        "localInstitutions": [
+          "Harbor council",
+          "Maritime guilds"
+        ],
+        "interests": [
+          "Trade access",
+          "Port tariffs",
+          "Maritime defense"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "sunfields",
+      "name": "Sunfields",
+      "labelX": 0.789474,
+      "labelY": 0.814028,
+      "environment": "Golden southern farmland",
+      "suggestedUnlock": "Year 2+",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Provincial Assembly",
+        "executiveTitle": "Provincial Speaker",
+        "localInstitutions": [
+          "Market councils",
+          "Agrarian districts"
+        ],
+        "interests": [
+          "Fair trade routes",
+          "Agricultural stability",
+          "Water access"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    },
+    {
+      "id": "ashen_marches",
+      "name": "Ashen Marches",
+      "labelX": 0.20933,
+      "labelY": 0.840595,
+      "environment": "Fractured ancient battle lands",
+      "suggestedUnlock": "Year 3+",
+      "entityType": "constituent_realm",
+      "sovereignty": "autonomous under the Crown of Avarenne",
+      "government": {
+        "type": "Marchwarden and Frontier Council",
+        "executiveTitle": "Marchwarden",
+        "localInstitutions": [
+          "Frontier council",
+          "Border garrisons"
+        ],
+        "interests": [
+          "Reconstruction",
+          "Security",
+          "Representation at court"
+        ]
+      },
+      "governmentStatus": "locked local government model; office holders and exact local constitutional details unresolved",
+      "nameStatus": "locked",
+      "politicalIdentityStatus": "locked high-level interests"
+    }
+  ],
+  "locations": [
+    {
+      "id": "emberbound_academy",
+      "name": "Emberbound Academy",
+      "regionId": "caldrath",
+      "regionName": "Caldrath Peaks",
+      "realmId": "caldrath",
+      "realmName": "Caldrath Peaks",
+      "governmentShort": "Mountain Council",
+      "kind": "academy",
+      "kindLabel": "Academy",
+      "x": 0.454545,
+      "y": 0.275239,
+      "unlock": "Year 1",
+      "description": "The main narrative hub; classrooms, dormitories, training and the six wings.",
+      "nameStatus": "established"
+    },
+    {
+      "id": "crestbridge",
+      "name": "Crestbridge",
+      "regionId": "caldrath",
+      "regionName": "Caldrath Peaks",
+      "realmId": "caldrath",
+      "realmName": "Caldrath Peaks",
+      "governmentShort": "Mountain Council",
+      "kind": "crossroads",
+      "kindLabel": "Foothill crossroad",
+      "x": 0.482057,
+      "y": 0.455898,
+      "unlock": "Year 1",
+      "description": "A river crossing and supply-route transition beneath the academy.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "valecrown",
+      "name": "Valecrown",
+      "regionId": "crownreach",
+      "regionName": "Crownreach",
+      "realmId": "crownreach",
+      "realmName": "Crownreach",
+      "governmentShort": "Royal-appointed governor and civil council",
+      "kind": "capital",
+      "kindLabel": "Walled capital",
+      "x": 0.635766,
+      "y": 0.451647,
+      "unlock": "Year 1",
+      "description": "The principal capital, a proposed civic hub with guilds, markets and political quests.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "winterwatch",
+      "name": "Winterwatch",
+      "regionId": "frostveil",
+      "regionName": "Frostveil",
+      "realmId": "frostveil",
+      "realmName": "Frostveil",
+      "governmentShort": "Council of Clans",
+      "kind": "outpost",
+      "kindLabel": "Frontier outpost",
+      "x": 0.188397,
+      "y": 0.060574,
+      "unlock": "Year 2+",
+      "description": "A northern highland outpost overlooking the frozen passes.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "silverhollow",
+      "name": "Silverhollow",
+      "regionId": "thornwood",
+      "regionName": "Thornwood",
+      "realmId": "thornwood",
+      "realmName": "Thornwood",
+      "governmentShort": "Woodland Assembly",
+      "kind": "village",
+      "kindLabel": "Forest village",
+      "x": 0.145933,
+      "y": 0.588735,
+      "unlock": "Year 1",
+      "description": "A forest settlement and staging point for supervised wilderness expeditions.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "oathroot_ruins",
+      "name": "Oathroot Ruins",
+      "regionId": "thornwood",
+      "regionName": "Thornwood",
+      "realmId": "thornwood",
+      "realmName": "Thornwood",
+      "governmentShort": "Woodland Assembly",
+      "kind": "ruins",
+      "kindLabel": "Ancient ruins",
+      "x": 0.188995,
+      "y": 0.42933,
+      "unlock": "Year 1",
+      "description": "A landmark reached through the old forest trails. Its history remains to be developed.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "seabreak",
+      "name": "Seabreak",
+      "regionId": "stormreach",
+      "regionName": "Stormreach Coast",
+      "realmId": "stormreach",
+      "realmName": "Stormreach Coast",
+      "governmentShort": "Merchant Council",
+      "kind": "port",
+      "kindLabel": "Harbor city",
+      "x": 0.83433,
+      "y": 0.512221,
+      "unlock": "Year 2+",
+      "description": "An eastern harbor and maritime trading hub under steep coastal cliffs.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "beaconwatch",
+      "name": "Beaconwatch",
+      "regionId": "stormreach",
+      "regionName": "Stormreach Coast",
+      "realmId": "stormreach",
+      "realmName": "Stormreach Coast",
+      "governmentShort": "Merchant Council",
+      "kind": "outpost",
+      "kindLabel": "Coastal landmark",
+      "x": 0.873206,
+      "y": 0.219979,
+      "unlock": "Year 2+",
+      "description": "A cliffside watchtower overlooking the northern approaches to the coast.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "brightford",
+      "name": "Brightford",
+      "regionId": "sunfields",
+      "regionName": "Sunfields",
+      "realmId": "sunfields",
+      "realmName": "Sunfields",
+      "governmentShort": "Provincial Assembly",
+      "kind": "market",
+      "kindLabel": "Riverside market town",
+      "x": 0.626196,
+      "y": 0.760893,
+      "unlock": "Year 2+",
+      "description": "A southern agricultural trading center on a navigable river mouth.",
+      "nameStatus": "proposed"
+    },
+    {
+      "id": "blackreach_bastion",
+      "name": "Blackreach Bastion",
+      "regionId": "ashen_marches",
+      "regionName": "Ashen Marches",
+      "realmId": "ashen_marches",
+      "realmName": "Ashen Marches",
+      "governmentShort": "Marchwarden and Frontier Council",
+      "kind": "ruins",
+      "kindLabel": "Ruined stronghold",
+      "x": 0.308014,
+      "y": 0.706695,
+      "unlock": "Year 3+",
+      "description": "A ruined fortress in the Marches, associated with historical expedition gameplay.",
+      "nameStatus": "proposed"
+    }
+  ],
+  "routes": [
+    {
+      "id": "academy_descent",
+      "from": "emberbound_academy",
+      "to": "crestbridge",
+      "bidirectional": true,
+      "mode": "road",
+      "suggestedUnlock": "Year 1",
+      "path": [
+        [
+          0.454545,
+          0.275239
+        ],
+        [
+          0.455144,
+          0.325186
+        ],
+        [
+          0.49701,
+          0.36238
+        ],
+        [
+          0.522727,
+          0.394261
+        ],
+        [
+          0.505981,
+          0.426142
+        ],
+        [
+          0.482057,
+          0.455898
+        ]
+      ],
+      "description": "Mountain descent from the academy plateau."
+    },
+    {
+      "id": "capital_supply_road",
+      "from": "crestbridge",
+      "to": "valecrown",
+      "bidirectional": true,
+      "mode": "road",
+      "suggestedUnlock": "Year 1",
+      "path": [
+        [
+          0.482057,
+          0.455898
+        ],
+        [
+          0.511364,
+          0.476089
+        ],
+        [
+          0.551435,
+          0.484591
+        ],
+        [
+          0.586722,
+          0.479277
+        ],
+        [
+          0.604067,
+          0.488842
+        ],
+        [
+          0.635766,
+          0.451647
+        ]
+      ],
+      "description": "Supply route across the central river valley."
+    },
+    {
+      "id": "thornwood_road",
+      "from": "crestbridge",
+      "to": "silverhollow",
+      "bidirectional": true,
+      "mode": "road",
+      "suggestedUnlock": "Year 1",
+      "path": [
+        [
+          0.482057,
+          0.455898
+        ],
+        [
+          0.45634,
+          0.520723
+        ],
+        [
+          0.430622,
+          0.543039
+        ],
+        [
+          0.382775,
+          0.554729
+        ],
+        [
+          0.33134,
+          0.520723
+        ],
+        [
+          0.287081,
+          0.504782
+        ],
+        [
+          0.239234,
+          0.53135
+        ],
+        [
+          0.200359,
+          0.575983
+        ],
+        [
+          0.145933,
+          0.588735
+        ]
+      ],
+      "description": "Foothill trail into Thornwood."
+    },
+    {
+      "id": "oathroot_trail",
+      "from": "silverhollow",
+      "to": "oathroot_ruins",
+      "bidirectional": true,
+      "mode": "trail",
+      "suggestedUnlock": "Year 1",
+      "path": [
+        [
+          0.145933,
+          0.588735
+        ],
+        [
+          0.119617,
+          0.55898
+        ],
+        [
+          0.129187,
+          0.506908
+        ],
+        [
+          0.159689,
+          0.461211
+        ],
+        [
+          0.188995,
+          0.42933
+        ]
+      ],
+      "description": "Forest footpath and wilderness trial route."
+    },
+    {
+      "id": "north_pass",
+      "from": "emberbound_academy",
+      "to": "winterwatch",
+      "bidirectional": true,
+      "mode": "mountain_pass",
+      "suggestedUnlock": "Year 2+",
+      "path": [
+        [
+          0.454545,
+          0.275239
+        ],
+        [
+          0.404904,
+          0.255048
+        ],
+        [
+          0.367225,
+          0.205101
+        ],
+        [
+          0.336722,
+          0.174283
+        ],
+        [
+          0.27811,
+          0.163656
+        ],
+        [
+          0.238636,
+          0.130712
+        ],
+        [
+          0.212919,
+          0.104145
+        ],
+        [
+          0.188397,
+          0.060574
+        ]
+      ],
+      "description": "Proposed northern pass; winter travel should be gated."
+    },
+    {
+      "id": "harbor_road",
+      "from": "valecrown",
+      "to": "seabreak",
+      "bidirectional": true,
+      "mode": "road",
+      "suggestedUnlock": "Year 2+",
+      "path": [
+        [
+          0.635766,
+          0.451647
+        ],
+        [
+          0.669856,
+          0.495218
+        ],
+        [
+          0.712919,
+          0.517535
+        ],
+        [
+          0.745813,
+          0.516472
+        ],
+        [
+          0.785885,
+          0.510096
+        ],
+        [
+          0.83433,
+          0.512221
+        ]
+      ],
+      "description": "Central-to-east-coast merchant route."
+    },
+    {
+      "id": "beacon_cliff_trail",
+      "from": "seabreak",
+      "to": "beaconwatch",
+      "bidirectional": true,
+      "mode": "trail",
+      "suggestedUnlock": "Year 2+",
+      "path": [
+        [
+          0.83433,
+          0.512221
+        ],
+        [
+          0.892344,
+          0.460149
+        ],
+        [
+          0.905502,
+          0.41339
+        ],
+        [
+          0.90311,
+          0.363443
+        ],
+        [
+          0.873206,
+          0.327311
+        ],
+        [
+          0.869019,
+          0.263549
+        ],
+        [
+          0.873206,
+          0.219979
+        ]
+      ],
+      "description": "Proposed cliff route for coastal exploration."
+    },
+    {
+      "id": "sunfields_road",
+      "from": "valecrown",
+      "to": "brightford",
+      "bidirectional": true,
+      "mode": "road",
+      "suggestedUnlock": "Year 2+",
+      "path": [
+        [
+          0.635766,
+          0.451647
+        ],
+        [
+          0.626196,
+          0.51966
+        ],
+        [
+          0.616029,
+          0.560043
+        ],
+        [
+          0.575359,
+          0.5983
+        ],
+        [
+          0.543062,
+          0.646121
+        ],
+        [
+          0.550239,
+          0.698193
+        ],
+        [
+          0.602871,
+          0.738576
+        ],
+        [
+          0.626196,
+          0.760893
+        ]
+      ],
+      "description": "Southern trade road and river crossing."
+    },
+    {
+      "id": "marches_access",
+      "from": "crestbridge",
+      "to": "blackreach_bastion",
+      "bidirectional": true,
+      "mode": "expedition_road",
+      "suggestedUnlock": "Year 3+",
+      "path": [
+        [
+          0.482057,
+          0.455898
+        ],
+        [
+          0.461124,
+          0.512221
+        ],
+        [
+          0.432416,
+          0.562168
+        ],
+        [
+          0.455144,
+          0.600425
+        ],
+        [
+          0.434211,
+          0.658874
+        ],
+        [
+          0.400718,
+          0.705632
+        ],
+        [
+          0.355263,
+          0.718385
+        ],
+        [
+          0.308014,
+          0.706695
+        ]
+      ],
+      "description": "Later expedition route through the southwestern foothills."
+    },
+    {
+      "id": "southern_marches_route",
+      "from": "brightford",
+      "to": "blackreach_bastion",
+      "bidirectional": true,
+      "mode": "expedition_road",
+      "suggestedUnlock": "Year 3+",
+      "path": [
+        [
+          0.626196,
+          0.760893
+        ],
+        [
+          0.586124,
+          0.763018
+        ],
+        [
+          0.541866,
+          0.716259
+        ],
+        [
+          0.501196,
+          0.691817
+        ],
+        [
+          0.450359,
+          0.701382
+        ],
+        [
+          0.406699,
+          0.718385
+        ],
+        [
+          0.35945,
+          0.724761
+        ],
+        [
+          0.308014,
+          0.706695
+        ]
+      ],
+      "description": "A later southern trade and expedition connection."
+    }
+  ],
+  "rules": {
+    "flightUnlock": "after Selection Day, at end of first year; no first-year dragons",
+    "regionNamesStatus": "locked names of the seven constituent realms",
+    "routeTracingStatus": "approximate, designed against map art; not a navigation/collision mesh",
+    "politicalBoundaries": "the seven autonomous realms and common Crown are locked; exact boundary lines not yet drawn"
+  },
+  "canonRevision": "2026-12-17-political-foundation-v2",
+  "canon": {
+    "politicalFoundation": "locked",
+    "realmNames": "locked",
+    "localGovernmentModels": "locked",
+    "realmPoliticalIdentities": "locked",
+    "commonMonarch": "locked",
+    "councilOfSevenRealms": "locked",
+    "localAutonomy": "locked",
+    "individualRulersAndRoyalFamily": "undecided",
+    "successionAndDetailedConstitution": "undecided",
+    "preciseBordersAndLocationNames": "working map pending final geography approval",
+    "politicalGameplay": "approved direction; balance and implementation pending",
+    "academyCommanderPublicAuthority": "locked: General Cademir Valestryn is widely perceived by the population as equal to or even more in charge than the King, despite one legal monarchy."
+  }
+}

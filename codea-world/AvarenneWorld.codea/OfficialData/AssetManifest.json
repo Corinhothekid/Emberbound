@@ -1,5 +1,5 @@
 {
-  "package": "Emberbound World Building Assets \u2014 HD v2.0",
+  "package": "Emberbound World Building Assets — HD v2.0",
   "version": "2.0",
   "artDirection": "fresh individual high-detail building redraws and new high-resolution texture and prop sheets",
   "geometry": {
@@ -11427,6 +11427,4504 @@
       ],
       "pixelDensityPerWorldUnit": 5.577,
       "scaleCalibration": "provisional visual height/width tuned against 58-world-unit cadet; not final nav collision"
+    },
+    {
+      "id": "fortress_citadel",
+      "displayName": "Command Citadel",
+      "path": "Sprites/fortress_citadel.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1224,
+        1256
+      ],
+      "anchorTopLeft": [
+        612.0,
+        1244.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0096
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        6,
+        6
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "citadel",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1193,
+        1228
+      ],
+      "sourceBoundsGlobal": [
+        25,
+        14,
+        1218,
+        1242
+      ],
+      "renderWorldSize": [
+        820.7879,
+        842.2464
+      ],
+      "renderWorldArtSize": [
+        800.0,
+        823.4702
+      ],
+      "renderWorldAnchorTopLeft": [
+        410.394,
+        834.1995
+      ],
+      "pixelDensityPerWorldUnit": 1.4912,
+      "sha256": "1bf8fa1e27447bd13a42c9adcc548484650afcbf6492475d6a1ec35809f6c464"
+    },
+    {
+      "id": "fortress_crimson_tower",
+      "displayName": "Crimson Wing Tower",
+      "path": "Sprites/fortress_crimson_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        560,
+        1728
+      ],
+      "anchorTopLeft": [
+        280.0,
+        1716.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0069
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "crimson_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        530,
+        1697
+      ],
+      "sourceBoundsGlobal": [
+        169,
+        12,
+        699,
+        1709
+      ],
+      "renderWorldSize": [
+        375.0943,
+        1157.434
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        1136.6698
+      ],
+      "renderWorldAnchorTopLeft": [
+        187.5472,
+        1149.3962
+      ],
+      "pixelDensityPerWorldUnit": 1.493,
+      "sha256": "55c73de66d6613380304a47bd4809b78a0dcdc6dd83ac91a230c69a415b373bf"
+    },
+    {
+      "id": "fortress_azure_tower",
+      "displayName": "Azure Wing Tower",
+      "path": "Sprites/fortress_azure_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        672,
+        1776
+      ],
+      "anchorTopLeft": [
+        336.0,
+        1764.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0068
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "azure_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        643,
+        1748
+      ],
+      "sourceBoundsGlobal": [
+        108,
+        14,
+        751,
+        1762
+      ],
+      "renderWorldSize": [
+        371.0109,
+        980.5288
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        965.07
+      ],
+      "renderWorldAnchorTopLeft": [
+        185.5054,
+        973.9036
+      ],
+      "pixelDensityPerWorldUnit": 1.8113,
+      "sha256": "84294097a1650db210454f1b4fa8e1dc7e589173d5b576f29bf4ee72ad335610"
+    },
+    {
+      "id": "fortress_verdant_tower",
+      "displayName": "Verdant Wing Tower",
+      "path": "Sprites/fortress_verdant_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        568,
+        1760
+      ],
+      "anchorTopLeft": [
+        284.0,
+        1748.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0068
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "verdant_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        540,
+        1730
+      ],
+      "sourceBoundsGlobal": [
+        171,
+        18,
+        711,
+        1748
+      ],
+      "renderWorldSize": [
+        373.4074,
+        1157.037
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        1137.3148
+      ],
+      "renderWorldAnchorTopLeft": [
+        186.7037,
+        1149.1481
+      ],
+      "pixelDensityPerWorldUnit": 1.5211,
+      "sha256": "c0298194518cc0a153900310d355c27360f8ed64991787d16eccd7a312ac9d98"
+    },
+    {
+      "id": "fortress_gilded_tower",
+      "displayName": "Gilded Wing Tower",
+      "path": "Sprites/fortress_gilded_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        696,
+        1760
+      ],
+      "anchorTopLeft": [
+        348.0,
+        1748.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0068
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "gilded_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        669,
+        1735
+      ],
+      "sourceBoundsGlobal": [
+        100,
+        21,
+        769,
+        1756
+      ],
+      "renderWorldSize": [
+        369.3274,
+        933.9312
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        920.6652
+      ],
+      "renderWorldAnchorTopLeft": [
+        184.6637,
+        927.5635
+      ],
+      "pixelDensityPerWorldUnit": 1.8845,
+      "sha256": "a57e0afaf43088bd1c6f0282529c5c1f9cc0ac5610e5ff1f9d37e00fcbe9d901"
+    },
+    {
+      "id": "fortress_obsidian_tower",
+      "displayName": "Obsidian Wing Tower",
+      "path": "Sprites/fortress_obsidian_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        680,
+        1752
+      ],
+      "anchorTopLeft": [
+        340.0,
+        1740.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0068
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "obsidian_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        651,
+        1724
+      ],
+      "sourceBoundsGlobal": [
+        112,
+        8,
+        763,
+        1732
+      ],
+      "renderWorldSize": [
+        370.8141,
+        955.3917
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        940.1229
+      ],
+      "renderWorldAnchorTopLeft": [
+        185.4071,
+        948.8479
+      ],
+      "pixelDensityPerWorldUnit": 1.8338,
+      "sha256": "ad63beb741a4926ba918f2820a919064dc854c18e6d987dcbd3324746e15590f"
+    },
+    {
+      "id": "fortress_storm_tower",
+      "displayName": "Storm Wing Tower",
+      "path": "Sprites/fortress_storm_tower.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        696,
+        1776
+      ],
+      "anchorTopLeft": [
+        348.0,
+        1764.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0068
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "storm_tower",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        665,
+        1750
+      ],
+      "sourceBoundsGlobal": [
+        107,
+        12,
+        772,
+        1762
+      ],
+      "renderWorldSize": [
+        371.5489,
+        948.0902
+      ],
+      "renderWorldArtSize": [
+        355.0,
+        934.2105
+      ],
+      "renderWorldAnchorTopLeft": [
+        185.7744,
+        941.6842
+      ],
+      "pixelDensityPerWorldUnit": 1.8732,
+      "sha256": "54e55d8bbe54fbb06340d40643b82d812798bca3e08656e848a59f631f774bcf"
+    },
+    {
+      "id": "fortress_dormitory_east",
+      "displayName": "East Cadet Dormitory",
+      "path": "Sprites/fortress_dormitory_east.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1352,
+        968
+      ],
+      "anchorTopLeft": [
+        676.0,
+        956.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0124
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        5,
+        4
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "dormitory_east",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1328,
+        943
+      ],
+      "sourceBoundsGlobal": [
+        130,
+        48,
+        1458,
+        991
+      ],
+      "renderWorldSize": [
+        621.0241,
+        444.6386
+      ],
+      "renderWorldArtSize": [
+        610.0,
+        433.1551
+      ],
+      "renderWorldAnchorTopLeft": [
+        310.512,
+        439.1265
+      ],
+      "pixelDensityPerWorldUnit": 2.177,
+      "sha256": "d24f224593ff59069c0052ebb3f6bdeaf640894fa444106f398bde09bd4e0ce8"
+    },
+    {
+      "id": "fortress_dormitory_west",
+      "displayName": "West Cadet Dormitory",
+      "path": "Sprites/fortress_dormitory_west.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1168,
+        1280
+      ],
+      "anchorTopLeft": [
+        584.0,
+        1268.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0094
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        5,
+        4
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "dormitory_west",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1142,
+        1250
+      ],
+      "sourceBoundsGlobal": [
+        39,
+        28,
+        1181,
+        1278
+      ],
+      "renderWorldSize": [
+        623.8879,
+        683.7128
+      ],
+      "renderWorldArtSize": [
+        610.0,
+        667.6883
+      ],
+      "renderWorldAnchorTopLeft": [
+        311.944,
+        677.303
+      ],
+      "pixelDensityPerWorldUnit": 1.8721,
+      "sha256": "83d5e2a388353db64409233fa315f864b1bcf6810be77b021fdc64a50c163d1a"
+    },
+    {
+      "id": "fortress_grand_library",
+      "displayName": "Grand Academy Library",
+      "path": "Sprites/fortress_grand_library.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1144,
+        1320
+      ],
+      "anchorTopLeft": [
+        572.0,
+        1308.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0091
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        5,
+        5
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "grand_library",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1118,
+        1293
+      ],
+      "sourceBoundsGlobal": [
+        41,
+        29,
+        1159,
+        1322
+      ],
+      "renderWorldSize": [
+        654.8837,
+        755.6351
+      ],
+      "renderWorldArtSize": [
+        640.0,
+        740.1789
+      ],
+      "renderWorldAnchorTopLeft": [
+        327.4419,
+        748.7657
+      ],
+      "pixelDensityPerWorldUnit": 1.7469,
+      "sha256": "2f4b38c99772abebb281c440fb643bc818a0924dc8cc5d8995a68c9e8124a33b"
+    },
+    {
+      "id": "fortress_entrance_gate",
+      "displayName": "Monumental Entrance Gate",
+      "path": "Sprites/fortress_entrance_gate.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1344,
+        1144
+      ],
+      "anchorTopLeft": [
+        672.0,
+        1132.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0105
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        5,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "entrance_gate",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1317,
+        1114
+      ],
+      "sourceBoundsGlobal": [
+        29,
+        9,
+        1346,
+        1123
+      ],
+      "renderWorldSize": [
+        602.0957,
+        512.4981
+      ],
+      "renderWorldArtSize": [
+        590.0,
+        499.0585
+      ],
+      "renderWorldAnchorTopLeft": [
+        301.0478,
+        507.1222
+      ],
+      "pixelDensityPerWorldUnit": 2.2322,
+      "sha256": "f412bd3048f8a9990021f12fccddf5c32c6d093702b48d03bfc98b9a914810f3"
+    },
+    {
+      "id": "fortress_grand_hall",
+      "displayName": "Cathedral Assembly Hall",
+      "path": "Sprites/fortress_grand_hall.png",
+      "kind": "building",
+      "set": "academy_fortress_buildings",
+      "canvas": [
+        1232,
+        1208
+      ],
+      "anchorTopLeft": [
+        616.0,
+        1196.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0099
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        6,
+        5
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "grand_hall",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        1206,
+        1177
+      ],
+      "sourceBoundsGlobal": [
+        28,
+        65,
+        1234,
+        1242
+      ],
+      "renderWorldSize": [
+        735.5224,
+        721.194
+      ],
+      "renderWorldArtSize": [
+        720.0,
+        702.6866
+      ],
+      "renderWorldAnchorTopLeft": [
+        367.7612,
+        714.0299
+      ],
+      "pixelDensityPerWorldUnit": 1.675,
+      "sha256": "7dd7ecd1310352a11ef553a9ed87216ff366bb518fb1962624d42655c01cf562"
+    },
+    {
+      "id": "fortress_bastion_base",
+      "displayName": "Bastion Foundation",
+      "path": "Sprites/fortress_bastion_base.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        400,
+        456
+      ],
+      "anchorTopLeft": [
+        200.0,
+        444.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0263
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_bastion",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        370,
+        429
+      ],
+      "sourceBoundsGlobal": [
+        259,
+        6,
+        629,
+        435
+      ],
+      "renderWorldSize": [
+        276.7568,
+        315.5027
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        296.8216
+      ],
+      "renderWorldAnchorTopLeft": [
+        138.3784,
+        307.2
+      ],
+      "pixelDensityPerWorldUnit": 1.4453,
+      "sha256": "48fd5b518aa1c1415bb687ca566e537d7d544456fb30efd4f94b2c96e2d74720",
+      "module": {
+        "kit": "bastion",
+        "role": "base",
+        "lowerFrontAnchorTopLeft": [
+          200.0,
+          444.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          200.0,
+          92.22
+        ],
+        "verticalAdvanceWorldSuggested": 243.3937,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_bastion_floor",
+      "displayName": "Bastion Upper Floor",
+      "path": "Sprites/fortress_bastion_floor.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        400,
+        464
+      ],
+      "anchorTopLeft": [
+        200.0,
+        452.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0259
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_bastion",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        370,
+        433
+      ],
+      "sourceBoundsGlobal": [
+        1146,
+        6,
+        1516,
+        439
+      ],
+      "renderWorldSize": [
+        276.7568,
+        321.0378
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        299.5892
+      ],
+      "renderWorldAnchorTopLeft": [
+        138.3784,
+        312.7351
+      ],
+      "pixelDensityPerWorldUnit": 1.4453,
+      "sha256": "624ba7440a047746082911da68d7275d6d353dbb44d5cbc42900eb83cac371bc",
+      "module": {
+        "kit": "bastion",
+        "role": "floor",
+        "lowerFrontAnchorTopLeft": [
+          200.0,
+          452.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          200.0,
+          96.94
+        ],
+        "verticalAdvanceWorldSuggested": 245.6631,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_bastion_cap",
+      "displayName": "Bastion Spire Cap",
+      "path": "Sprites/fortress_bastion_cap.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        368,
+        440
+      ],
+      "anchorTopLeft": [
+        184.0,
+        428.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0273
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_bastion",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        341,
+        412
+      ],
+      "sourceBoundsGlobal": [
+        273,
+        469,
+        614,
+        881
+      ],
+      "renderWorldSize": [
+        276.2698,
+        330.3226
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        309.3021
+      ],
+      "renderWorldAnchorTopLeft": [
+        138.1349,
+        321.3138
+      ],
+      "pixelDensityPerWorldUnit": 1.332,
+      "sha256": "7da4632d98a9d0395c5ea44a559f67dc785b9025ff57f3930d44355282115e50",
+      "module": {
+        "kit": "bastion",
+        "role": "cap",
+        "lowerFrontAnchorTopLeft": [
+          184.0,
+          428.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          184.0,
+          16.0
+        ],
+        "verticalAdvanceWorldSuggested": 309.3021,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_lancet_base",
+      "displayName": "Lancet Foundation",
+      "path": "Sprites/fortress_lancet_base.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        512,
+        432
+      ],
+      "anchorTopLeft": [
+        256.0,
+        420.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0278
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_lancet",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        481,
+        403
+      ],
+      "sourceBoundsGlobal": [
+        203,
+        29,
+        684,
+        432
+      ],
+      "renderWorldSize": [
+        272.499,
+        229.921
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        214.4865
+      ],
+      "renderWorldAnchorTopLeft": [
+        136.2495,
+        223.5343
+      ],
+      "pixelDensityPerWorldUnit": 1.8789,
+      "sha256": "7a9fb7d2b63ca6520ff15ddfa3600cded67f41c527082f84d4b09e71d2e5b372",
+      "module": {
+        "kit": "lancet",
+        "role": "base",
+        "lowerFrontAnchorTopLeft": [
+          256.0,
+          420.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          256.0,
+          89.54
+        ],
+        "verticalAdvanceWorldSuggested": 175.8789,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_lancet_floor",
+      "displayName": "Lancet Upper Floor",
+      "path": "Sprites/fortress_lancet_floor.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        504,
+        432
+      ],
+      "anchorTopLeft": [
+        252.0,
+        420.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0278
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_lancet",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        480,
+        402
+      ],
+      "sourceBoundsGlobal": [
+        1091,
+        29,
+        1571,
+        431
+      ],
+      "renderWorldSize": [
+        268.8,
+        230.4
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        214.4
+      ],
+      "renderWorldAnchorTopLeft": [
+        134.4,
+        224.0
+      ],
+      "pixelDensityPerWorldUnit": 1.875,
+      "sha256": "e7e2b37defc095fd19294f247a2a93bb55aec453b603aea4c1f81219f92cf0f0",
+      "module": {
+        "kit": "lancet",
+        "role": "floor",
+        "lowerFrontAnchorTopLeft": [
+          252.0,
+          420.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          252.0,
+          90.36
+        ],
+        "verticalAdvanceWorldSuggested": 175.808,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_lancet_cap",
+      "displayName": "Lancet Spire Cap",
+      "path": "Sprites/fortress_lancet_cap.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        432,
+        432
+      ],
+      "anchorTopLeft": [
+        216.0,
+        420.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0278
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_lancet",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        407,
+        407
+      ],
+      "sourceBoundsGlobal": [
+        240,
+        463,
+        647,
+        870
+      ],
+      "renderWorldSize": [
+        271.7248,
+        271.7248
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        256.0
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.8624,
+        264.1769
+      ],
+      "pixelDensityPerWorldUnit": 1.5898,
+      "sha256": "f46b2b8620c26143dad8564d4c391a343a968f5c2b2e844cb33ea3899f68d257",
+      "module": {
+        "kit": "lancet",
+        "role": "cap",
+        "lowerFrontAnchorTopLeft": [
+          216.0,
+          420.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          216.0,
+          13.0
+        ],
+        "verticalAdvanceWorldSuggested": 256.0,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_observatory_base",
+      "displayName": "Observatory Foundation",
+      "path": "Sprites/fortress_observatory_base.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        496,
+        448
+      ],
+      "anchorTopLeft": [
+        248.0,
+        436.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0268
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_observatory",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        465,
+        417
+      ],
+      "sourceBoundsGlobal": [
+        211,
+        14,
+        676,
+        431
+      ],
+      "renderWorldSize": [
+        273.0667,
+        246.6409
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        229.5742
+      ],
+      "renderWorldAnchorTopLeft": [
+        136.5333,
+        240.0344
+      ],
+      "pixelDensityPerWorldUnit": 1.8164,
+      "sha256": "c05643daa9d620d79f9dcb93d7d4e02c69810d2e33181e9d0c4cdd05b0b864c3",
+      "module": {
+        "kit": "observatory",
+        "role": "base",
+        "lowerFrontAnchorTopLeft": [
+          248.0,
+          436.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          248.0,
+          94.06
+        ],
+        "verticalAdvanceWorldSuggested": 188.2508,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_observatory_floor",
+      "displayName": "Observatory Upper Floor",
+      "path": "Sprites/fortress_observatory_floor.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        488,
+        440
+      ],
+      "anchorTopLeft": [
+        244.0,
+        428.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0273
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_observatory",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        460,
+        413
+      ],
+      "sourceBoundsGlobal": [
+        1101,
+        15,
+        1561,
+        428
+      ],
+      "renderWorldSize": [
+        271.5826,
+        244.8696
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        229.8435
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.7913,
+        238.1913
+      ],
+      "pixelDensityPerWorldUnit": 1.7969,
+      "sha256": "bea3197778255e7e0a86a5b7996911edbaf2800e2aad41349f1f2be297a65995",
+      "module": {
+        "kit": "observatory",
+        "role": "floor",
+        "lowerFrontAnchorTopLeft": [
+          244.0,
+          428.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          244.0,
+          89.34
+        ],
+        "verticalAdvanceWorldSuggested": 188.4717,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_observatory_cap",
+      "displayName": "Observatory Crown",
+      "path": "Sprites/fortress_observatory_cap.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        464,
+        448
+      ],
+      "anchorTopLeft": [
+        232.0,
+        436.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0268
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_observatory",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        437,
+        424
+      ],
+      "sourceBoundsGlobal": [
+        226,
+        453,
+        663,
+        877
+      ],
+      "renderWorldSize": [
+        271.8169,
+        262.4439
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        248.3844
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.9085,
+        255.4142
+      ],
+      "pixelDensityPerWorldUnit": 1.707,
+      "sha256": "380fc52c936d6dac48159434848f8e919aa203da9ae152badb920af43630f5c5",
+      "module": {
+        "kit": "observatory",
+        "role": "cap",
+        "lowerFrontAnchorTopLeft": [
+          232.0,
+          436.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          232.0,
+          12.0
+        ],
+        "verticalAdvanceWorldSuggested": 248.3844,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_guard_base",
+      "displayName": "Guard Tower Foundation",
+      "path": "Sprites/fortress_guard_base.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        432,
+        448
+      ],
+      "anchorTopLeft": [
+        216.0,
+        436.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0268
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_guard",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        408,
+        421
+      ],
+      "sourceBoundsGlobal": [
+        241,
+        14,
+        649,
+        435
+      ],
+      "renderWorldSize": [
+        271.0588,
+        281.098
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        264.1569
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.5294,
+        273.5686
+      ],
+      "pixelDensityPerWorldUnit": 1.5938,
+      "sha256": "5fa7116d2970d209d171a6add7766aaa40a484f177b96dde537b639974079b43",
+      "module": {
+        "kit": "guard",
+        "role": "base",
+        "lowerFrontAnchorTopLeft": [
+          216.0,
+          436.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          216.0,
+          90.78
+        ],
+        "verticalAdvanceWorldSuggested": 216.6086,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_guard_floor",
+      "displayName": "Guard Tower Upper Floor",
+      "path": "Sprites/fortress_guard_floor.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        432,
+        432
+      ],
+      "anchorTopLeft": [
+        216.0,
+        420.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0278
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_guard",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        403,
+        408
+      ],
+      "sourceBoundsGlobal": [
+        1130,
+        14,
+        1533,
+        422
+      ],
+      "renderWorldSize": [
+        274.4218,
+        274.4218
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        259.1762
+      ],
+      "renderWorldAnchorTopLeft": [
+        137.2109,
+        266.799
+      ],
+      "pixelDensityPerWorldUnit": 1.5742,
+      "sha256": "0809239facbb01db9bba93023feef136094292b71f4227a33a021056cd6e4fa4",
+      "module": {
+        "kit": "guard",
+        "role": "floor",
+        "lowerFrontAnchorTopLeft": [
+          216.0,
+          420.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          216.0,
+          85.44
+        ],
+        "verticalAdvanceWorldSuggested": 212.5245,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_guard_cap",
+      "displayName": "Guard Battlement Roof",
+      "path": "Sprites/fortress_guard_cap.png",
+      "kind": "towerModule",
+      "set": "academy_fortress_towermodules",
+      "canvas": [
+        440,
+        408
+      ],
+      "anchorTopLeft": [
+        220.0,
+        396.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0294
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked base footprint; upper modules are visually layered and add no ground collision.",
+      "source": "modules_guard",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        413,
+        379
+      ],
+      "sourceBoundsGlobal": [
+        238,
+        469,
+        651,
+        848
+      ],
+      "renderWorldSize": [
+        272.7361,
+        252.9007
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        234.9249
+      ],
+      "renderWorldAnchorTopLeft": [
+        136.368,
+        245.4625
+      ],
+      "pixelDensityPerWorldUnit": 1.6133,
+      "sha256": "e4bb3525761184a24f2a95658bbbe7fb6d3459072a11b2f819b264359ddcbf64",
+      "module": {
+        "kit": "guard",
+        "role": "cap",
+        "lowerFrontAnchorTopLeft": [
+          220.0,
+          396.0
+        ],
+        "upperFrontAnchorTopLeftSuggested": [
+          220.0,
+          17.0
+        ],
+        "verticalAdvanceWorldSuggested": 234.9249,
+        "joinStatus": "Illustrated pieces; adjust contact points and scale visually; not guaranteed pixel-perfect."
+      }
+    },
+    {
+      "id": "fortress_short_bridge_nw_se",
+      "displayName": "Short Bridge NW-SE",
+      "path": "Sprites/fortress_short_bridge_nw_se.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        760,
+        784
+      ],
+      "anchorTopLeft": [
+        380.0,
+        772.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0153
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_short",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        732,
+        757
+      ],
+      "sourceBoundsGlobal": [
+        61,
+        65,
+        793,
+        822
+      ],
+      "renderWorldSize": [
+        280.3279,
+        289.1803
+      ],
+      "renderWorldArtSize": [
+        270.0,
+        279.2213
+      ],
+      "renderWorldAnchorTopLeft": [
+        140.1639,
+        284.7541
+      ],
+      "pixelDensityPerWorldUnit": 2.7111,
+      "sha256": "61953780ad3578b9415d3781ba3ed78edd56e2c29ba1dedd63f5d822e07350ae",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_short_bridge_ne_sw",
+      "displayName": "Short Bridge NE-SW",
+      "path": "Sprites/fortress_short_bridge_ne_sw.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        760,
+        784
+      ],
+      "anchorTopLeft": [
+        380.0,
+        772.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0153
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_short",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        735,
+        757
+      ],
+      "sourceBoundsGlobal": [
+        979,
+        65,
+        1714,
+        822
+      ],
+      "renderWorldSize": [
+        279.1837,
+        288.0
+      ],
+      "renderWorldArtSize": [
+        270.0,
+        278.0816
+      ],
+      "renderWorldAnchorTopLeft": [
+        139.5918,
+        283.5918
+      ],
+      "pixelDensityPerWorldUnit": 2.7222,
+      "sha256": "46d8b55d46bc0ffc8676ddfdcf50e19651811241d7fb6cc6ef8464f93b1dd4e1",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_viaduct_nw_se",
+      "displayName": "Grand Viaduct NW-SE",
+      "path": "Sprites/fortress_viaduct_nw_se.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        784,
+        792
+      ],
+      "anchorTopLeft": [
+        392.0,
+        780.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0152
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        6,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_long",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        759,
+        761
+      ],
+      "sourceBoundsGlobal": [
+        49,
+        67,
+        808,
+        828
+      ],
+      "renderWorldSize": [
+        495.8103,
+        500.8696
+      ],
+      "renderWorldArtSize": [
+        480.0,
+        481.2648
+      ],
+      "renderWorldAnchorTopLeft": [
+        247.9051,
+        493.2806
+      ],
+      "pixelDensityPerWorldUnit": 1.5813,
+      "sha256": "2461b77d692305c9c12f957b59078ebc1a16326de1c58cbf48e2824c90a69c9f",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_viaduct_ne_sw",
+      "displayName": "Grand Viaduct NE-SW",
+      "path": "Sprites/fortress_viaduct_ne_sw.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        784,
+        784
+      ],
+      "anchorTopLeft": [
+        392.0,
+        772.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0153
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        6
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_long",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        760,
+        760
+      ],
+      "sourceBoundsGlobal": [
+        966,
+        68,
+        1726,
+        828
+      ],
+      "renderWorldSize": [
+        495.1579,
+        495.1579
+      ],
+      "renderWorldArtSize": [
+        480.0,
+        480.0
+      ],
+      "renderWorldAnchorTopLeft": [
+        247.5789,
+        487.5789
+      ],
+      "pixelDensityPerWorldUnit": 1.5833,
+      "sha256": "c372279eb839ce2cda259a9aa91aa9d282ee9df48cabbc65f1cd89cc30d261cd",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_arcade_bridge_nw_se",
+      "displayName": "Covered Arcade NW-SE",
+      "path": "Sprites/fortress_arcade_bridge_nw_se.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        832,
+        808
+      ],
+      "anchorTopLeft": [
+        416.0,
+        796.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0149
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        4,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_arcade",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        807,
+        780
+      ],
+      "sourceBoundsGlobal": [
+        37,
+        24,
+        844,
+        804
+      ],
+      "renderWorldSize": [
+        360.8426,
+        350.4337
+      ],
+      "renderWorldArtSize": [
+        350.0,
+        338.29
+      ],
+      "renderWorldAnchorTopLeft": [
+        180.4213,
+        345.2292
+      ],
+      "pixelDensityPerWorldUnit": 2.3057,
+      "sha256": "fb221970acc9708d1693a2322ad3f18aabc3e1cd864f0dac726d2ad3f94e3c6c",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_arcade_bridge_ne_sw",
+      "displayName": "Covered Arcade NE-SW",
+      "path": "Sprites/fortress_arcade_bridge_ne_sw.png",
+      "kind": "bridge",
+      "set": "academy_fortress_bridges",
+      "canvas": [
+        824,
+        808
+      ],
+      "anchorTopLeft": [
+        412.0,
+        796.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0149
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        4
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "bridges_arcade",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        799,
+        781
+      ],
+      "sourceBoundsGlobal": [
+        923,
+        24,
+        1722,
+        805
+      ],
+      "renderWorldSize": [
+        360.9512,
+        353.9424
+      ],
+      "renderWorldArtSize": [
+        350.0,
+        342.1151
+      ],
+      "renderWorldAnchorTopLeft": [
+        180.4756,
+        348.6859
+      ],
+      "pixelDensityPerWorldUnit": 2.2829,
+      "sha256": "57223a74b4a23e138259910e973406c39c86c58cbb70ecd301fa5951ca20926a",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_short_stair_ne",
+      "displayName": "Short Stair NE",
+      "path": "Sprites/fortress_short_stair_ne.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        712,
+        624
+      ],
+      "anchorTopLeft": [
+        356.0,
+        612.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0192
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_short",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        688,
+        594
+      ],
+      "sourceBoundsGlobal": [
+        100,
+        160,
+        788,
+        754
+      ],
+      "renderWorldSize": [
+        165.5814,
+        145.1163
+      ],
+      "renderWorldArtSize": [
+        160.0,
+        138.1395
+      ],
+      "renderWorldAnchorTopLeft": [
+        82.7907,
+        142.3256
+      ],
+      "pixelDensityPerWorldUnit": 4.3,
+      "sha256": "cf303237e518cefd9f91bfe2f3902d69fbc90b0482200cc87542285658e6fbb1",
+      "orientation": "NE",
+      "elevationDeltaWorldSuggested": 64
+    },
+    {
+      "id": "fortress_short_stair_nw",
+      "displayName": "Short Stair NW",
+      "path": "Sprites/fortress_short_stair_nw.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        712,
+        624
+      ],
+      "anchorTopLeft": [
+        356.0,
+        612.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0192
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_short",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        688,
+        594
+      ],
+      "sourceBoundsGlobal": [
+        987,
+        160,
+        1675,
+        754
+      ],
+      "renderWorldSize": [
+        165.5814,
+        145.1163
+      ],
+      "renderWorldArtSize": [
+        160.0,
+        138.1395
+      ],
+      "renderWorldAnchorTopLeft": [
+        82.7907,
+        142.3256
+      ],
+      "pixelDensityPerWorldUnit": 4.3,
+      "sha256": "decbeaacedf31168ef928f3938257d3fcc87239bcf3d7a6ca7199925e4d1a37a",
+      "orientation": "NW",
+      "elevationDeltaWorldSuggested": 64
+    },
+    {
+      "id": "fortress_grand_stair_ne",
+      "displayName": "Grand Stair NE",
+      "path": "Sprites/fortress_grand_stair_ne.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        800,
+        744
+      ],
+      "anchorTopLeft": [
+        400.0,
+        732.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0161
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_grand",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        769,
+        713
+      ],
+      "sourceBoundsGlobal": [
+        61,
+        99,
+        830,
+        812
+      ],
+      "renderWorldSize": [
+        270.4811,
+        251.5475
+      ],
+      "renderWorldArtSize": [
+        260.0,
+        241.0663
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.2406,
+        247.4902
+      ],
+      "pixelDensityPerWorldUnit": 2.9577,
+      "sha256": "fff11af3cd906a90087fdf8e21b3a6bb123ee679f29ceafce429118d49ab6bec",
+      "orientation": "NE",
+      "elevationDeltaWorldSuggested": 128
+    },
+    {
+      "id": "fortress_grand_stair_nw",
+      "displayName": "Grand Stair NW",
+      "path": "Sprites/fortress_grand_stair_nw.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        800,
+        744
+      ],
+      "anchorTopLeft": [
+        400.0,
+        732.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0161
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_grand",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        769,
+        713
+      ],
+      "sourceBoundsGlobal": [
+        947,
+        99,
+        1716,
+        812
+      ],
+      "renderWorldSize": [
+        270.4811,
+        251.5475
+      ],
+      "renderWorldArtSize": [
+        260.0,
+        241.0663
+      ],
+      "renderWorldAnchorTopLeft": [
+        135.2406,
+        247.4902
+      ],
+      "pixelDensityPerWorldUnit": 2.9577,
+      "sha256": "02b34ef997ad60d1baf8bee3c54b591a234618f31a131a7e35cc842aaf58580e",
+      "orientation": "NW",
+      "elevationDeltaWorldSuggested": 128
+    },
+    {
+      "id": "fortress_terrace_stair_ne",
+      "displayName": "Terrace Switchback NE",
+      "path": "Sprites/fortress_terrace_stair_ne.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        776,
+        872
+      ],
+      "anchorTopLeft": [
+        388.0,
+        860.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0138
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_terrace",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        748,
+        843
+      ],
+      "sourceBoundsGlobal": [
+        81,
+        28,
+        829,
+        871
+      ],
+      "renderWorldSize": [
+        373.4759,
+        419.6791
+      ],
+      "renderWorldArtSize": [
+        360.0,
+        405.7219
+      ],
+      "renderWorldAnchorTopLeft": [
+        186.738,
+        413.9037
+      ],
+      "pixelDensityPerWorldUnit": 2.0778,
+      "sha256": "959583f3ac5e059b0fdda6bcd74acdf24cbac2e03a0088e03badb35df903928a",
+      "orientation": "NE",
+      "elevationDeltaWorldSuggested": 192
+    },
+    {
+      "id": "fortress_terrace_stair_nw",
+      "displayName": "Terrace Switchback NW",
+      "path": "Sprites/fortress_terrace_stair_nw.png",
+      "kind": "stairs",
+      "set": "academy_fortress_stairs",
+      "canvas": [
+        776,
+        872
+      ],
+      "anchorTopLeft": [
+        388.0,
+        860.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0138
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "stairs_terrace",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        749,
+        842
+      ],
+      "sourceBoundsGlobal": [
+        945,
+        28,
+        1694,
+        870
+      ],
+      "renderWorldSize": [
+        372.9773,
+        419.1188
+      ],
+      "renderWorldArtSize": [
+        360.0,
+        404.6996
+      ],
+      "renderWorldAnchorTopLeft": [
+        186.4887,
+        413.3511
+      ],
+      "pixelDensityPerWorldUnit": 2.0806,
+      "sha256": "c1d9cab3a2ef845a1ccb022e5dbfb729be3f74c45d98744d64cf96410f1d4e60",
+      "orientation": "NW",
+      "elevationDeltaWorldSuggested": 192
+    },
+    {
+      "id": "fortress_high_wall_ne_sw",
+      "displayName": "High Fortress Wall NE-SW",
+      "path": "Sprites/fortress_high_wall_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        632,
+        544
+      ],
+      "anchorTopLeft": [
+        316.0,
+        532.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0221
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_straight",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        605,
+        520
+      ],
+      "sourceBoundsGlobal": [
+        158,
+        14,
+        763,
+        534
+      ],
+      "renderWorldSize": [
+        162.962,
+        140.2711
+      ],
+      "renderWorldArtSize": [
+        156.0,
+        134.0826
+      ],
+      "renderWorldAnchorTopLeft": [
+        81.481,
+        137.1769
+      ],
+      "pixelDensityPerWorldUnit": 3.8782,
+      "sha256": "84e940f0c68918b306f91200538e2740e4adec9f738edbae0f5bdc627f323186",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_high_wall_nw_se",
+      "displayName": "High Fortress Wall NW-SE",
+      "path": "Sprites/fortress_high_wall_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        632,
+        544
+      ],
+      "anchorTopLeft": [
+        316.0,
+        532.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0221
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_straight",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        604,
+        520
+      ],
+      "sourceBoundsGlobal": [
+        1012,
+        14,
+        1616,
+        534
+      ],
+      "renderWorldSize": [
+        163.2318,
+        140.5033
+      ],
+      "renderWorldArtSize": [
+        156.0,
+        134.3046
+      ],
+      "renderWorldAnchorTopLeft": [
+        81.6159,
+        137.404
+      ],
+      "pixelDensityPerWorldUnit": 3.8718,
+      "sha256": "1d30045316dbe39dc06b527804786573ccfc6492b316f6d1e9b0d98a2527ba1a",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_low_parapet_ne_sw",
+      "displayName": "Low Parapet NE-SW",
+      "path": "Sprites/fortress_low_parapet_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        608,
+        360
+      ],
+      "anchorTopLeft": [
+        304.0,
+        348.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0333
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_straight",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        584,
+        330
+      ],
+      "sourceBoundsGlobal": [
+        169,
+        551,
+        753,
+        881
+      ],
+      "renderWorldSize": [
+        149.9178,
+        88.7671
+      ],
+      "renderWorldArtSize": [
+        144.0,
+        81.3699
+      ],
+      "renderWorldAnchorTopLeft": [
+        74.9589,
+        85.8082
+      ],
+      "pixelDensityPerWorldUnit": 4.0556,
+      "sha256": "cd209075acb63dc34fc41f5fdb29acadb0e62a1e6ca146910157fec29d7f4b3e",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_low_parapet_nw_se",
+      "displayName": "Low Parapet NW-SE",
+      "path": "Sprites/fortress_low_parapet_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        608,
+        360
+      ],
+      "anchorTopLeft": [
+        304.0,
+        348.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0333
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_straight",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        583,
+        329
+      ],
+      "sourceBoundsGlobal": [
+        1022,
+        551,
+        1605,
+        880
+      ],
+      "renderWorldSize": [
+        150.175,
+        88.9194
+      ],
+      "renderWorldArtSize": [
+        144.0,
+        81.2624
+      ],
+      "renderWorldAnchorTopLeft": [
+        75.0875,
+        85.9554
+      ],
+      "pixelDensityPerWorldUnit": 4.0486,
+      "sha256": "e41c35a01cdc0586b482f3de3f9d2be937ca85a50b3256cf8087cfb479cd0698",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_corner_outer",
+      "displayName": "Outer Wall Corner",
+      "path": "Sprites/fortress_corner_outer.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        448,
+        424
+      ],
+      "anchorTopLeft": [
+        224.0,
+        412.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0283
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_corner",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        421,
+        395
+      ],
+      "sourceBoundsGlobal": [
+        235,
+        36,
+        656,
+        431
+      ],
+      "renderWorldSize": [
+        191.5439,
+        181.2827
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        168.8836
+      ],
+      "renderWorldAnchorTopLeft": [
+        95.772,
+        176.152
+      ],
+      "pixelDensityPerWorldUnit": 2.3389,
+      "sha256": "071be41f0df93cd989472062bf0dc0c48d442ff0e3bb7facf86eb94af6f67db6",
+      "orientation": null
+    },
+    {
+      "id": "fortress_corner_inner",
+      "displayName": "Inner Wall Corner",
+      "path": "Sprites/fortress_corner_inner.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        512,
+        448
+      ],
+      "anchorTopLeft": [
+        256.0,
+        436.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0268
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_corner",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        487,
+        422
+      ],
+      "sourceBoundsGlobal": [
+        1087,
+        3,
+        1574,
+        425
+      ],
+      "renderWorldSize": [
+        189.2402,
+        165.5852
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        155.9754
+      ],
+      "renderWorldAnchorTopLeft": [
+        94.6201,
+        161.1499
+      ],
+      "pixelDensityPerWorldUnit": 2.7056,
+      "sha256": "b65c06f2606dd323e381dc842cb36ad102fed1e233ebc2a5075a5a2f0f3cdb0d",
+      "orientation": null
+    },
+    {
+      "id": "fortress_terminal_square",
+      "displayName": "Square Wall Terminal",
+      "path": "Sprites/fortress_terminal_square.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        232,
+        448
+      ],
+      "anchorTopLeft": [
+        116.0,
+        436.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0268
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_corner",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        207,
+        421
+      ],
+      "sourceBoundsGlobal": [
+        339,
+        462,
+        546,
+        883
+      ],
+      "renderWorldSize": [
+        100.8696,
+        194.7826
+      ],
+      "renderWorldArtSize": [
+        90.0,
+        183.0435
+      ],
+      "renderWorldAnchorTopLeft": [
+        50.4348,
+        189.5652
+      ],
+      "pixelDensityPerWorldUnit": 2.3,
+      "sha256": "d4a73caff765beeb6d26736b594d631f50d7b55538ee8b8b42ed4943b8189e11",
+      "orientation": null
+    },
+    {
+      "id": "fortress_terminal_octagon",
+      "displayName": "Octagonal Wall Terminal",
+      "path": "Sprites/fortress_terminal_octagon.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        272,
+        456
+      ],
+      "anchorTopLeft": [
+        136.0,
+        444.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0263
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_corner",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        246,
+        431
+      ],
+      "sourceBoundsGlobal": [
+        1208,
+        450,
+        1454,
+        881
+      ],
+      "renderWorldSize": [
+        99.5122,
+        166.8293
+      ],
+      "renderWorldArtSize": [
+        90.0,
+        157.6829
+      ],
+      "renderWorldAnchorTopLeft": [
+        49.7561,
+        162.439
+      ],
+      "pixelDensityPerWorldUnit": 2.7333,
+      "sha256": "07987b6a5be813e1c6d58ca5ace430c35e9a6a61719e86209b6ace218811f206",
+      "orientation": null
+    },
+    {
+      "id": "fortress_arch_wall_ne_sw",
+      "displayName": "Open Gothic Arch NE-SW",
+      "path": "Sprites/fortress_arch_wall_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        400,
+        536
+      ],
+      "anchorTopLeft": [
+        200.0,
+        524.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0224
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "walls_gate",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        372,
+        510
+      ],
+      "sourceBoundsGlobal": [
+        311,
+        3,
+        683,
+        513
+      ],
+      "renderWorldSize": [
+        193.5484,
+        259.3548
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        246.7742
+      ],
+      "renderWorldAnchorTopLeft": [
+        96.7742,
+        253.5484
+      ],
+      "pixelDensityPerWorldUnit": 2.0667,
+      "sha256": "91b5d159f3791cbde5ab88fe17e711a7359834e9e1f91a1419ba398f12cf4975",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_arch_wall_nw_se",
+      "displayName": "Open Gothic Arch NW-SE",
+      "path": "Sprites/fortress_arch_wall_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        384,
+        528
+      ],
+      "anchorTopLeft": [
+        192.0,
+        516.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0227
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "walls_gate",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        358,
+        502
+      ],
+      "sourceBoundsGlobal": [
+        1115,
+        6,
+        1473,
+        508
+      ],
+      "renderWorldSize": [
+        193.0726,
+        265.4749
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        252.4022
+      ],
+      "renderWorldAnchorTopLeft": [
+        96.5363,
+        259.4413
+      ],
+      "pixelDensityPerWorldUnit": 1.9889,
+      "sha256": "03edfc77e2ac3329238c3a5dc4a56d3066c12446e7229c8e848a53977d33be1b",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_parapet_gap_ne_sw",
+      "displayName": "Square Wall Passage NE-SW",
+      "path": "Sprites/fortress_parapet_gap_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        528,
+        392
+      ],
+      "anchorTopLeft": [
+        264.0,
+        380.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0306
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "walls_gate",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        502,
+        364
+      ],
+      "sourceBoundsGlobal": [
+        215,
+        522,
+        717,
+        886
+      ],
+      "renderWorldSize": [
+        168.2869,
+        124.9402
+      ],
+      "renderWorldArtSize": [
+        160.0,
+        116.0159
+      ],
+      "renderWorldAnchorTopLeft": [
+        84.1434,
+        121.1155
+      ],
+      "pixelDensityPerWorldUnit": 3.1375,
+      "sha256": "b13b76225c6e1c6b1ece2a297b9ffda43762d8f1a6a7a31753081fc2ba588d81",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_parapet_gap_nw_se",
+      "displayName": "Square Wall Passage NW-SE",
+      "path": "Sprites/fortress_parapet_gap_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        504,
+        392
+      ],
+      "anchorTopLeft": [
+        252.0,
+        380.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0306
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": null,
+      "collision": "Traversal object: configure deck geometry, endpoints and occupancy in map editor.",
+      "source": "walls_gate",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        475,
+        364
+      ],
+      "sourceBoundsGlobal": [
+        1070,
+        522,
+        1545,
+        886
+      ],
+      "renderWorldSize": [
+        169.7684,
+        132.0421
+      ],
+      "renderWorldArtSize": [
+        160.0,
+        122.6105
+      ],
+      "renderWorldAnchorTopLeft": [
+        84.8842,
+        128.0
+      ],
+      "pixelDensityPerWorldUnit": 2.9688,
+      "sha256": "25a58d84dc601758fe5eed16b1f7632c775068a4ae99a031353cfd4c03368747",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_buttress_wall_ne_sw",
+      "displayName": "Buttressed Wall NE-SW",
+      "path": "Sprites/fortress_buttress_wall_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        544,
+        520
+      ],
+      "anchorTopLeft": [
+        272.0,
+        508.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0231
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_detail",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        518,
+        495
+      ],
+      "sourceBoundsGlobal": [
+        196,
+        1,
+        714,
+        496
+      ],
+      "renderWorldSize": [
+        189.0347,
+        180.695
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        172.0077
+      ],
+      "renderWorldAnchorTopLeft": [
+        94.5174,
+        176.5251
+      ],
+      "pixelDensityPerWorldUnit": 2.8778,
+      "sha256": "a1f675887231a6c1115d5805f5db7641dc0de01945fc2c810dd3457c3e4b6736",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_buttress_wall_nw_se",
+      "displayName": "Buttressed Wall NW-SE",
+      "path": "Sprites/fortress_buttress_wall_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        544,
+        520
+      ],
+      "anchorTopLeft": [
+        272.0,
+        508.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0231
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_detail",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        517,
+        495
+      ],
+      "sourceBoundsGlobal": [
+        1061,
+        1,
+        1578,
+        496
+      ],
+      "renderWorldSize": [
+        189.4004,
+        181.0445
+      ],
+      "renderWorldArtSize": [
+        180.0,
+        172.3404
+      ],
+      "renderWorldAnchorTopLeft": [
+        94.7002,
+        176.8665
+      ],
+      "pixelDensityPerWorldUnit": 2.8722,
+      "sha256": "e7a0bbf519ed0610ceb3a05368630d71b60c375f881e9f68651e6a335eb0ba3b",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_balustrade_ne_sw",
+      "displayName": "Terrace Balustrade NE-SW",
+      "path": "Sprites/fortress_balustrade_ne_sw.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        544,
+        416
+      ],
+      "anchorTopLeft": [
+        272.0,
+        404.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0288
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_detail",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        520,
+        388
+      ],
+      "sourceBoundsGlobal": [
+        200,
+        472,
+        720,
+        860
+      ],
+      "renderWorldSize": [
+        150.6462,
+        115.2
+      ],
+      "renderWorldArtSize": [
+        144.0,
+        107.4462
+      ],
+      "renderWorldAnchorTopLeft": [
+        75.3231,
+        111.8769
+      ],
+      "pixelDensityPerWorldUnit": 3.6111,
+      "sha256": "78e112913283ca27d83defda4d52755e88a5cbb643ddb98cb2b82601b1cac0c4",
+      "orientation": "NE-SW"
+    },
+    {
+      "id": "fortress_balustrade_nw_se",
+      "displayName": "Terrace Balustrade NW-SE",
+      "path": "Sprites/fortress_balustrade_nw_se.png",
+      "kind": "fortification",
+      "set": "academy_fortress_fortifications",
+      "canvas": [
+        544,
+        416
+      ],
+      "anchorTopLeft": [
+        272.0,
+        404.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0288
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "walls_detail",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        520,
+        388
+      ],
+      "sourceBoundsGlobal": [
+        1054,
+        472,
+        1574,
+        860
+      ],
+      "renderWorldSize": [
+        150.6462,
+        115.2
+      ],
+      "renderWorldArtSize": [
+        144.0,
+        107.4462
+      ],
+      "renderWorldAnchorTopLeft": [
+        75.3231,
+        111.8769
+      ],
+      "pixelDensityPerWorldUnit": 3.6111,
+      "sha256": "f0c5becf154dbb0048b92818dd34edc012f9541b30ea90ada6fe38e2492ff737",
+      "orientation": "NW-SE"
+    },
+    {
+      "id": "fortress_round_landing_pad",
+      "displayName": "Round Stone Landing Platform",
+      "path": "Sprites/fortress_round_landing_pad.png",
+      "kind": "landingPlatform",
+      "set": "academy_fortress_dragonlanding",
+      "canvas": [
+        816,
+        640
+      ],
+      "anchorTopLeft": [
+        408.0,
+        321.5
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.4977
+      ],
+      "anchorMeaning": "Approximate flat-surface center",
+      "footprintCells": [
+        5,
+        5
+      ],
+      "walkableDefault": true,
+      "collision": "Walkable surface candidate; check borders, height and clearance in engine.",
+      "source": "landing_round",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        791,
+        613
+      ],
+      "sourceBoundsGlobal": [
+        48,
+        136,
+        839,
+        749
+      ],
+      "renderWorldSize": [
+        660.2276,
+        517.8255
+      ],
+      "renderWorldArtSize": [
+        640.0,
+        495.9798
+      ],
+      "renderWorldAnchorTopLeft": [
+        330.1138,
+        260.1264
+      ],
+      "pixelDensityPerWorldUnit": 1.2359,
+      "sha256": "af5a9e7bfbba3560407c6e53583969381104c5f83eb0a40b0a590ceb2e15be56",
+      "landingClearance": "Visual platform only; check dragon footprint and wing clearance in engine."
+    },
+    {
+      "id": "fortress_octagon_landing_pad",
+      "displayName": "Octagonal Stone Landing Platform",
+      "path": "Sprites/fortress_octagon_landing_pad.png",
+      "kind": "landingPlatform",
+      "set": "academy_fortress_dragonlanding",
+      "canvas": [
+        776,
+        616
+      ],
+      "anchorTopLeft": [
+        388.0,
+        310.5
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.4959
+      ],
+      "anchorMeaning": "Approximate flat-surface center",
+      "footprintCells": [
+        5,
+        5
+      ],
+      "walkableDefault": true,
+      "collision": "Walkable surface candidate; check borders, height and clearance in engine.",
+      "source": "landing_round",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        745,
+        587
+      ],
+      "sourceBoundsGlobal": [
+        958,
+        149,
+        1703,
+        736
+      ],
+      "renderWorldSize": [
+        666.6309,
+        529.1812
+      ],
+      "renderWorldArtSize": [
+        640.0,
+        504.2685
+      ],
+      "renderWorldAnchorTopLeft": [
+        333.3154,
+        266.7383
+      ],
+      "pixelDensityPerWorldUnit": 1.1641,
+      "sha256": "7bd62c93c6f86db8d7f06f06eb0660645f5b9ebcabe54e1f831b4de4c4e98bca",
+      "landingClearance": "Visual platform only; check dragon footprint and wing clearance in engine."
+    },
+    {
+      "id": "fortress_square_landing_pad",
+      "displayName": "Square Landing Platform",
+      "path": "Sprites/fortress_square_landing_pad.png",
+      "kind": "landingPlatform",
+      "set": "academy_fortress_dragonlanding",
+      "canvas": [
+        768,
+        472
+      ],
+      "anchorTopLeft": [
+        384.0,
+        238.5
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.4947
+      ],
+      "anchorMeaning": "Approximate flat-surface center",
+      "footprintCells": [
+        6,
+        6
+      ],
+      "walkableDefault": true,
+      "collision": "Walkable surface candidate; check borders, height and clearance in engine.",
+      "source": "landing_square",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        742,
+        443
+      ],
+      "sourceBoundsGlobal": [
+        71,
+        237,
+        813,
+        680
+      ],
+      "renderWorldSize": [
+        794.9111,
+        488.5391
+      ],
+      "renderWorldArtSize": [
+        768.0,
+        458.5229
+      ],
+      "renderWorldAnchorTopLeft": [
+        397.4555,
+        246.8571
+      ],
+      "pixelDensityPerWorldUnit": 0.9661,
+      "sha256": "f1f6e39bb77e3f76bd33bfc97d1409a8aa8f20da79da69cd64c80902aade2dbd",
+      "landingClearance": "Visual platform only; check dragon footprint and wing clearance in engine."
+    },
+    {
+      "id": "fortress_raised_landing_pad",
+      "displayName": "Raised Landing Terrace",
+      "path": "Sprites/fortress_raised_landing_pad.png",
+      "kind": "landingPlatform",
+      "set": "academy_fortress_dragonlanding",
+      "canvas": [
+        856,
+        616
+      ],
+      "anchorTopLeft": [
+        428.0,
+        604.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0195
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        6,
+        6
+      ],
+      "walkableDefault": true,
+      "collision": "Walkable surface candidate; check borders, height and clearance in engine.",
+      "source": "landing_square",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        830,
+        590
+      ],
+      "sourceBoundsGlobal": [
+        915,
+        151,
+        1745,
+        741
+      ],
+      "renderWorldSize": [
+        792.0578,
+        569.9855
+      ],
+      "renderWorldArtSize": [
+        768.0,
+        545.9277
+      ],
+      "renderWorldAnchorTopLeft": [
+        396.0289,
+        558.8819
+      ],
+      "pixelDensityPerWorldUnit": 1.0807,
+      "sha256": "990785c7ba2c10b39fa3354cf408a4bb571c616156871254ec7faeb6a5207ed2",
+      "landingClearance": "Visual platform only; check dragon footprint and wing clearance in engine."
+    },
+    {
+      "id": "fortress_round_crest_mosaic",
+      "displayName": "Round Academy Crest Mosaic",
+      "path": "Sprites/fortress_round_crest_mosaic.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        432,
+        432
+      ],
+      "anchorTopLeft": [
+        216.0,
+        218.5
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.4942
+      ],
+      "anchorMeaning": "Approximate flat-surface center",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": true,
+      "collision": "Decorative crest artwork; use as independent overlay on existing walkable ground. Isometric camera pitch differs; visual fit may need adjusting.",
+      "source": "courtyard_crest",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        401,
+        403
+      ],
+      "sourceBoundsGlobal": [
+        243,
+        6,
+        644,
+        409
+      ],
+      "renderWorldSize": [
+        413.6858,
+        413.6858
+      ],
+      "renderWorldArtSize": [
+        384.0,
+        385.9152
+      ],
+      "renderWorldAnchorTopLeft": [
+        206.8429,
+        209.2369
+      ],
+      "pixelDensityPerWorldUnit": 1.0443,
+      "sha256": "21bec3aa6b15ddb15253265292fa96f4b17b7dbccc41915a47e41a860696e403"
+    },
+    {
+      "id": "fortress_long_crest_inlay",
+      "displayName": "Stone Crest Inlay",
+      "path": "Sprites/fortress_long_crest_inlay.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        768,
+        320
+      ],
+      "anchorTopLeft": [
+        384.0,
+        160.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.5
+      ],
+      "anchorMeaning": "Approximate flat-surface center",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": true,
+      "collision": "Decorative crest artwork; use as independent overlay on existing walkable ground. Isometric camera pitch differs; visual fit may need adjusting.",
+      "source": "courtyard_crest",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        737,
+        296
+      ],
+      "sourceBoundsGlobal": [
+        962,
+        66,
+        1699,
+        362
+      ],
+      "renderWorldSize": [
+        266.768,
+        111.1533
+      ],
+      "renderWorldArtSize": [
+        256.0,
+        102.8168
+      ],
+      "renderWorldAnchorTopLeft": [
+        133.384,
+        55.5767
+      ],
+      "pixelDensityPerWorldUnit": 2.8789,
+      "sha256": "1ceb3db0d630ffcdde1bee71a27621f4c3399683686053c6f49c365e8c5268da"
+    },
+    {
+      "id": "fortress_blue_lantern_pillar",
+      "displayName": "Blue Lantern Pillar",
+      "path": "Sprites/fortress_blue_lantern_pillar.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        216,
+        456
+      ],
+      "anchorTopLeft": [
+        108.0,
+        444.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0263
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_crest",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        190,
+        425
+      ],
+      "sourceBoundsGlobal": [
+        348,
+        437,
+        538,
+        862
+      ],
+      "renderWorldSize": [
+        62.5263,
+        132.0
+      ],
+      "renderWorldArtSize": [
+        55.0,
+        123.0263
+      ],
+      "renderWorldAnchorTopLeft": [
+        31.2632,
+        128.5263
+      ],
+      "pixelDensityPerWorldUnit": 3.4545,
+      "sha256": "e8177df26fbbfed3c4aa5e39f84af9ae4d42e433dacfc7569aa4bec624bec824"
+    },
+    {
+      "id": "fortress_blue_lamp_post",
+      "displayName": "Blue Iron Lamp Post",
+      "path": "Sprites/fortress_blue_lamp_post.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        192,
+        496
+      ],
+      "anchorTopLeft": [
+        96.0,
+        484.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0242
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_crest",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        163,
+        468
+      ],
+      "sourceBoundsGlobal": [
+        1243,
+        412,
+        1406,
+        880
+      ],
+      "renderWorldSize": [
+        51.8282,
+        133.8896
+      ],
+      "renderWorldArtSize": [
+        44.0,
+        126.3313
+      ],
+      "renderWorldAnchorTopLeft": [
+        25.9141,
+        130.6503
+      ],
+      "pixelDensityPerWorldUnit": 3.7045,
+      "sha256": "53a706dfcf3c7a88d2b9b3c1b7796c2b0a38c4da4fbf6f4768c4ad71c5262a86"
+    },
+    {
+      "id": "fortress_banner_mast",
+      "displayName": "Academy Banner Mast",
+      "path": "Sprites/fortress_banner_mast.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        224,
+        496
+      ],
+      "anchorTopLeft": [
+        112.0,
+        484.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0242
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_props",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        195,
+        468
+      ],
+      "sourceBoundsGlobal": [
+        361,
+        9,
+        556,
+        477
+      ],
+      "renderWorldSize": [
+        68.9231,
+        152.6154
+      ],
+      "renderWorldArtSize": [
+        60.0,
+        144.0
+      ],
+      "renderWorldAnchorTopLeft": [
+        34.4615,
+        148.9231
+      ],
+      "pixelDensityPerWorldUnit": 3.25,
+      "sha256": "4fb7e3f9b4d09d498f8fc28581c1c003245ffa796f662a551913fcc81d6b71fc"
+    },
+    {
+      "id": "fortress_dragon_fountain",
+      "displayName": "Dragon Courtyard Fountain",
+      "path": "Sprites/fortress_dragon_fountain.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        400,
+        472
+      ],
+      "anchorTopLeft": [
+        200.0,
+        460.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0254
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        2
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_props",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        373,
+        442
+      ],
+      "sourceBoundsGlobal": [
+        1158,
+        20,
+        1531,
+        462
+      ],
+      "renderWorldSize": [
+        203.7534,
+        240.429
+      ],
+      "renderWorldArtSize": [
+        190.0,
+        225.1475
+      ],
+      "renderWorldAnchorTopLeft": [
+        101.8767,
+        234.3164
+      ],
+      "pixelDensityPerWorldUnit": 1.9632,
+      "sha256": "2385984749f36604d03d08f9ef8f539370c42607cc21d0125c9019b6e45708e1"
+    },
+    {
+      "id": "fortress_bench_planter",
+      "displayName": "Stone Bench Planter",
+      "path": "Sprites/fortress_bench_planter.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        672,
+        328
+      ],
+      "anchorTopLeft": [
+        336.0,
+        316.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0366
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_props",
+      "sourceSlot": 2,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        648,
+        302
+      ],
+      "sourceBoundsGlobal": [
+        138,
+        537,
+        786,
+        839
+      ],
+      "renderWorldSize": [
+        134.8148,
+        65.8025
+      ],
+      "renderWorldArtSize": [
+        130.0,
+        60.5864
+      ],
+      "renderWorldAnchorTopLeft": [
+        67.4074,
+        63.3951
+      ],
+      "pixelDensityPerWorldUnit": 4.9846,
+      "sha256": "751277a513a125bdc4e625cc02720447535163debefd2b6d2cd18597365beae6"
+    },
+    {
+      "id": "fortress_bronze_brazier",
+      "displayName": "Bronze Courtyard Brazier",
+      "path": "Sprites/fortress_bronze_brazier.png",
+      "kind": "prop",
+      "set": "academy_fortress_courtyard",
+      "canvas": [
+        248,
+        352
+      ],
+      "anchorTopLeft": [
+        124.0,
+        340.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0341
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        1,
+        1
+      ],
+      "walkableDefault": false,
+      "collision": "Blocked footprint candidate; adjust polygon to match art and entrance.",
+      "source": "courtyard_props",
+      "sourceSlot": 3,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        219,
+        328
+      ],
+      "sourceBoundsGlobal": [
+        1227,
+        517,
+        1446,
+        845
+      ],
+      "renderWorldSize": [
+        62.2831,
+        88.4018
+      ],
+      "renderWorldArtSize": [
+        55.0,
+        82.3744
+      ],
+      "renderWorldAnchorTopLeft": [
+        31.1416,
+        85.3881
+      ],
+      "pixelDensityPerWorldUnit": 3.9818,
+      "sha256": "0085d9a98d3b5a92164e592072e7d6a09a98b2a6878ef42934da6bfc578152cd"
+    },
+    {
+      "id": "fortress_patrol_straight_nw_se",
+      "displayName": "Patrol Wall Walk NW-SE",
+      "path": "Sprites/fortress_patrol_straight_nw_se.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        864,
+        864
+      ],
+      "anchorTopLeft": [
+        432.0,
+        852.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0139
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        4,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_straight",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        840,
+        837
+      ],
+      "sourceBoundsGlobal": [
+        8,
+        30,
+        848,
+        867
+      ],
+      "renderWorldSize": [
+        385.7143,
+        385.7143
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        373.6607
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.8571,
+        380.3571
+      ],
+      "pixelDensityPerWorldUnit": 2.24,
+      "sha256": "0292e1c4026bbdd81c9b5779f9f21694b07d12278ebee95fb5a3f05c06619e4c",
+      "orientation": "NW-SE",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "straight-wallwalk",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.11,
+            0.13
+          ],
+          [
+            0.89,
+            0.49
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_straight_ne_sw",
+      "displayName": "Patrol Wall Walk NE-SW",
+      "path": "Sprites/fortress_patrol_straight_ne_sw.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        864,
+        864
+      ],
+      "anchorTopLeft": [
+        432.0,
+        852.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0139
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        4
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_straight",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        840,
+        836
+      ],
+      "sourceBoundsGlobal": [
+        927,
+        31,
+        1767,
+        867
+      ],
+      "renderWorldSize": [
+        385.7143,
+        385.7143
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        373.2143
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.8571,
+        380.3571
+      ],
+      "pixelDensityPerWorldUnit": 2.24,
+      "sha256": "0f46bb5f6f84d1306fc386b278e3decfc31597e6e209770a9d8d15b230fec93c",
+      "orientation": "NE-SW",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "straight-wallwalk",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.11,
+            0.49
+          ],
+          [
+            0.89,
+            0.13
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_corner_outer",
+      "displayName": "Patrol Wall Outer Corner",
+      "path": "Sprites/fortress_patrol_corner_outer.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        976,
+        816
+      ],
+      "anchorTopLeft": [
+        488.0,
+        804.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0147
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_corners",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        952,
+        790
+      ],
+      "sourceBoundsGlobal": [
+        12,
+        10,
+        964,
+        800
+      ],
+      "renderWorldSize": [
+        384.4538,
+        321.4286
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        311.187
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.2269,
+        316.7017
+      ],
+      "pixelDensityPerWorldUnit": 2.5387,
+      "sha256": "2f23cdb1a6da41c505e4e743cf62771a81b0dd0f27f188b65b1844e1ccefe38c",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "corner",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.1,
+            0.12
+          ],
+          [
+            0.9,
+            0.12
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_corner_inner",
+      "displayName": "Patrol Wall Inner Corner",
+      "path": "Sprites/fortress_patrol_corner_inner.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        968,
+        792
+      ],
+      "anchorTopLeft": [
+        484.0,
+        780.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0152
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_corners",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        941,
+        767
+      ],
+      "sourceBoundsGlobal": [
+        988,
+        25,
+        1929,
+        792
+      ],
+      "renderWorldSize": [
+        385.7598,
+        315.6217
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        305.6589
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.8799,
+        310.8395
+      ],
+      "pixelDensityPerWorldUnit": 2.5093,
+      "sha256": "fbf504776077bf9c8ea97bebb9d3fdae755d64a167911a73650b3ca42e96af05",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "corner",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.12,
+            0.4
+          ],
+          [
+            0.88,
+            0.4
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_stairs_ne",
+      "displayName": "Patrol Wall Access NE",
+      "path": "Sprites/fortress_patrol_stairs_ne.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        888,
+        832
+      ],
+      "anchorTopLeft": [
+        444.0,
+        820.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0144
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_access",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        863,
+        801
+      ],
+      "sourceBoundsGlobal": [
+        14,
+        58,
+        877,
+        859
+      ],
+      "renderWorldSize": [
+        296.343,
+        277.6547
+      ],
+      "renderWorldArtSize": [
+        288.0,
+        267.3094
+      ],
+      "renderWorldAnchorTopLeft": [
+        148.1715,
+        273.6501
+      ],
+      "pixelDensityPerWorldUnit": 2.9965,
+      "sha256": "d3f0b1b0bfd2865f2a92ed6a9c4147edc786b07fd9f7cdfffdbe32dee9b3bba9",
+      "orientation": "NE",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "stair-access",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.15,
+            0.91
+          ],
+          [
+            0.86,
+            0.12
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_stairs_nw",
+      "displayName": "Patrol Wall Access NW",
+      "path": "Sprites/fortress_patrol_stairs_nw.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        888,
+        832
+      ],
+      "anchorTopLeft": [
+        444.0,
+        820.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0144
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_access",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        863,
+        802
+      ],
+      "sourceBoundsGlobal": [
+        898,
+        57,
+        1761,
+        859
+      ],
+      "renderWorldSize": [
+        296.343,
+        277.6547
+      ],
+      "renderWorldArtSize": [
+        288.0,
+        267.6431
+      ],
+      "renderWorldAnchorTopLeft": [
+        148.1715,
+        273.6501
+      ],
+      "pixelDensityPerWorldUnit": 2.9965,
+      "sha256": "ca1bb3d641e8e0adc6a7ec2351047f58ec311675d8f82481d825bb0cf2d04634",
+      "orientation": "NW",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "stair-access",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.85,
+            0.91
+          ],
+          [
+            0.14,
+            0.12
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_junction_square",
+      "displayName": "Square Patrol Junction",
+      "path": "Sprites/fortress_patrol_junction_square.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        824,
+        904
+      ],
+      "anchorTopLeft": [
+        412.0,
+        892.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0133
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_junctions",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        794,
+        875
+      ],
+      "sourceBoundsGlobal": [
+        40,
+        10,
+        834,
+        885
+      ],
+      "renderWorldSize": [
+        389.1688,
+        426.9521
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        413.2557
+      ],
+      "renderWorldAnchorTopLeft": [
+        194.5844,
+        421.2846
+      ],
+      "pixelDensityPerWorldUnit": 2.1173,
+      "sha256": "c0a964fe4cdcfe95a9515512078d9846376e85fc45176d4d1968e682743c96be",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "lookout-junction",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.12,
+            0.28
+          ],
+          [
+            0.88,
+            0.28
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_junction_octagon",
+      "displayName": "Octagonal Patrol Lookout",
+      "path": "Sprites/fortress_patrol_junction_octagon.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        832,
+        784
+      ],
+      "anchorTopLeft": [
+        416.0,
+        772.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0153
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_junctions",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        806,
+        755
+      ],
+      "sourceBoundsGlobal": [
+        922,
+        74,
+        1728,
+        829
+      ],
+      "renderWorldSize": [
+        387.0968,
+        364.7643
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        351.2717
+      ],
+      "renderWorldAnchorTopLeft": [
+        193.5484,
+        359.1811
+      ],
+      "pixelDensityPerWorldUnit": 2.1493,
+      "sha256": "f43b954d8b54e183930b72329c96646401b9d115b0895782d12102ce41cf5850",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "lookout-junction",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.1,
+            0.28
+          ],
+          [
+            0.9,
+            0.28
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_gate_span_nw_se",
+      "displayName": "Patrol Gate Span NW-SE",
+      "path": "Sprites/fortress_patrol_gate_span_nw_se.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        864,
+        872
+      ],
+      "anchorTopLeft": [
+        432.0,
+        860.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0138
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        4,
+        2
+      ],
+      "walkableDefault": null,
+      "collision": "Ground arch passage traversable; masonry blocked; elevated deck separately traversable.",
+      "source": "patrol_gate_spans",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        840,
+        844
+      ],
+      "sourceBoundsGlobal": [
+        9,
+        30,
+        849,
+        874
+      ],
+      "renderWorldSize": [
+        385.7143,
+        389.2857
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        376.7857
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.8571,
+        383.9286
+      ],
+      "pixelDensityPerWorldUnit": 2.24,
+      "sha256": "deb46d2892f42357f34efeedea8d049da61ce9827aed19f99a2eb8dc798ecac1",
+      "orientation": "NW-SE",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": true,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "gate-span",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.11,
+            0.13
+          ],
+          [
+            0.89,
+            0.49
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_gate_span_ne_sw",
+      "displayName": "Patrol Gate Span NE-SW",
+      "path": "Sprites/fortress_patrol_gate_span_ne_sw.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        864,
+        872
+      ],
+      "anchorTopLeft": [
+        432.0,
+        860.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0138
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        2,
+        4
+      ],
+      "walkableDefault": null,
+      "collision": "Ground arch passage traversable; masonry blocked; elevated deck separately traversable.",
+      "source": "patrol_gate_spans",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        840,
+        844
+      ],
+      "sourceBoundsGlobal": [
+        925,
+        30,
+        1765,
+        874
+      ],
+      "renderWorldSize": [
+        385.7143,
+        389.2857
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        376.7857
+      ],
+      "renderWorldAnchorTopLeft": [
+        192.8571,
+        383.9286
+      ],
+      "pixelDensityPerWorldUnit": 2.24,
+      "sha256": "c465bd7dd939813500f9e4d91978b560c55eae78fa0a7bab54a0f3dda626cea7",
+      "orientation": "NE-SW",
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": true,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "gate-span",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.11,
+            0.49
+          ],
+          [
+            0.89,
+            0.13
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_side_corner_east",
+      "displayName": "Patrol Wall East Corner",
+      "path": "Sprites/fortress_patrol_side_corner_east.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        760,
+        896
+      ],
+      "anchorTopLeft": [
+        380.0,
+        884.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0134
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_side_turns",
+      "sourceSlot": 0,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        732,
+        871
+      ],
+      "sourceBoundsGlobal": [
+        44,
+        9,
+        776,
+        880
+      ],
+      "renderWorldSize": [
+        389.3443,
+        459.0164
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        446.209
+      ],
+      "renderWorldAnchorTopLeft": [
+        194.6721,
+        452.8689
+      ],
+      "pixelDensityPerWorldUnit": 1.952,
+      "sha256": "7606ebcc860000992c5c7d860567a71754abf8d1c98631f04c10046e99bb6470",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "corner",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.14,
+            0.13
+          ],
+          [
+            0.14,
+            0.73
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
+    },
+    {
+      "id": "fortress_patrol_side_corner_west",
+      "displayName": "Patrol Wall West Corner",
+      "path": "Sprites/fortress_patrol_side_corner_west.png",
+      "kind": "patrolRampart",
+      "set": "academy_fortress_patrolramparts",
+      "canvas": [
+        760,
+        896
+      ],
+      "anchorTopLeft": [
+        380.0,
+        884.0
+      ],
+      "anchorNormalizedBottomLeft": [
+        0.5,
+        0.0134
+      ],
+      "anchorMeaning": "Approximate bottom-center/front ground contact",
+      "footprintCells": [
+        3,
+        3
+      ],
+      "walkableDefault": null,
+      "collision": "Blocked masonry at ground level; walkable deck on separate elevation layer; author accessible connectors and deck polygon.",
+      "source": "patrol_side_turns",
+      "sourceSlot": 1,
+      "status": "Native generated artwork; placement measurements are provisional",
+      "nativeArtPixels": [
+        732,
+        869
+      ],
+      "sourceBoundsGlobal": [
+        999,
+        10,
+        1731,
+        879
+      ],
+      "renderWorldSize": [
+        389.3443,
+        459.0164
+      ],
+      "renderWorldArtSize": [
+        375.0,
+        445.1844
+      ],
+      "renderWorldAnchorTopLeft": [
+        194.6721,
+        452.8689
+      ],
+      "pixelDensityPerWorldUnit": 1.952,
+      "sha256": "753f1e19a2ce2e17380db1f27c1cc1e970fe374e73c3acdcbf2ec960201c3ba7",
+      "orientation": null,
+      "patrolDeck": {
+        "walkableOnDeck": true,
+        "walkableOnGround": false,
+        "deckElevationWorldSuggested": 160,
+        "clearDeckWidthCellsSuggested": 2,
+        "continuousPatrolLoop": true,
+        "connectionRole": "corner",
+        "placementStatus": "Set common deck elevation and fit open ends; verify every patrol segment connects in navigation graph.",
+        "endpointHintsNormalizedTopLeft": [
+          [
+            0.86,
+            0.13
+          ],
+          [
+            0.86,
+            0.73
+          ]
+        ],
+        "endpointHintStatus": "Estimated visual targets; align deck openings and remeasure after placing. For access stairs first endpoint is ground, second deck.",
+        "renderingNote": "Baked front crenellations; for cadet leg occlusion, author an optional foreground mask or deck-specific sorting in Codex."
+      }
     }
   ],
   "sources": {
@@ -11931,15 +16429,48 @@
     "prop/street02 quadrant 2: art touches source boundary; visual review",
     "prop/street02 quadrant 3: art touches source boundary; visual review",
     "prop/interior03 quadrant 0: art touches source boundary; visual review",
-    "prop/interior03 quadrant 2: art touches source boundary; visual review"
+    "prop/interior03 quadrant 2: art touches source boundary; visual review",
+    "Footprints, widths and visual anchors are initial estimates. Preserve PNG aspect ratios. All exports use native generated artwork without enlargement.",
+    "Tower modules, stairs, bridges and walls are separately illustrated; calibrate joins, walkable geometry, deck heights and collision in Codea.",
+    "This package supplies artwork only; on-device import and traversal have not been tested. No project files or gameplay code are included.",
+    "Existing Runtime/ paths are unchanged; only the new fortress objects use Sprites/. Match those paths to the actual Codea project asset loader if its folder organization differs."
   ],
-  "runtimePngCount": 359,
+  "runtimePngCount": 435,
   "verification": {
-    "file": "QA_Report.json",
-    "mode": "offline only",
+    "file": "QA_Report.json (base world pack only)",
+    "mode": "Offline manifest/ZIP validation only; Codea import and gameplay not tested",
     "allRuntimeAssetsDecode": true,
     "gridGaps": 0,
-    "gridOverlaps": 0
+    "gridOverlaps": 0,
+    "fortressSpriteHashesVerified": true,
+    "uniqueRuntimePathsVerified": true
   },
-  "previousAssetCompatibility": "All prior v1 IDs and Runtime relative filenames retained. Native texture canvases and object render dimensions must come from this v2 manifest; do not use old fixed sprite texture dimensions."
+  "previousAssetCompatibility": "All prior v1 IDs and Runtime relative filenames retained. Native texture canvases and object render dimensions must come from this v2 manifest; do not use old fixed sprite texture dimensions. All original entries and paths are preserved; 76 fortress_ object IDs are appended.",
+  "campusPlacementGuide": {
+    "campusCellsSuggested": [
+      128,
+      128
+    ],
+    "centralOpenCourtCellsSuggested": [
+      48,
+      48
+    ],
+    "courtyardGroundIds": [
+      "academy_basalt_pavers",
+      "stone_flagstones",
+      "stone_mosaic"
+    ],
+    "recommendation": "Keep the central 48x48 cell courtyard clear for dragon landings. Place towers and perimeter furnishings outside. Surround academy with PatrolRamparts (walkable raised deck network), including four corner orientations, gate spans, lookout junctions, and access stairs. Keep deck at shared suggested elevation 160; allow patrol units to traverse loop; ground beneath solid masonry remains blocked. Use distinct terraces; author bridge and stair traversal connectors separately. Forests and wilderness remain outside walls using existing terrain assets."
+  },
+  "manifestRevision": "2.1 — Academy Fortress expansion; retains base manifest schema version 2.0",
+  "expansionCompatibility": {
+    "baseManifest": "AssetManifest.json",
+    "expansionManifest": "Emberbound_Fortress_Sprites_Manifest.json",
+    "assetsAdded": 76,
+    "objectsBefore": 91,
+    "objectsAfter": 167,
+    "previousPathsPreserved": true,
+    "newPathRoot": "Sprites/",
+    "placement": "Use recommended world sizes and anchors; placement, collisions, and elevated patrol traversal remain provisional until tested in Codea."
+  }
 }

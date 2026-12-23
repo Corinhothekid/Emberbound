@@ -1,0 +1,183 @@
+{
+  "status": "Suggested asset palettes for the seven canon realms; not new lore or official building locations. Reuse and vary the art as needed.",
+  "palettes": {
+    "Crownreach": {
+      "ground": [
+        "meadow_grass",
+        "compact_dirt",
+        "tilled_earth",
+        "village_cobble",
+        "palace_marble",
+        "shallow_river"
+      ],
+      "building": [
+        "cottage",
+        "merchant_shop",
+        "inn",
+        "townhouse",
+        "blacksmith",
+        "market_hall",
+        "civic_hall",
+        "town_gatehouse"
+      ],
+      "props": [
+        "oak_tree",
+        "market_stall",
+        "wooden_crates",
+        "oak_barrels",
+        "stone_well",
+        "lantern_post",
+        "wooden_wagon",
+        "notice_board"
+      ]
+    },
+    "Caldrath Peaks": {
+      "ground": [
+        "mountain_bedrock",
+        "academy_basalt_pavers",
+        "stone_flagstones",
+        "training_sand",
+        "courtyard_gravel",
+        "snow"
+      ],
+      "building": [
+        "academy_grand_hall",
+        "academy_dormitory",
+        "academy_classroom",
+        "academy_library",
+        "academy_infirmary",
+        "academy_armory",
+        "academy_watchtower",
+        "academy_training_pavilion",
+        "dragon_roost"
+      ],
+      "props": [
+        "pine_tree",
+        "rider_banner",
+        "archery_target",
+        "training_dummy",
+        "dragon_statue",
+        "academy_brazier",
+        "stone_stairs_ne",
+        "stone_stairs_nw"
+      ]
+    },
+    "Frostveil": {
+      "ground": [
+        "snow",
+        "frozen_ice",
+        "mountain_bedrock",
+        "compact_dirt"
+      ],
+      "building": [
+        "frostveil_cabin",
+        "frostveil_lodge",
+        "cottage"
+      ],
+      "props": [
+        "snow_pine",
+        "snow_rock",
+        "ice_crystals",
+        "pine_tree",
+        "wooden_crates"
+      ]
+    },
+    "Thornwood": {
+      "ground": [
+        "forest_leaf_litter",
+        "forest_moss",
+        "mud",
+        "meadow_grass",
+        "ruined_cobble",
+        "marsh_ground",
+        "marsh_water"
+      ],
+      "building": [
+        "thornwood_cottage",
+        "cottage",
+        "ashen_ruined_watchfort"
+      ],
+      "props": [
+        "oak_tree",
+        "pine_tree",
+        "leafy_bush",
+        "fern_cluster",
+        "fallen_log",
+        "tree_stump",
+        "ruin_pillar",
+        "broken_arch"
+      ]
+    },
+    "Stormreach Coast": {
+      "ground": [
+        "beach_sand",
+        "coastal_water",
+        "deep_water",
+        "dock_planks",
+        "river_pebbles",
+        "stone_flagstones"
+      ],
+      "building": [
+        "coastal_fisher_cottage",
+        "coastal_lighthouse",
+        "harbor_warehouse",
+        "inn",
+        "market_hall"
+      ],
+      "props": [
+        "dock_corner",
+        "mooring_post",
+        "fishing_boat",
+        "fishing_nets",
+        "oak_barrels",
+        "wooden_bridge"
+      ]
+    },
+    "Sunfields": {
+      "ground": [
+        "golden_meadow",
+        "tilled_earth",
+        "compact_dirt",
+        "sandstone_paving",
+        "clay_brick_paving",
+        "shallow_river"
+      ],
+      "building": [
+        "sunfields_farmhouse",
+        "sunfields_grain_barn",
+        "market_hall",
+        "merchant_shop",
+        "cottage"
+      ],
+      "props": [
+        "golden_grass_tuft",
+        "hay_bales",
+        "wooden_wagon",
+        "wood_fence_nw_se",
+        "wood_fence_ne_sw",
+        "autumn_tree"
+      ]
+    },
+    "Ashen Marches": {
+      "ground": [
+        "volcanic_ash",
+        "cracked_basalt",
+        "ruined_cobble",
+        "mountain_bedrock",
+        "mud"
+      ],
+      "building": [
+        "ashen_outpost",
+        "ashen_ruined_watchfort",
+        "academy_watchtower"
+      ],
+      "props": [
+        "volcanic_boulder",
+        "volcanic_spires",
+        "rubble_pile",
+        "broken_arch",
+        "ruin_pillar"
+      ]
+    }
+  }
+}
