@@ -1,0 +1,886 @@
+{
+  "version": "0.4-handoff",
+  "description": "Static cadet appearance candidate cutouts, current visual standard. Skin tone and hairstyle proofs are separate fixed illustrations, not mix-and-match yet.",
+  "bodyTypes": [
+    "masculine",
+    "feminine"
+  ],
+  "hairStyles": [
+    {
+      "id": "mullet",
+      "label": "Modern Mullet"
+    },
+    {
+      "id": "curls",
+      "label": "Natural Curls"
+    },
+    {
+      "id": "ponytail",
+      "label": "Ponytail"
+    },
+    {
+      "id": "braids",
+      "label": "Braids"
+    }
+  ],
+  "skinTones": [
+    {
+      "id": "very_fair",
+      "label": "Very Fair",
+      "swatch": "#F3C5AA"
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "swatch": "#DFA77F"
+    },
+    {
+      "id": "golden_olive",
+      "label": "Golden Olive",
+      "swatch": "#C58D59"
+    },
+    {
+      "id": "warm_tan",
+      "label": "Warm Tan",
+      "swatch": "#AC7049"
+    },
+    {
+      "id": "medium_brown",
+      "label": "Medium Brown",
+      "swatch": "#965B3D"
+    },
+    {
+      "id": "rich_brown",
+      "label": "Rich Brown",
+      "swatch": "#78442E"
+    },
+    {
+      "id": "deep_brown",
+      "label": "Deep Brown",
+      "swatch": "#603A2D"
+    },
+    {
+      "id": "very_deep_brown",
+      "label": "Very Deep Brown",
+      "swatch": "#432923"
+    }
+  ],
+  "records": [
+    {
+      "id": "masculine_hairstyles_mullet",
+      "body": "masculine",
+      "category": "hairstyles",
+      "option": "mullet",
+      "label": "Modern Mullet",
+      "path": "Runtime/Cadets/masculine_hairstyles_mullet.png",
+      "hairStyle": "mullet",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "contentBounds": [
+        45,
+        16,
+        211,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_hairstyles_curls",
+      "body": "masculine",
+      "category": "hairstyles",
+      "option": "curls",
+      "label": "Natural Curls",
+      "path": "Runtime/Cadets/masculine_hairstyles_curls.png",
+      "hairStyle": "curls",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "contentBounds": [
+        45,
+        17,
+        211,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_hairstyles_ponytail",
+      "body": "masculine",
+      "category": "hairstyles",
+      "option": "ponytail",
+      "label": "Ponytail",
+      "path": "Runtime/Cadets/masculine_hairstyles_ponytail.png",
+      "hairStyle": "ponytail",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "contentBounds": [
+        41,
+        22,
+        215,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_hairstyles_braids",
+      "body": "masculine",
+      "category": "hairstyles",
+      "option": "braids",
+      "label": "Braids",
+      "path": "Runtime/Cadets/masculine_hairstyles_braids.png",
+      "hairStyle": "braids",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        3,
+        0
+      ],
+      "contentBounds": [
+        46,
+        22,
+        210,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_hairstyles_mullet",
+      "body": "feminine",
+      "category": "hairstyles",
+      "option": "mullet",
+      "label": "Modern Mullet",
+      "path": "Runtime/Cadets/feminine_hairstyles_mullet.png",
+      "hairStyle": "mullet",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "contentBounds": [
+        54,
+        17,
+        202,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_hairstyles_curls",
+      "body": "feminine",
+      "category": "hairstyles",
+      "option": "curls",
+      "label": "Natural Curls",
+      "path": "Runtime/Cadets/feminine_hairstyles_curls.png",
+      "hairStyle": "curls",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "contentBounds": [
+        53,
+        19,
+        203,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_hairstyles_ponytail",
+      "body": "feminine",
+      "category": "hairstyles",
+      "option": "ponytail",
+      "label": "Ponytail",
+      "path": "Runtime/Cadets/feminine_hairstyles_ponytail.png",
+      "hairStyle": "ponytail",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "contentBounds": [
+        43,
+        24,
+        212,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_hairstyles_braids",
+      "body": "feminine",
+      "category": "hairstyles",
+      "option": "braids",
+      "label": "Braids",
+      "path": "Runtime/Cadets/feminine_hairstyles_braids.png",
+      "hairStyle": "braids",
+      "skinTone": null,
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Hairstyle_Quality_Proof_v04.png",
+      "sourceCell": [
+        3,
+        1
+      ],
+      "contentBounds": [
+        46,
+        24,
+        209,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_very_fair",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "very_fair",
+      "label": "Very Fair",
+      "path": "Runtime/Cadets/masculine_skin_tones_very_fair.png",
+      "hairStyle": "mullet",
+      "skinTone": "very_fair",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "contentBounds": [
+        44,
+        17,
+        211,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_light",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "light",
+      "label": "Light",
+      "path": "Runtime/Cadets/masculine_skin_tones_light.png",
+      "hairStyle": "mullet",
+      "skinTone": "light",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "contentBounds": [
+        45,
+        17,
+        211,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_golden_olive",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "golden_olive",
+      "label": "Golden Olive",
+      "path": "Runtime/Cadets/masculine_skin_tones_golden_olive.png",
+      "hairStyle": "mullet",
+      "skinTone": "golden_olive",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "contentBounds": [
+        45,
+        17,
+        211,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "warm_tan",
+      "label": "Warm Tan",
+      "path": "Runtime/Cadets/masculine_skin_tones_warm_tan.png",
+      "hairStyle": "mullet",
+      "skinTone": "warm_tan",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        3,
+        0
+      ],
+      "contentBounds": [
+        43,
+        17,
+        212,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_medium_brown",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "medium_brown",
+      "label": "Medium Brown",
+      "path": "Runtime/Cadets/masculine_skin_tones_medium_brown.png",
+      "hairStyle": "mullet",
+      "skinTone": "medium_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "contentBounds": [
+        47,
+        17,
+        208,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_rich_brown",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "rich_brown",
+      "label": "Rich Brown",
+      "path": "Runtime/Cadets/masculine_skin_tones_rich_brown.png",
+      "hairStyle": "mullet",
+      "skinTone": "rich_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "contentBounds": [
+        47,
+        18,
+        208,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_deep_brown",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "deep_brown",
+      "label": "Deep Brown",
+      "path": "Runtime/Cadets/masculine_skin_tones_deep_brown.png",
+      "hairStyle": "mullet",
+      "skinTone": "deep_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "contentBounds": [
+        47,
+        18,
+        209,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "masculine_skin_tones_very_deep_brown",
+      "body": "masculine",
+      "category": "skin_tones",
+      "option": "very_deep_brown",
+      "label": "Very Deep Brown",
+      "path": "Runtime/Cadets/masculine_skin_tones_very_deep_brown.png",
+      "hairStyle": "mullet",
+      "skinTone": "very_deep_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Masculine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        3,
+        1
+      ],
+      "contentBounds": [
+        46,
+        18,
+        209,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_very_fair",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "very_fair",
+      "label": "Very Fair",
+      "path": "Runtime/Cadets/feminine_skin_tones_very_fair.png",
+      "hairStyle": "curls",
+      "skinTone": "very_fair",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "contentBounds": [
+        48,
+        19,
+        207,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_light",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "light",
+      "label": "Light",
+      "path": "Runtime/Cadets/feminine_skin_tones_light.png",
+      "hairStyle": "curls",
+      "skinTone": "light",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "contentBounds": [
+        49,
+        19,
+        206,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_golden_olive",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "golden_olive",
+      "label": "Golden Olive",
+      "path": "Runtime/Cadets/feminine_skin_tones_golden_olive.png",
+      "hairStyle": "curls",
+      "skinTone": "golden_olive",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "contentBounds": [
+        48,
+        19,
+        207,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_warm_tan",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "warm_tan",
+      "label": "Warm Tan",
+      "path": "Runtime/Cadets/feminine_skin_tones_warm_tan.png",
+      "hairStyle": "curls",
+      "skinTone": "warm_tan",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        3,
+        0
+      ],
+      "contentBounds": [
+        48,
+        19,
+        207,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "medium_brown",
+      "label": "Medium Brown",
+      "path": "Runtime/Cadets/feminine_skin_tones_medium_brown.png",
+      "hairStyle": "curls",
+      "skinTone": "medium_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "contentBounds": [
+        50,
+        16,
+        206,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_rich_brown",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "rich_brown",
+      "label": "Rich Brown",
+      "path": "Runtime/Cadets/feminine_skin_tones_rich_brown.png",
+      "hairStyle": "curls",
+      "skinTone": "rich_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "contentBounds": [
+        50,
+        17,
+        206,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_deep_brown",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "deep_brown",
+      "label": "Deep Brown",
+      "path": "Runtime/Cadets/feminine_skin_tones_deep_brown.png",
+      "hairStyle": "curls",
+      "skinTone": "deep_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "contentBounds": [
+        49,
+        16,
+        206,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    },
+    {
+      "id": "feminine_skin_tones_very_deep_brown",
+      "body": "feminine",
+      "category": "skin_tones",
+      "option": "very_deep_brown",
+      "label": "Very Deep Brown",
+      "path": "Runtime/Cadets/feminine_skin_tones_very_deep_brown.png",
+      "hairStyle": "curls",
+      "skinTone": "very_deep_brown",
+      "hairColor": "chestnut",
+      "outfit": "training",
+      "direction": "SE",
+      "action": "idle",
+      "canvas": [
+        256,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.0390625
+      ],
+      "source": "References/Cadets/Cadet_Feminine_Skin_Tone_Proof_v04.png",
+      "sourceCell": [
+        3,
+        1
+      ],
+      "contentBounds": [
+        49,
+        17,
+        206,
+        492
+      ],
+      "status": "static candidate cutout from approved/new visual proof; not animated or independently layered"
+    }
+  ]
+}

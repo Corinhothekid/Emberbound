@@ -1,0 +1,3570 @@
+{
+  "version": "1.0-motion-addendum",
+  "project": "Emberbound",
+  "purpose": "Add motion sprite atlases only. Merge with existing local project world manifest; never replace it. All listed files included in accompanying sprite archives.",
+  "assetRoot": ".",
+  "runtimeCount": 12,
+  "coordinateConvention": "Rects use zero-based pixels, width/height not inclusive. Bottom-left anchor in local frame coordinates. Adapt to installed renderer API.",
+  "directions": [
+    "SE",
+    "SW",
+    "NE",
+    "NW"
+  ],
+  "frameCanvasPixels": [
+    416,
+    480
+  ],
+  "assets": [
+    {
+      "id": "masculine_skin_tones_warm_tan_idle_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_idle_front.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "idle",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            137,
+            59,
+            141,
+            409
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            135,
+            53,
+            146,
+            415
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            134,
+            50,
+            148,
+            418
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            136,
+            55,
+            143,
+            413
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            139,
+            57,
+            138,
+            411
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            138,
+            55,
+            139,
+            413
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            135,
+            49,
+            146,
+            419
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            139,
+            57,
+            137,
+            411
+          ]
+        }
+      ],
+      "sha256": "7175317ffc3b592dbc0dc7578d917fdeb4783022dccec07d832812d449ac62f4"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan_idle_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_idle_back.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "idle",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            145,
+            53,
+            125,
+            415
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            52,
+            128,
+            416
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            142,
+            47,
+            131,
+            421
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            53,
+            128,
+            415
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            55,
+            127,
+            413
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            143,
+            54,
+            129,
+            414
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            142,
+            49,
+            131,
+            419
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            53,
+            127,
+            415
+          ]
+        }
+      ],
+      "sha256": "17b48e68ade609f81a6111b06e59231ca8e214b5774c817a8a5b2cda11d1de13"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan_walk_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_walk_front.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "walk",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            96,
+            62,
+            223,
+            406
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            146,
+            64,
+            124,
+            404
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            87,
+            62,
+            241,
+            406
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            143,
+            63,
+            129,
+            405
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            93,
+            65,
+            230,
+            403
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            147,
+            62,
+            122,
+            406
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            88,
+            63,
+            240,
+            405
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            141,
+            64,
+            133,
+            404
+          ]
+        }
+      ],
+      "sha256": "99daac040ef9701dcd40a2df23e162aabcf0a7edca24b6a9b32aa71d059ff8be"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan_walk_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_walk_back.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "walk",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            84,
+            53,
+            248,
+            415
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            135,
+            53,
+            145,
+            415
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            78,
+            53,
+            259,
+            415
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            120,
+            55,
+            175,
+            413
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            82,
+            53,
+            252,
+            415
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            137,
+            57,
+            141,
+            411
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            78,
+            54,
+            259,
+            414
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            118,
+            57,
+            179,
+            411
+          ]
+        }
+      ],
+      "sha256": "6629cbc9a7a31b443cb619c4047a171a2712e0bfa89cfb1269a694edb844443c"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan_run_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_run_front.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "run",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            42,
+            52,
+            331,
+            416
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            84,
+            60,
+            248,
+            408
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            51,
+            83,
+            314,
+            385
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            24,
+            74,
+            368,
+            394
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            44,
+            49,
+            328,
+            419
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            77,
+            57,
+            262,
+            411
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            49,
+            89,
+            318,
+            379
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            23,
+            69,
+            369,
+            399
+          ]
+        }
+      ],
+      "sha256": "b9a109a2f89a15665e42ddae22f3ba3eebb5a346d307a85ee988fc5572d11af6"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_idle_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_idle_front.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "idle",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            141,
+            55,
+            134,
+            413
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            141,
+            55,
+            134,
+            413
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            138,
+            53,
+            140,
+            415
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            55,
+            135,
+            413
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            141,
+            57,
+            134,
+            411
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            56,
+            136,
+            412
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            138,
+            53,
+            140,
+            415
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            58,
+            136,
+            410
+          ]
+        }
+      ],
+      "sha256": "bb741425dc912fdd28bd31ed904c3a7456047e27e296edc35ac0d8985e3207c0"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_walk_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_walk_back.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "walk",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            93,
+            51,
+            230,
+            417
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            53,
+            127,
+            415
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            93,
+            51,
+            229,
+            417
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            143,
+            54,
+            129,
+            414
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            85,
+            50,
+            246,
+            418
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            147,
+            52,
+            121,
+            416
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            91,
+            49,
+            233,
+            419
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            53,
+            136,
+            415
+          ]
+        }
+      ],
+      "sha256": "a37816b7802f420da7b3e909e73cebe803a0d240449085cdde1536ac8aca76d3"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_idle_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_idle_back.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "idle",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            49,
+            135,
+            419
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            46,
+            136,
+            422
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            139,
+            42,
+            137,
+            426
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            141,
+            49,
+            134,
+            419
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            143,
+            49,
+            130,
+            419
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            143,
+            48,
+            129,
+            420
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            142,
+            47,
+            131,
+            421
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            142,
+            51,
+            131,
+            417
+          ]
+        }
+      ],
+      "sha256": "152342ae65f9f9c0a5279a65726d57ba9440b1ea9fbba2bf8753c0315553e5ee"
+    },
+    {
+      "id": "masculine_skin_tones_warm_tan_run_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/masculine_skin_tones_warm_tan_run_back.png",
+      "appearanceId": "masculine_skin_tones_warm_tan",
+      "motion": "run",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            33,
+            68,
+            350,
+            400
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            87,
+            69,
+            242,
+            399
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            50,
+            103,
+            315,
+            365
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            48,
+            70,
+            319,
+            398
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            31,
+            63,
+            353,
+            405
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            85,
+            67,
+            245,
+            401
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            52,
+            97,
+            312,
+            371
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            49,
+            72,
+            318,
+            396
+          ]
+        }
+      ],
+      "sha256": "de77c9aef7ad5c9b50bb0af024af2513008453d4f668154e258af81273e6d541"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_walk_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_walk_front.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "walk",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            97,
+            56,
+            222,
+            412
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            142,
+            54,
+            132,
+            414
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            81,
+            57,
+            253,
+            411
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            144,
+            53,
+            127,
+            415
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            92,
+            53,
+            232,
+            415
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            140,
+            53,
+            135,
+            415
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            81,
+            60,
+            254,
+            408
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            146,
+            54,
+            123,
+            414
+          ]
+        }
+      ],
+      "sha256": "c48dc084733045a71d5dc1c80ffb5d65cd230abef06a7fd92bf9b29473562c75"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_run_front",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_run_front.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "run",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "SE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            106,
+            56,
+            203,
+            412
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "SE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            42,
+            87,
+            332,
+            381
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "SE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            53,
+            122,
+            309,
+            346
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "SE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            116,
+            61,
+            183,
+            407
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "SW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            98,
+            54,
+            220,
+            414
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "SW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            43,
+            87,
+            330,
+            381
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "SW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            46,
+            123,
+            324,
+            345
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "SW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            113,
+            62,
+            190,
+            406
+          ]
+        }
+      ],
+      "sha256": "8c1b715adeee2008676d2f6424a79dee41875a292a27fb380a5b001c88c977fb"
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown_run_back",
+      "kind": "cadet_motion_atlas",
+      "path": "Runtime/Cadets/Motion/feminine_skin_tones_medium_brown_run_back.png",
+      "appearanceId": "feminine_skin_tones_medium_brown",
+      "motion": "run",
+      "pixelSize": [
+        1664,
+        960
+      ],
+      "cellSize": [
+        416,
+        480
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "index": 0,
+          "direction": "NE",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            56,
+            59,
+            303,
+            409
+          ]
+        },
+        {
+          "index": 1,
+          "direction": "NE",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            69,
+            62,
+            278,
+            406
+          ]
+        },
+        {
+          "index": 2,
+          "direction": "NE",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            64,
+            84,
+            288,
+            384
+          ]
+        },
+        {
+          "index": 3,
+          "direction": "NE",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            63,
+            58,
+            289,
+            410
+          ]
+        },
+        {
+          "index": 4,
+          "direction": "NW",
+          "phase": 0,
+          "rectTopLeft": [
+            0,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            0,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            51,
+            60,
+            314,
+            408
+          ]
+        },
+        {
+          "index": 5,
+          "direction": "NW",
+          "phase": 1,
+          "rectTopLeft": [
+            416,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            416,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            62,
+            59,
+            291,
+            409
+          ]
+        },
+        {
+          "index": 6,
+          "direction": "NW",
+          "phase": 2,
+          "rectTopLeft": [
+            832,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            832,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            68,
+            82,
+            279,
+            386
+          ]
+        },
+        {
+          "index": 7,
+          "direction": "NW",
+          "phase": 3,
+          "rectTopLeft": [
+            1248,
+            480,
+            416,
+            480
+          ],
+          "rectBottomLeft": [
+            1248,
+            0,
+            416,
+            480
+          ],
+          "footAnchorBottomLeft": [
+            208.0,
+            12
+          ],
+          "anchorNormalizedBottomLeft": [
+            0.5,
+            0.025
+          ],
+          "visibleContentRectTopLeft": [
+            67,
+            60,
+            281,
+            408
+          ]
+        }
+      ],
+      "sha256": "e7cddd3044e3661340b45fd636625a93ba5de074edd659a28b4e1993750564ac"
+    }
+  ],
+  "appearances": [
+    {
+      "id": "masculine_skin_tones_warm_tan",
+      "originalStaticPath": "Runtime/Cadets/masculine_skin_tones_warm_tan.png",
+      "appearanceStatus": "initial motion pilot; AI-redrawn frames follow original full-body appearance, not independently layered",
+      "referenceContentHeightPx": 415,
+      "suggestedWorldContentHeight": 58,
+      "clips": {
+        "idle": {
+          "SE": {
+            "assetId": "masculine_skin_tones_warm_tan_idle_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "masculine_skin_tones_warm_tan_idle_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "NE": {
+            "assetId": "masculine_skin_tones_warm_tan_idle_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "masculine_skin_tones_warm_tan_idle_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "SE": {
+            "assetId": "masculine_skin_tones_warm_tan_walk_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "masculine_skin_tones_warm_tan_walk_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "NE": {
+            "assetId": "masculine_skin_tones_warm_tan_walk_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "masculine_skin_tones_warm_tan_walk_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "SE": {
+            "assetId": "masculine_skin_tones_warm_tan_run_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "masculine_skin_tones_warm_tan_run_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "NE": {
+            "assetId": "masculine_skin_tones_warm_tan_run_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "masculine_skin_tones_warm_tan_run_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 12,
+            "loop": true
+          }
+        }
+      },
+      "aliases": {
+        "turn": {
+          "clip": "idle",
+          "behavior": "Select new facing; no dedicated transition sprite."
+        },
+        "sprint": {
+          "clip": "run",
+          "fpsMultiplier": 1.25,
+          "behavior": "Same run art; faster playback and movement."
+        },
+        "stairs_up": {
+          "clip": "walk",
+          "behavior": "Same walk art; interpolate existing connected elevations."
+        },
+        "stairs_down": {
+          "clip": "walk",
+          "behavior": "Same walk art; interpolate existing connected elevations."
+        }
+      }
+    },
+    {
+      "id": "feminine_skin_tones_medium_brown",
+      "originalStaticPath": "Runtime/Cadets/feminine_skin_tones_medium_brown.png",
+      "appearanceStatus": "initial motion pilot; AI-redrawn frames follow original full-body appearance, not independently layered",
+      "referenceContentHeightPx": 416,
+      "suggestedWorldContentHeight": 58,
+      "clips": {
+        "idle": {
+          "SE": {
+            "assetId": "feminine_skin_tones_medium_brown_idle_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "feminine_skin_tones_medium_brown_idle_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "NE": {
+            "assetId": "feminine_skin_tones_medium_brown_idle_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 2,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "feminine_skin_tones_medium_brown_idle_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 2,
+            "loop": true
+          }
+        },
+        "walk": {
+          "NE": {
+            "assetId": "feminine_skin_tones_medium_brown_walk_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "feminine_skin_tones_medium_brown_walk_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "SE": {
+            "assetId": "feminine_skin_tones_medium_brown_walk_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 8,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "feminine_skin_tones_medium_brown_walk_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 8,
+            "loop": true
+          }
+        },
+        "run": {
+          "SE": {
+            "assetId": "feminine_skin_tones_medium_brown_run_front",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "SW": {
+            "assetId": "feminine_skin_tones_medium_brown_run_front",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "NE": {
+            "assetId": "feminine_skin_tones_medium_brown_run_back",
+            "frameIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 12,
+            "loop": true
+          },
+          "NW": {
+            "assetId": "feminine_skin_tones_medium_brown_run_back",
+            "frameIndices": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "fps": 12,
+            "loop": true
+          }
+        }
+      },
+      "aliases": {
+        "turn": {
+          "clip": "idle",
+          "behavior": "Select new facing; no dedicated transition sprite."
+        },
+        "sprint": {
+          "clip": "run",
+          "fpsMultiplier": 1.25,
+          "behavior": "Same run art; faster playback and movement."
+        },
+        "stairs_up": {
+          "clip": "walk",
+          "behavior": "Same walk art; interpolate existing connected elevations."
+        },
+        "stairs_down": {
+          "clip": "walk",
+          "behavior": "Same walk art; interpolate existing connected elevations."
+        }
+      }
+    }
+  ]
+}
